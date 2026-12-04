@@ -618,7 +618,6 @@ $('input').addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit($('input').value)}
 });
 $('input').addEventListener('input',autosize);
-$('ai').addEventListener('change',updateMode);
 $('copy').onclick=copySummary;$('reset').onclick=()=>{if(!demo)reset()};$('demo').onclick=runDemo;
 $('gear').onclick=()=>{const s=$('sheet');s.hidden=!s.hidden;$('gear').setAttribute('aria-expanded',String(!s.hidden))};
 $('sDone').onclick=()=>{$('sheet').hidden=true;$('gear').setAttribute('aria-expanded','false')};
