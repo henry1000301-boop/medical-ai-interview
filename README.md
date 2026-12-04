@@ -1,6 +1,6 @@
 # medical-ai-interview
 
-## En
+## EN
 
 ### License
 
