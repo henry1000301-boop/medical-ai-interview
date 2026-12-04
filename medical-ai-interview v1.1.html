@@ -159,7 +159,6 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
       <div><h1 id="h1"></h1><p id="tag"></p></div>
     </div>
     <div class="opts">
-      <label class="sw" id="aiWrap" hidden><input type="checkbox" id="ai" checked><span id="aiTxt"></span></label>
       <label class="sw"><input type="checkbox" id="tts"><span id="ttsTxt"></span></label>
       <span class="mode" id="mode"></span>
       <button type="button" class="mic" id="gear" aria-expanded="false" aria-controls="sheet">
@@ -338,12 +337,9 @@ function saveS(){try{localStorage.setItem('triage-settings',JSON.stringify(S))}c
 function t(k,...a){const v=I18N[S.lang][k]!==undefined?I18N[S.lang][k]:I18N.zh[k];return typeof v==='function'?v(...a):v}
 const L=o=>o[S.lang]||o.zh;
 
-let record={},msgs=[],flags=[],done=false,busy=false,demo=false,aiNoted=false;
-let sample=null,dict=null,listening=false,base='',usingWeb=false,photos=[];
-
-function use(n){try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
+let record={},msgs=[],flags=[],done=false,busy=false,demo=false;
+let dict=null,listening=false,base='',photos=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function useAI(){return !!sample&&$('ai').checked&&!demo}
 
 /* ---------- 顏色與字體 ---------- */
 function isDark(){const th=document.documentElement.getAttribute('data-theme');return th==='dark'||(th!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
@@ -453,43 +449,18 @@ function localTurn(text){
   const nx=nextStep();
   if(!nx)finish();else botSay(L(nx.q),L(nx.chips));
 }
-function aiPrompt(){
-  const hist=msgs.filter(m=>m.role!=='note').map(m=>(m.role==='user'?'病人：':'系統：')+m.text).join('\n');
-  return '你是門診的預先問診助理，不是醫師，不做診斷、不建議用藥。語氣親切、簡短。請用「'+LANGN[S.lang]+'」回覆病人，fields 的內容也用同一種語言填寫。\n'+
-  '目標：蒐集這些欄位：chief 主訴、onset 開始時間、location 部位、quality 性質、severity 嚴重度（0到10）、aggravating 加重或緩解因素、associated 伴隨症狀、history 過去病史、meds 目前用藥、allergy 過敏史。\n'+
-  '規則：每次只問一個問題；依主訴挑最相關的追問；已經有的欄位不要重問；約 8 輪內結束；病人若出現緊急徵兆，提醒立刻前往急診或撥 119。\n'+
-  '目前已蒐集：'+JSON.stringify(record)+'\n對話：\n'+hist+'\n'+
-  '只輸出 JSON：{"fields":{"欄位名":"字串"},"reply":"給病人的下一句話（問題或結語）","chips":["最多5個短選項，可為空陣列"],"done":false}。fields 只放本輪新得到或需更新的欄位（欄位名用英文 key）；欄位大致齊全時 done 設為 true。';
-}
-async function aiTurn(){
-  const r=await sample.json(aiPrompt(),{cache:false,modelTier:'quick'});
-  if(!r||typeof r.reply!=='string')throw new Error('bad');
-  const f=r.fields&&typeof r.fields==='object'?r.fields:{};
-  KEYS.forEach(k=>{if(typeof f[k]==='string'&&f[k].trim())record[k]=f[k].trim().slice(0,200)});
-  const chips=Array.isArray(r.chips)?r.chips.filter(c=>typeof c==='string'&&c).slice(0,5).map(c=>c.slice(0,24)):[];
-  const reply=r.reply.slice(0,400);
-  if(r.done===true&&!done)finish(reply);else botSay(reply,chips);
-}
 async function submit(text){
   text=(text||'').trim();
   if(!text||busy)return;
   msgs.push({role:'user',text});
-  let setChief=false;
-  if(!record.chief&&!done){record.chief=text.slice(0,200);setChief=true}
+  if(!record.chief&&!done)record.chief=text.slice(0,200);
   scan(text);
   $('input').value='';base='';autosize();renderChips([]);
   busy=true;renderAll();
   if(done){busy=false;localTurn(text);return}
-  if(useAI()){
-    try{await aiTurn()}
-    catch(e){
-      if(e&&e.code==='not_granted'){$('ai').checked=false;$('aiWrap').hidden=true;sample=null;updateMode()}
-      if(!aiNoted){aiNoted=true;msgs.push({role:'note',text:t('aiDown')})}
-      busy=false;
-      if(setChief){const nx=nextStep();if(nx)botSay(L(nx.q),L(nx.chips));else finish()}
-      else localTurn(text);
-    }
-  }else{await sleep(350);busy=false;localTurn(text)}
+  await sleep(350);
+  busy=false;
+  localTurn(text);
 }
 
 /* ---------- 摘要輸出 ---------- */
@@ -535,18 +506,11 @@ function renderPhotos(){
   $('photoBtn').disabled=photos.length>=3;
 }
 function msgNote(x){msgs.push({role:'note',text:x});renderLog()}
-async function describePhotos(){
+function describePhotos(){
   const n=photos.length;
   record.photo=t('photoN',n);
-  renderRecord();msgNote(t('photoGot',n));
-  if(!useAI())return;
-  try{
-    const lim=await sample.limits();
-    if(!lim||!lim.images)return;
-    const r=await sample('請用「'+LANGN[S.lang]+'」簡短描述（約 60 字以內）照片中看得到的特徵：部位、顏色、範圍大小、有無腫脹、破皮、分泌物。只描述看得到的，不要診斷、不要推測病名、不要建議用藥。如果照片看起來不是身體部位，只用該語言回答「無法辨識為身體部位」。',{images:photos.map(p=>p.blob),cache:false,modelTier:'quick'});
-    const x=((r&&r.text)||'').trim().slice(0,240);
-    if(x&&photos.length){record.photo=t('photoAi',photos.length,x);renderRecord()}
-  }catch(e){}
+  renderRecord();
+  msgNote(t('photoGot',n)+' '+(S.lang==='zh'?'照片只暫存在本頁，不會上傳或加入文字摘要；如需給醫師查看，請另外出示原始照片。':'Photos remain on this page only; they are not uploaded or included in the text summary. Show the original photos to your clinician separately.'));
 }
 $('photoBtn').onclick=()=>{if(photos.length<3)$('photoIn').click()};
 $('photoIn').addEventListener('change',async e=>{
@@ -580,7 +544,7 @@ function makeWebSpeech(){
 /* ---------- 重新開始與示範 ---------- */
 function reset(){
   try{speechSynthesis.cancel()}catch(e){}
-  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;
+  record={};msgs=[];flags=[];done=false;busy=false;
   photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];renderPhotos();
   $('copybox').hidden=true;renderAlert();
   msgs.push({role:'bot',text:t('greet')});
@@ -630,17 +594,15 @@ function setLang(l){
 
 /* ---------- 靜態文字 ---------- */
 function updateMode(){
-  const ai=!!sample&&$('ai').checked;
-  $('mode').textContent=ai?t('modeAi'):t('modeRule');
+  $('mode').textContent=t('modeRule');
   let x=t('foot');
-  if(ai)x+=t('footAi');
-  if(usingWeb)x+=t('footWeb');
+  if(dict)x+=t('footWeb');
   $('foot').textContent=x;
 }
 function applyStatic(){
   document.documentElement.lang=HTML_LANG[S.lang];
   $('h1').textContent=t('app');$('tag').textContent=t('tag');
-  $('aiTxt').textContent=t('ai');$('ttsTxt').textContent=t('tts');
+  $('ttsTxt').textContent=t('tts');
   $('input').placeholder=t('ph');$('send').textContent=t('send');
   $('mic').setAttribute('aria-label',t('mic'));$('photoBtn').setAttribute('aria-label',t('photoBtn'));
   $('gear').setAttribute('aria-label',t('settings'));$('sheet').setAttribute('aria-label',t('settings'));
@@ -671,14 +633,14 @@ $('mic').onclick=async()=>{
 };
 
 applyFs();applyPalette();applyStatic();reset();
-use('sample').then(s=>{if(s){sample=s;$('aiWrap').hidden=false;updateMode()}});
-use('dictation').then(d=>{
-  if(!d){d=makeWebSpeech();if(d){usingWeb=true;updateMode()}}
-  if(!d)return;dict=d;$('mic').hidden=false;$('micHint').hidden=false;
-  d.onPartial(({text})=>{$('input').value=base+text;autosize()});
-  d.onFinal(({text})=>{base=base+text;$('input').value=base;autosize()});
-  d.onState(({state})=>{listening=state==='listening';$('mic').classList.toggle('on',listening);$('mic').setAttribute('aria-pressed',String(listening))});
-});
+dict=makeWebSpeech();
+if(dict){
+  $('mic').hidden=false;$('micHint').hidden=false;
+  dict.onPartial(({text})=>{$('input').value=base+text;autosize()});
+  dict.onFinal(({text})=>{base=base+text;$('input').value=base;autosize()});
+  dict.onState(({state})=>{listening=state==='listening';$('mic').classList.toggle('on',listening);$('mic').setAttribute('aria-pressed',String(listening))});
+}
+updateMode();
 </script>
 
 </body>
