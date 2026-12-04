@@ -215,47 +215,44 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 <script>
 /* ---------- 多語系 ---------- */
 const I18N={
-zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可以用說的、打字，也能附上患部照片。',ai:'AI 追問',tts:'朗讀回覆',modeAi:'AI 追問',modeRule:'規則問診',
+zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可以用說的或打字。',tts:'朗讀回覆',modeRule:'規則問診',
  ph:'說說哪裡不舒服（Enter 送出，Shift+Enter 換行）',send:'送出',mic:'語音輸入',photoBtn:'上傳或拍攝患部照片',hint:'按麥克風開始說話，說完再按一次停止，確認文字後送出。',
  rec:'預先問診摘要',copy:'複製摘要',copied:'已複製',demo:'載入示範病例',reset:'重新開始',bring:'看診請帶：健保卡、正在使用的藥品或藥袋、過去的檢查報告。',
  summaryAria:'摘要文字',logAria:'問診對話',recAria:'病史摘要',
- foot:'本系統為學習專題原型，只協助整理病史，不做診斷，也不能取代醫師。請不要輸入身分證字號、電話等個人資料。',footAi:' 開啟 AI 追問時，對話內容與照片會送給 Claude 處理。',footWeb:' 語音辨識由瀏覽器提供，Chrome 可能會把語音送到雲端辨識。',
+ foot:'本系統為學習專題原型，只協助整理病史，不做診斷，也不能取代醫師。請不要輸入身分證字號、電話等個人資料。',footWeb:' 語音辨識由瀏覽器提供，Chrome 可能會把語音送到雲端辨識。',
  notAsked:'尚未詢問',noPhoto:'未附照片',
  labels:{chief:'主訴',onset:'開始時間',location:'部位',quality:'性質',severity:'嚴重度',aggravating:'加重／緩解',associated:'伴隨症狀',history:'過去病史',meds:'目前用藥',allergy:'過敏史',photo:'患部照片'},
  greet:'你好，我是看診前的問診助理。我會問幾個問題，把症狀整理成病史給醫師參考。我不能診斷，也不能取代醫師。',
  closing:'問診完成，謝謝你。',closing2:'重點已整理在右側，看診時可以直接給醫師看。',flagRemind:'提醒：你提到的部分症狀可能需要優先處理，請不要拖延就醫。',extraAck:'已記錄你的補充。還有其他想說的嗎？',
  alertTitle:'你提到的症狀可能需要優先處理',alertGo:'請直接前往急診或撥打 119，不需要等問診完成。',crisis:'如果你現在有傷害自己的想法，請撥 1925（安心專線）或 119，也可以請身邊的人陪你。',
  sumHead:'【預先問診摘要】',sumExtra:'補充',sumFlags:'需優先處理的徵兆',sumFoot:'※ 由學習專題原型整理，非診斷。',
- photoN:n=>'已附 '+n+' 張照片（供醫師查看）',photoAi:(n,x)=>'已附 '+n+' 張照片。AI 描述（非診斷）：'+x,photoGot:n=>'已收到 '+n+' 張照片，會附在摘要裡給醫師看。',photoBad:'有一張照片無法讀取，請換一張。',photoRm:i=>'移除照片 '+i,photoAlt:i=>'患部照片 '+i,
- aiDown:'AI 追問暫時無法使用，已改用規則問診。',micDeny:'瀏覽器沒有允許使用麥克風，請改用打字，或到網站設定開啟麥克風。',langSwitched:'已切換語言。',
+ photoN:n=>'已選擇 '+n+' 張照片（原始照片請另外出示）',photoGot:n=>'已選擇 '+n+' 張照片。照片僅暫存在目前頁面，不會上傳，也不會放進文字摘要；如需給醫師查看，請另外出示原始照片。',photoBad:'有一張照片無法讀取，請換一張。',photoRm:i=>'移除照片 '+i,photoAlt:i=>'患部照片 '+i,micDeny:'瀏覽器沒有允許使用麥克風，請改用打字，或到網站設定開啟麥克風。',langSwitched:'已切換語言。',
  settings:'設定',sLang:'語言',sSize:'字體大小',sColor:'顏色',sDone:'完成',fs:['小','標準','大','特大']},
-en:{app:'Smart Intake',tag:'Tell us about your symptoms before you see the doctor. You can speak, type, or attach a photo.',ai:'AI follow-ups',tts:'Read replies aloud',modeAi:'AI follow-ups',modeRule:'Guided questions',
+en:{app:'Smart Intake',tag:'Tell us about your symptoms before you see the doctor. You can speak or type.',tts:'Read replies aloud',modeRule:'Guided questions',
  ph:'Tell us what feels wrong (Enter to send, Shift+Enter for a new line)',send:'Send',mic:'Voice input',photoBtn:'Upload or take a photo of the affected area',hint:'Tap the microphone to speak, tap again to stop, then check the text and send.',
  rec:'Pre-visit summary',copy:'Copy summary',copied:'Copied',demo:'Load sample case',reset:'Start over',bring:'Please bring your health insurance card, any medicines you take (or their bags), and past test reports.',
  summaryAria:'Summary text',logAria:'Intake conversation',recAria:'Medical history summary',
- foot:'This is a student project prototype. It only helps organize your history. It does not diagnose and cannot replace a doctor. Please do not enter ID numbers, phone numbers, or other personal details.',footAi:' When AI follow-ups are on, your conversation and photos are sent to Claude.',footWeb:' Speech recognition is provided by your browser; Chrome may send audio to the cloud.',
+ foot:'This is a student project prototype. It only helps organize your history. It does not diagnose and cannot replace a doctor. Please do not enter ID numbers, phone numbers, or other personal details.',footWeb:' Speech recognition is provided by your browser; Chrome may send audio to the cloud.',
  notAsked:'Not asked yet',noPhoto:'No photo',
  labels:{chief:'Main complaint',onset:'Started',location:'Location',quality:'Feels like',severity:'Severity',aggravating:'Worse / better with',associated:'Other symptoms',history:'Medical history',meds:'Current medicines',allergy:'Allergies',photo:'Photo of area'},
  greet:"Hello, I'm the pre-visit intake assistant. I'll ask a few questions and organize your symptoms into a history for the doctor. I can't diagnose, and I don't replace a doctor.",
  closing:'All done, thank you.',closing2:'The key points are summarized on the right. You can show them to the doctor.',flagRemind:'Reminder: some symptoms you mentioned may need urgent attention. Please do not delay getting care.',extraAck:'Added. Is there anything else you would like to say?',
  alertTitle:'Some symptoms you mentioned may need urgent attention',alertGo:'Please go to the emergency room or call 119 now. You do not need to finish this intake.',crisis:'If you are having thoughts of hurting yourself, please call 1925 (Taiwan suicide prevention line) or 119, and ask someone nearby to stay with you.',
  sumHead:'[Pre-visit summary] ',sumExtra:'Additional',sumFlags:'Urgent warning signs',sumFoot:'* Organized by a student project prototype. Not a diagnosis.',
- photoN:n=>n+' photo(s) attached for the doctor',photoAi:(n,x)=>n+' photo(s) attached. AI description (not a diagnosis): '+x,photoGot:n=>'Received '+n+' photo(s). They will be attached to the summary for the doctor.',photoBad:"One photo couldn't be read. Please try another.",photoRm:i=>'Remove photo '+i,photoAlt:i=>'Photo of area '+i,
- aiDown:'AI follow-ups are unavailable right now, so guided questions are being used.',micDeny:'The browser did not allow the microphone. Please type instead, or enable the microphone in site settings.',langSwitched:'Language changed.',
+ photoN:n=>n+' photo(s) selected. Show the original images separately.',photoGot:n=>'Selected '+n+' photo(s). Images stay on this page, are not uploaded, and are not included in the text summary. Show the original images to your clinician separately.',photoBad:"One photo couldn't be read. Please try another.",photoRm:i=>'Remove photo '+i,photoAlt:i=>'Photo of area '+i,micDeny:'The browser did not allow the microphone. Please type instead, or enable the microphone in site settings.',langSwitched:'Language changed.',
  settings:'Settings',sLang:'Language',sSize:'Text size',sColor:'Color',sDone:'Done',fs:['Small','Standard','Large','Extra large']},
-vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết triệu chứng trước khi gặp bác sĩ. Bạn có thể nói, gõ chữ hoặc đính kèm ảnh.',ai:'AI hỏi tiếp',tts:'Đọc to câu trả lời',modeAi:'AI hỏi tiếp',modeRule:'Câu hỏi có sẵn',
+vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết triệu chứng trước khi gặp bác sĩ. Bạn có thể nói hoặc gõ chữ.',tts:'Đọc to câu trả lời',modeRule:'Câu hỏi có sẵn',
  ph:'Bạn thấy không khỏe ở đâu? (Enter để gửi, Shift+Enter xuống dòng)',send:'Gửi',mic:'Nhập bằng giọng nói',photoBtn:'Tải lên hoặc chụp ảnh vùng bị bệnh',hint:'Nhấn micro để nói, nhấn lại để dừng, rồi kiểm tra chữ và gửi.',
  rec:'Tóm tắt trước khi khám',copy:'Sao chép tóm tắt',copied:'Đã sao chép',demo:'Tải ca bệnh mẫu',reset:'Làm lại',bring:'Khi đi khám, vui lòng mang theo thẻ bảo hiểm y tế, thuốc đang dùng (hoặc túi thuốc) và các kết quả xét nghiệm trước đây.',
  summaryAria:'Nội dung tóm tắt',logAria:'Cuộc trò chuyện hỏi bệnh',recAria:'Tóm tắt bệnh sử',
- foot:'Đây là sản phẩm mẫu của một dự án học tập. Hệ thống chỉ giúp sắp xếp bệnh sử, không chẩn đoán và không thay thế bác sĩ. Vui lòng không nhập số căn cước, số điện thoại hay thông tin cá nhân khác.',footAi:' Khi bật AI hỏi tiếp, nội dung trò chuyện và ảnh sẽ được gửi cho Claude xử lý.',footWeb:' Nhận dạng giọng nói do trình duyệt cung cấp; Chrome có thể gửi âm thanh lên đám mây.',
+ foot:'Đây là sản phẩm mẫu của một dự án học tập. Hệ thống chỉ giúp sắp xếp bệnh sử, không chẩn đoán và không thay thế bác sĩ. Vui lòng không nhập số căn cước, số điện thoại hay thông tin cá nhân khác.',footWeb:' Nhận dạng giọng nói do trình duyệt cung cấp; Chrome có thể gửi âm thanh lên đám mây.',
  notAsked:'Chưa hỏi',noPhoto:'Chưa có ảnh',
  labels:{chief:'Lý do khám',onset:'Bắt đầu từ',location:'Vị trí',quality:'Cảm giác',severity:'Mức độ',aggravating:'Nặng hơn / đỡ hơn khi',associated:'Triệu chứng kèm theo',history:'Bệnh sử',meds:'Thuốc đang dùng',allergy:'Dị ứng',photo:'Ảnh vùng bị bệnh'},
  greet:'Xin chào, tôi là trợ lý hỏi bệnh trước khi khám. Tôi sẽ hỏi vài câu rồi sắp xếp triệu chứng thành bệnh sử để bác sĩ tham khảo. Tôi không thể chẩn đoán và không thay thế bác sĩ.',
  closing:'Đã xong, cảm ơn bạn.',closing2:'Các điểm chính đã được tóm tắt ở bên phải. Bạn có thể đưa cho bác sĩ xem khi khám.',flagRemind:'Lưu ý: một số triệu chứng bạn nêu có thể cần xử lý khẩn cấp. Xin đừng trì hoãn việc đi khám.',extraAck:'Đã ghi lại phần bổ sung. Bạn còn muốn nói thêm gì không?',
  alertTitle:'Một số triệu chứng bạn nêu có thể cần xử lý khẩn cấp',alertGo:'Vui lòng đến ngay khoa cấp cứu hoặc gọi 119, không cần chờ hoàn tất phần hỏi bệnh.',crisis:'Nếu bạn đang có ý nghĩ làm hại bản thân, hãy gọi 1925 (đường dây phòng chống tự tử của Đài Loan) hoặc 119 và nhờ người bên cạnh ở cùng bạn.',
  sumHead:'【Tóm tắt trước khi khám】',sumExtra:'Bổ sung',sumFlags:'Dấu hiệu cần xử lý khẩn cấp',sumFoot:'* Do sản phẩm mẫu dự án học tập sắp xếp, không phải chẩn đoán.',
- photoN:n=>'Đã đính kèm '+n+' ảnh để bác sĩ xem',photoAi:(n,x)=>'Đã đính kèm '+n+' ảnh. Mô tả của AI (không phải chẩn đoán): '+x,photoGot:n=>'Đã nhận '+n+' ảnh, sẽ được đính kèm vào bản tóm tắt cho bác sĩ.',photoBad:'Không đọc được một ảnh, vui lòng thử ảnh khác.',photoRm:i=>'Xóa ảnh '+i,photoAlt:i=>'Ảnh vùng bị bệnh '+i,
- aiDown:'AI hỏi tiếp tạm thời không dùng được, đã chuyển sang câu hỏi có sẵn.',micDeny:'Trình duyệt chưa cho phép dùng micro. Vui lòng gõ chữ hoặc bật micro trong cài đặt trang.',langSwitched:'Đã đổi ngôn ngữ.',
+ photoN:n=>'Đã chọn '+n+' ảnh. Vui lòng xuất trình ảnh gốc riêng.',photoGot:n=>'Đã chọn '+n+' ảnh. Ảnh chỉ lưu tạm trên trang này, không được tải lên và không có trong bản tóm tắt văn bản. Nếu cần, hãy xuất trình ảnh gốc riêng cho bác sĩ.',photoBad:'Không đọc được một ảnh, vui lòng thử ảnh khác.',photoRm:i=>'Xóa ảnh '+i,photoAlt:i=>'Ảnh vùng bị bệnh '+i,micDeny:'Trình duyệt chưa cho phép dùng micro. Vui lòng gõ chữ hoặc bật micro trong cài đặt trang.',langSwitched:'Đã đổi ngôn ngữ.',
  settings:'Cài đặt',sLang:'Ngôn ngữ',sSize:'Cỡ chữ',sColor:'Màu sắc',sDone:'Xong',fs:['Nhỏ','Chuẩn','Lớn','Rất lớn']}
 };
 const LANGS=[['zh','繁體中文'],['en','English'],['vi','Tiếng Việt']];
@@ -510,7 +507,7 @@ function describePhotos(){
   const n=photos.length;
   record.photo=t('photoN',n);
   renderRecord();
-  msgNote(t('photoGot',n)+' '+(S.lang==='zh'?'照片只暫存在本頁，不會上傳或加入文字摘要；如需給醫師查看，請另外出示原始照片。':'Photos remain on this page only; they are not uploaded or included in the text summary. Show the original photos to your clinician separately.'));
+  msgNote(t('photoGot',n));
 }
 $('photoBtn').onclick=()=>{if(photos.length<3)$('photoIn').click()};
 $('photoIn').addEventListener('change',async e=>{
