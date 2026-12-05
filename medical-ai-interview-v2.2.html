@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智慧問診台</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23168B75'/%3E%3Cpath fill='white' d='M26 10h12v16h16v12H38v16H26V38H10V26h16z'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+
+:root{
+  --bg:#E4EEF0; --fg:#0F2227; --muted:#49616A;
+  --accent:#0A7B78; --accent-hi:#16A19B; --accent-ink:#FFFFFF; --accent-soft:rgba(10,123,120,.14);
+  --warn:#B42318; --warn-soft:rgba(220,60,40,.14);
+  --glass:rgba(255,255,255,.46); --glass-strong:rgba(255,255,255,.72); --glass-in:rgba(255,255,255,.52);
+  --edge:rgba(255,255,255,.8); --line:rgba(15,34,39,.1); --sheen:rgba(255,255,255,.5); --solid:#F4F9F9;
+  --shadow:0 10px 36px rgba(20,70,80,.14),0 1px 3px rgba(20,70,80,.08);
+  --inset:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);
+  --fs:1; --glow:rgba(10,123,120,.3);
+  --b1:rgba(70,200,190,.55); --b2:rgba(90,160,255,.42); --b3:rgba(160,235,205,.55);
+  --font-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1417; --fg:#E8F2F2; --muted:#9AB1B5;
+    --accent:#3CC2BB; --accent-hi:#6BDDD6; --accent-ink:#04201F; --accent-soft:rgba(60,194,187,.18);
+    --warn:#FF8A7A; --warn-soft:rgba(255,110,90,.18);
+    --glass:rgba(30,52,58,.45); --glass-strong:rgba(44,70,76,.66); --glass-in:rgba(10,24,28,.45);
+    --edge:rgba(255,255,255,.16); --line:rgba(255,255,255,.11); --sheen:rgba(255,255,255,.1); --solid:#14262A;
+    --shadow:0 12px 40px rgba(0,0,0,.45);
+    --inset:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);
+    --b1:rgba(20,140,135,.5); --b2:rgba(40,90,200,.4); --b3:rgba(30,120,100,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1417; --fg:#E8F2F2; --muted:#9AB1B5;
+  --accent:#3CC2BB; --accent-hi:#6BDDD6; --accent-ink:#04201F; --accent-soft:rgba(60,194,187,.18);
+  --warn:#FF8A7A; --warn-soft:rgba(255,110,90,.18);
+  --glass:rgba(30,52,58,.45); --glass-strong:rgba(44,70,76,.66); --glass-in:rgba(10,24,28,.45);
+  --edge:rgba(255,255,255,.16); --line:rgba(255,255,255,.11); --sheen:rgba(255,255,255,.1); --solid:#14262A;
+  --shadow:0 12px 40px rgba(0,0,0,.45);
+  --inset:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);
+  --b1:rgba(20,140,135,.5); --b2:rgba(40,90,200,.4); --b3:rgba(30,120,100,.4); color-scheme:dark;
+}
+*{box-sizing:border-box}
+:root:lang(ja){--font-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif}
+:root:lang(ko){--font-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+:root:lang(th){--font-body:-apple-system,BlinkMacSystemFont,"Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:calc(15px*var(--fs));line-height:1.6;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 50vmax at 8% 0%,var(--b1),transparent 62%),
+             radial-gradient(52vmax 46vmax at 98% 18%,var(--b2),transparent 62%),
+             radial-gradient(58vmax 50vmax at 55% 105%,var(--b3),transparent 62%)}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,p{margin:0}
+.top,.chat,.record,.sheet{background:linear-gradient(180deg,var(--sheen),transparent 38%),var(--glass);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid var(--edge);box-shadow:var(--shadow),var(--inset)}
+.top{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;padding:10px 18px 10px 12px;border-radius:34px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(150deg,var(--accent-hi),var(--accent));position:relative;flex:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px var(--glow)}
+.mark::before,.mark::after{content:"";position:absolute;background:var(--accent-ink);border-radius:2px}
+.mark::before{left:17px;top:9px;width:6px;height:22px}
+.mark::after{left:9px;top:17px;width:22px;height:6px}
+h1{font-size:calc(21px*var(--fs));font-weight:700;letter-spacing:.02em}
+.brand p{color:var(--muted);font-size:calc(13px*var(--fs))}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.sw{display:flex;gap:6px;align-items:center;font-size:calc(13px*var(--fs));color:var(--muted);cursor:pointer}
+.sw input{accent-color:var(--accent);width:16px;height:16px}
+.mode{font-family:var(--font-mono);font-size:calc(12px*var(--fs));padding:3px 10px;border:1px solid var(--edge);border-radius:999px;color:var(--muted);background:var(--glass-in);box-shadow:var(--inset)}
+.alert{border:1px solid var(--warn);background:linear-gradient(180deg,var(--sheen),transparent 50%),var(--warn-soft);color:var(--fg);border-radius:26px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:var(--shadow)}
+.alert strong{color:var(--warn)}
+.alert ul{margin:0;padding-left:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chat,.record{border-radius:30px;min-width:0}
+.chat{display:flex;flex-direction:column}
+.log{padding:20px 18px 16px;display:flex;flex-direction:column;gap:10px;height:min(56vh,520px);min-height:300px;overflow-y:auto}
+.msg{max-width:86%;padding:9px 15px;border-radius:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--inset),0 2px 10px rgba(20,70,80,.07);align-self:flex-start;border-bottom-left-radius:8px}
+.msg.user{background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px var(--glow)}
+.msg.note{align-self:center;font-size:calc(12.5px*var(--fs));color:var(--muted);background:transparent;border:1px dashed var(--line);max-width:100%;box-shadow:none}
+.typing{display:inline-flex;gap:4px;padding:13px 16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.35;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
+.chips:empty{display:none}
+.chip{font:inherit;font-size:calc(13.5px*var(--fs));padding:6px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-in);color:var(--accent);cursor:pointer;
+  box-shadow:var(--inset);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chip:hover{background:var(--glass-strong)}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:12px 16px 16px}
+textarea{flex:1;min-width:0;font:inherit;resize:none;border:1px solid var(--edge);border-radius:22px;padding:10px 16px;background:var(--glass-in);color:var(--fg);max-height:120px;
+  box-shadow:inset 0 1px 4px rgba(20,70,80,.1)}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:9px 20px;background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--accent-ink);cursor:pointer;min-height:42px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px var(--glow)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--glass-in);color:var(--accent);border:1px solid var(--edge);box-shadow:var(--inset)}
+.mic{width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--edge);background:var(--glass-in);color:var(--accent);cursor:pointer;flex:none;
+  box-shadow:var(--inset),0 2px 8px rgba(20,70,80,.08)}
+.mic:disabled{opacity:.5;cursor:default}
+.mic.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.mic svg{width:20px;height:20px}
+.hint{font-size:calc(12px*var(--fs));color:var(--muted);padding:0 20px 14px;margin-top:-6px}
+.record{padding:20px;display:flex;flex-direction:column;gap:14px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rhead h2{font-size:calc(16px*var(--fs))}
+.rhead span{font-family:var(--font-mono);font-size:calc(12px*var(--fs));color:var(--muted)}
+.bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-hi),var(--accent));border-radius:4px;transition:width .3s}
+dl{margin:0;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+dt{color:var(--muted);font-size:calc(13px*var(--fs))}
+dd{margin:0;overflow-wrap:anywhere}
+dd.empty{color:var(--muted);opacity:.65}
+.sev{display:flex;gap:2px;margin-top:4px}
+.sev b{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sev b.on{background:var(--warn)}
+.bring{font-size:calc(13px*var(--fs));color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.copybox{width:100%;min-height:150px;font-family:var(--font-mono);font-size:calc(12px*var(--fs));border-radius:18px}
+.foot{font-size:calc(12px*var(--fs));color:var(--muted);padding:0 8px}
+.photos{display:flex;gap:8px;padding:0 18px 8px;flex-wrap:wrap}
+.photos:empty{display:none}
+.thumb{position:relative;width:64px;height:64px;border-radius:16px;overflow:hidden;border:1px solid var(--edge);box-shadow:var(--shadow)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:calc(12px*var(--fs));line-height:1;cursor:pointer;padding:0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top,.chat,.record,.sheet{background:var(--solid)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .top,.chat,.record,.sheet{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+.sheet{padding:18px 20px;border-radius:30px;display:flex;flex-direction:column;gap:16px}
+.sgroup h3{margin:0 0 8px;font-size:calc(13px*var(--fs));color:var(--muted);font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:calc(13.5px*var(--fs));padding:6px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-in);color:var(--fg);cursor:pointer;box-shadow:var(--inset)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--accent-ink);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px var(--glow)}
+.pals{display:flex;flex-wrap:wrap;gap:14px}
+.pal{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit;font-size:calc(12px*var(--fs));max-width:84px;text-align:center}
+.pal i{width:42px;height:42px;border-radius:50%;border:2px solid var(--edge);display:block;box-shadow:var(--inset)}
+.pal[aria-pressed="true"]{color:var(--fg);font-weight:600}
+.pal[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div><h1 id="h1"></h1><p id="tag"></p></div>
+    </div>
+    <div class="opts">
+      <label class="sw" id="aiWrap" hidden><input type="checkbox" id="ai" checked><span id="aiTxt"></span></label>
+      <label class="sw"><input type="checkbox" id="tts"><span id="ttsTxt"></span></label>
+      <span class="mode" id="mode"></span>
+      <button type="button" class="mic" id="gear" aria-expanded="false" aria-controls="sheet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="sheet" id="sheet" hidden>
+    <div class="sgroup"><h3 id="sLang"></h3><div class="seg" id="langSeg"></div></div>
+    <div class="sgroup"><h3 id="sSize"></h3><div class="seg" id="fsSeg"></div></div>
+    <div class="sgroup"><h3 id="sColor"></h3><div class="pals" id="palBox"></div></div>
+    <div class="actions"><button class="btn" id="sDone" type="button"></button></div>
+  </section>
+
+  <div class="alert" id="alert" role="alert" hidden></div>
+
+  <main class="grid">
+    <section class="chat" id="chatSec">
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="photos" id="photos"></div>
+      <form class="composer" id="form">
+        <button type="button" class="mic" id="mic" hidden aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button type="button" class="mic" id="photoBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </button>
+        <input type="file" id="photoIn" accept="image/*" multiple hidden>
+        <textarea id="input" rows="1"></textarea>
+        <button type="submit" class="btn" id="send"></button>
+      </form>
+      <p class="hint" id="micHint" hidden></p>
+    </section>
+
+    <aside class="record" id="recSec">
+      <div class="rhead"><h2 id="recTitle"></h2><span id="prog">0 / 9</span></div>
+      <div class="bar" aria-hidden="true"><i id="progBar"></i></div>
+      <dl id="rows"></dl>
+      <p class="bring" id="bring"></p>
+      <div class="actions">
+        <button class="btn" id="copy" type="button"></button>
+        <button class="btn ghost" id="demo" type="button"></button>
+        <button class="btn ghost" id="reset" type="button"></button>
+      </div>
+      <textarea class="copybox" id="copybox" readonly hidden></textarea>
+    </aside>
+  </main>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+/* ---------- 多語系 ---------- */
+const I18N={
+zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可以用說的、打字，也能附上患部照片。',ai:'AI 追問',tts:'朗讀回覆',modeAi:'AI 追問',modeRule:'規則問診',
+ ph:'說說哪裡不舒服（Enter 送出，Shift+Enter 換行）',send:'送出',mic:'語音輸入',photoBtn:'上傳或拍攝患部照片',hint:'按麥克風開始說話，說完再按一次停止，確認文字後送出。',
+ rec:'預先問診摘要',copy:'複製摘要',copied:'已複製',demo:'載入示範病例',reset:'重新開始',bring:'看診請帶：健保卡、正在使用的藥品或藥袋、過去的檢查報告。',
+ summaryAria:'摘要文字',logAria:'問診對話',recAria:'病史摘要',
+ foot:'本系統為學習專題原型，只協助整理病史，不做診斷，也不能取代醫師。請不要輸入身分證字號、電話等個人資料。',footAi:' 開啟 AI 追問時，對話文字會傳送至 AI 後端；照片不會傳給 AI，也不會包含在文字摘要中。',footWeb:' 語音辨識由瀏覽器提供，Chrome 可能會把語音送到雲端辨識。',
+ notAsked:'尚未詢問',noPhoto:'未附照片',
+ labels:{chief:'主訴',onset:'開始時間',location:'部位',quality:'性質',severity:'嚴重度',aggravating:'加重／緩解',associated:'伴隨症狀',history:'過去病史',meds:'目前用藥',allergy:'過敏史',photo:'患部照片'},
+ greet:'你好，我是看診前的問診助理。我會問幾個問題，把症狀整理成病史給醫師參考。我不能診斷，也不能取代醫師。',
+ closing:'問診完成，謝謝你。',closing2:'重點已整理在右側，看診時可以直接給醫師看。',flagRemind:'提醒：你提到的部分症狀可能需要優先處理，請不要拖延就醫。',extraAck:'已記錄你的補充。還有其他想說的嗎？',
+ alertTitle:'你提到的症狀可能需要優先處理',alertGo:'請直接前往急診或撥打 119，不需要等問診完成。',crisis:'如果你現在有傷害自己的想法，請撥 1925（安心專線）或 119，也可以請身邊的人陪你。',
+ sumHead:'【預先問診摘要】',sumExtra:'補充',sumFlags:'需優先處理的徵兆',sumFoot:'※ 由學習專題原型整理，非診斷。',
+ photoN:n=>'已附 '+n+' 張照片（供醫師查看）',photoAi:(n,x)=>'已附 '+n+' 張照片。AI 描述（非診斷）：'+x,photoGot:n=>'已收到 '+n+' 張照片，會附在摘要裡給醫師看。',photoBad:'有一張照片無法讀取，請換一張。',photoRm:i=>'移除照片 '+i,photoAlt:i=>'患部照片 '+i,
+ aiDown:'AI 追問暫時無法使用，已改用規則問診。',micDeny:'瀏覽器沒有允許使用麥克風，請改用打字，或到網站設定開啟麥克風。',langSwitched:'已切換語言。',
+ settings:'設定',sLang:'語言',sSize:'字體大小',sColor:'顏色',sDone:'完成',fs:['小','標準','大','特大']},
+en:{app:'Smart Intake',tag:'Tell us about your symptoms before you see the doctor. You can speak, type, or attach a photo.',ai:'AI follow-ups',tts:'Read replies aloud',modeAi:'AI follow-ups',modeRule:'Guided questions',
+ ph:'Tell us what feels wrong (Enter to send, Shift+Enter for a new line)',send:'Send',mic:'Voice input',photoBtn:'Upload or take a photo of the affected area',hint:'Tap the microphone to speak, tap again to stop, then check the text and send.',
+ rec:'Pre-visit summary',copy:'Copy summary',copied:'Copied',demo:'Load sample case',reset:'Start over',bring:'Please bring your health insurance card, any medicines you take (or their bags), and past test reports.',
+ summaryAria:'Summary text',logAria:'Intake conversation',recAria:'Medical history summary',
+ foot:'This is a student project prototype. It only helps organize your history. It does not diagnose and cannot replace a doctor. Please do not enter ID numbers, phone numbers, or other personal details.',footAi:' When AI follow-ups are on, conversation text is sent to the AI backend. Photos are not sent to the AI or included in the text summary.',footWeb:' Speech recognition is provided by your browser; Chrome may send audio to the cloud.',
+ notAsked:'Not asked yet',noPhoto:'No photo',
+ labels:{chief:'Main complaint',onset:'Started',location:'Location',quality:'Feels like',severity:'Severity',aggravating:'Worse / better with',associated:'Other symptoms',history:'Medical history',meds:'Current medicines',allergy:'Allergies',photo:'Photo of area'},
+ greet:"Hello, I'm the pre-visit intake assistant. I'll ask a few questions and organize your symptoms into a history for the doctor. I can't diagnose, and I don't replace a doctor.",
+ closing:'All done, thank you.',closing2:'The key points are summarized on the right. You can show them to the doctor.',flagRemind:'Reminder: some symptoms you mentioned may need urgent attention. Please do not delay getting care.',extraAck:'Added. Is there anything else you would like to say?',
+ alertTitle:'Some symptoms you mentioned may need urgent attention',alertGo:'Please go to the emergency room or call 119 now. You do not need to finish this intake.',crisis:'If you are having thoughts of hurting yourself, please call 1925 (Taiwan suicide prevention line) or 119, and ask someone nearby to stay with you.',
+ sumHead:'[Pre-visit summary] ',sumExtra:'Additional',sumFlags:'Urgent warning signs',sumFoot:'* Organized by a student project prototype. Not a diagnosis.',
+ photoN:n=>n+' photo(s) attached for the doctor',photoAi:(n,x)=>n+' photo(s) attached. AI description (not a diagnosis): '+x,photoGot:n=>'Received '+n+' photo(s). They will be attached to the summary for the doctor.',photoBad:"One photo couldn't be read. Please try another.",photoRm:i=>'Remove photo '+i,photoAlt:i=>'Photo of area '+i,
+ aiDown:'AI follow-ups are unavailable right now, so guided questions are being used.',micDeny:'The browser did not allow the microphone. Please type instead, or enable the microphone in site settings.',langSwitched:'Language changed.',
+ settings:'Settings',sLang:'Language',sSize:'Text size',sColor:'Color',sDone:'Done',fs:['Small','Standard','Large','Extra large']},
+vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết triệu chứng trước khi gặp bác sĩ. Bạn có thể nói, gõ chữ hoặc đính kèm ảnh.',ai:'AI hỏi tiếp',tts:'Đọc to câu trả lời',modeAi:'AI hỏi tiếp',modeRule:'Câu hỏi có sẵn',
+ ph:'Bạn thấy không khỏe ở đâu? (Enter để gửi, Shift+Enter xuống dòng)',send:'Gửi',mic:'Nhập bằng giọng nói',photoBtn:'Tải lên hoặc chụp ảnh vùng bị bệnh',hint:'Nhấn micro để nói, nhấn lại để dừng, rồi kiểm tra chữ và gửi.',
+ rec:'Tóm tắt trước khi khám',copy:'Sao chép tóm tắt',copied:'Đã sao chép',demo:'Tải ca bệnh mẫu',reset:'Làm lại',bring:'Khi đi khám, vui lòng mang theo thẻ bảo hiểm y tế, thuốc đang dùng (hoặc túi thuốc) và các kết quả xét nghiệm trước đây.',
+ summaryAria:'Nội dung tóm tắt',logAria:'Cuộc trò chuyện hỏi bệnh',recAria:'Tóm tắt bệnh sử',
+ foot:'Đây là sản phẩm mẫu của một dự án học tập. Hệ thống chỉ giúp sắp xếp bệnh sử, không chẩn đoán và không thay thế bác sĩ. Vui lòng không nhập số căn cước, số điện thoại hay thông tin cá nhân khác.',footAi:' Khi bật AI hỏi tiếp, nội dung trò chuyện dạng văn bản sẽ được gửi đến máy chủ AI. Ảnh không được gửi cho AI và không nằm trong bản tóm tắt văn bản.',footWeb:' Nhận dạng giọng nói do trình duyệt cung cấp; Chrome có thể gửi âm thanh lên đám mây.',
+ notAsked:'Chưa hỏi',noPhoto:'Chưa có ảnh',
+ labels:{chief:'Lý do khám',onset:'Bắt đầu từ',location:'Vị trí',quality:'Cảm giác',severity:'Mức độ',aggravating:'Nặng hơn / đỡ hơn khi',associated:'Triệu chứng kèm theo',history:'Bệnh sử',meds:'Thuốc đang dùng',allergy:'Dị ứng',photo:'Ảnh vùng bị bệnh'},
+ greet:'Xin chào, tôi là trợ lý hỏi bệnh trước khi khám. Tôi sẽ hỏi vài câu rồi sắp xếp triệu chứng thành bệnh sử để bác sĩ tham khảo. Tôi không thể chẩn đoán và không thay thế bác sĩ.',
+ closing:'Đã xong, cảm ơn bạn.',closing2:'Các điểm chính đã được tóm tắt ở bên phải. Bạn có thể đưa cho bác sĩ xem khi khám.',flagRemind:'Lưu ý: một số triệu chứng bạn nêu có thể cần xử lý khẩn cấp. Xin đừng trì hoãn việc đi khám.',extraAck:'Đã ghi lại phần bổ sung. Bạn còn muốn nói thêm gì không?',
+ alertTitle:'Một số triệu chứng bạn nêu có thể cần xử lý khẩn cấp',alertGo:'Vui lòng đến ngay khoa cấp cứu hoặc gọi 119, không cần chờ hoàn tất phần hỏi bệnh.',crisis:'Nếu bạn đang có ý nghĩ làm hại bản thân, hãy gọi 1925 (đường dây phòng chống tự tử của Đài Loan) hoặc 119 và nhờ người bên cạnh ở cùng bạn.',
+ sumHead:'【Tóm tắt trước khi khám】',sumExtra:'Bổ sung',sumFlags:'Dấu hiệu cần xử lý khẩn cấp',sumFoot:'* Do sản phẩm mẫu dự án học tập sắp xếp, không phải chẩn đoán.',
+ photoN:n=>'Đã đính kèm '+n+' ảnh để bác sĩ xem',photoAi:(n,x)=>'Đã đính kèm '+n+' ảnh. Mô tả của AI (không phải chẩn đoán): '+x,photoGot:n=>'Đã nhận '+n+' ảnh, sẽ được đính kèm vào bản tóm tắt cho bác sĩ.',photoBad:'Không đọc được một ảnh, vui lòng thử ảnh khác.',photoRm:i=>'Xóa ảnh '+i,photoAlt:i=>'Ảnh vùng bị bệnh '+i,
+ aiDown:'AI hỏi tiếp tạm thời không dùng được, đã chuyển sang câu hỏi có sẵn.',micDeny:'Trình duyệt chưa cho phép dùng micro. Vui lòng gõ chữ hoặc bật micro trong cài đặt trang.',langSwitched:'Đã đổi ngôn ngữ.',
+ settings:'Cài đặt',sLang:'Ngôn ngữ',sSize:'Cỡ chữ',sColor:'Màu sắc',sDone:'Xong',fs:['Nhỏ','Chuẩn','Lớn','Rất lớn']},
+ id:{app:'Formulir Keluhan Pintar',tag:'Ceritakan keluhan Anda sebelum bertemu dokter. Anda bisa berbicara, mengetik, atau melampirkan foto.',ai:'Pertanyaan lanjutan AI',tts:'Bacakan balasan',modeAi:'Pertanyaan lanjutan AI',modeRule:'Pertanyaan terpandu',
+ ph:'Ceritakan bagian mana yang tidak enak (Enter untuk kirim, Shift+Enter untuk baris baru)',send:'Kirim',mic:'Input suara',photoBtn:'Unggah atau ambil foto bagian yang sakit',hint:'Ketuk mikrofon untuk berbicara, ketuk lagi untuk berhenti, lalu periksa teks dan kirim.',
+ rec:'Ringkasan sebelum berobat',copy:'Salin ringkasan',copied:'Tersalin',demo:'Muat contoh kasus',reset:'Mulai ulang',bring:'Saat berobat, mohon bawa kartu asuransi kesehatan, obat yang sedang diminum (atau kantong obatnya), dan hasil pemeriksaan sebelumnya.',
+ summaryAria:'Teks ringkasan',logAria:'Percakapan keluhan',recAria:'Ringkasan riwayat kesehatan',
+ foot:'Ini adalah prototipe proyek pembelajaran. Sistem hanya membantu merapikan riwayat keluhan, tidak mendiagnosis, dan tidak menggantikan dokter. Mohon jangan memasukkan nomor identitas, nomor telepon, atau data pribadi lainnya.',footAi:' Saat pertanyaan lanjutan AI aktif, teks percakapan dikirim ke server AI. Foto tidak dikirim ke AI dan tidak disertakan dalam ringkasan teks.',footWeb:' Pengenalan suara disediakan oleh browser; Chrome dapat mengirim audio ke cloud.',
+ notAsked:'Belum ditanyakan',noPhoto:'Belum ada foto',
+ labels:{chief:'Keluhan utama',onset:'Mulai sejak',location:'Lokasi',quality:'Rasanya',severity:'Tingkat keparahan',aggravating:'Memburuk / membaik saat',associated:'Gejala lain',history:'Riwayat penyakit',meds:'Obat yang sedang diminum',allergy:'Alergi',photo:'Foto bagian yang sakit'},
+ greet:'Halo, saya asisten tanya jawab sebelum berobat. Saya akan mengajukan beberapa pertanyaan lalu merangkum keluhan Anda menjadi riwayat untuk dokter. Saya tidak bisa mendiagnosis dan tidak menggantikan dokter.',
+ closing:'Selesai, terima kasih.',closing2:'Poin-poin penting sudah dirangkum di sebelah kanan. Anda bisa menunjukkannya kepada dokter.',flagRemind:'Pengingat: beberapa gejala yang Anda sebutkan mungkin perlu penanganan segera. Mohon jangan menunda untuk berobat.',extraAck:'Tambahan sudah dicatat. Apakah ada hal lain yang ingin Anda sampaikan?',
+ alertTitle:'Beberapa gejala yang Anda sebutkan mungkin perlu penanganan segera',alertGo:'Mohon segera ke unit gawat darurat atau hubungi 119. Anda tidak perlu menyelesaikan sesi ini.',crisis:'Jika Anda sedang berpikir untuk menyakiti diri sendiri, mohon hubungi 1925 (layanan pencegahan bunuh diri Taiwan) atau 119, dan minta seseorang di dekat Anda untuk menemani.',
+ sumHead:'[Ringkasan sebelum berobat] ',sumExtra:'Tambahan',sumFlags:'Tanda bahaya yang perlu penanganan segera',sumFoot:'* Dirangkum oleh prototipe proyek pembelajaran. Bukan diagnosis.',
+ photoN:n=>n+' foto dilampirkan untuk dokter',photoAi:(n,x)=>n+' foto dilampirkan. Deskripsi AI (bukan diagnosis): '+x,photoGot:n=>'Menerima '+n+' foto. Foto akan dilampirkan pada ringkasan untuk dokter.',photoBad:'Satu foto tidak dapat dibaca. Mohon coba foto lain.',photoRm:i=>'Hapus foto '+i,photoAlt:i=>'Foto bagian yang sakit '+i,
+ aiDown:'Pertanyaan lanjutan AI sedang tidak tersedia, jadi pertanyaan terpandu digunakan.',micDeny:'Browser tidak mengizinkan penggunaan mikrofon. Mohon ketik saja, atau aktifkan mikrofon di pengaturan situs.',langSwitched:'Bahasa telah diubah.',
+ settings:'Pengaturan',sLang:'Bahasa',sSize:'Ukuran teks',sColor:'Warna',sDone:'Selesai',fs:['Kecil','Standar','Besar','Sangat besar']},
+ja:{app:'スマート問診',tag:'診察の前に、症状をお聞かせください。話す・入力する・患部の写真を添付する、のどれでもできます。',ai:'AIによる追加質問',tts:'返信を読み上げる',modeAi:'AI追加質問',modeRule:'定型質問',
+ ph:'どこの具合が悪いか教えてください（Enterで送信、Shift+Enterで改行）',send:'送信',mic:'音声入力',photoBtn:'患部の写真をアップロードまたは撮影',hint:'マイクを押して話し、もう一度押すと停止します。文字を確認してから送信してください。',
+ rec:'診察前サマリー',copy:'サマリーをコピー',copied:'コピーしました',demo:'サンプル症例を読み込む',reset:'最初からやり直す',bring:'受診の際は、健康保険証、服用中の薬（またはお薬の袋）、過去の検査結果をお持ちください。',
+ summaryAria:'サマリーのテキスト',logAria:'問診の会話',recAria:'病歴サマリー',
+ foot:'本システムは学習用プロジェクトの試作品です。病歴の整理のみを行い、診断はせず、医師の代わりにもなりません。身分証番号や電話番号などの個人情報は入力しないでください。',footAi:' AI追加質問をオンにすると、会話のテキストがAIのバックエンドに送信されます。写真はAIに送信されず、テキストのサマリーにも含まれません。',footWeb:' 音声認識はブラウザが提供しており、Chromeは音声をクラウドに送信する場合があります。',
+ notAsked:'未確認',noPhoto:'写真なし',
+ labels:{chief:'主訴',onset:'いつから',location:'部位',quality:'症状の感じ',severity:'つらさの程度',aggravating:'悪化・軽減する要因',associated:'随伴症状',history:'既往歴',meds:'服用中の薬',allergy:'アレルギー',photo:'患部の写真'},
+ greet:'こんにちは。診察前の問診アシスタントです。いくつか質問をして、症状を医師向けの病歴にまとめます。診断はできず、医師の代わりにもなりません。',
+ closing:'問診は以上です。ありがとうございました。',closing2:'要点は右側にまとめました。診察の際に医師にお見せください。',flagRemind:'ご注意：お話しの症状の中に、早めの対応が必要なものがあるかもしれません。受診を先延ばしにしないでください。',extraAck:'追加の内容を記録しました。ほかにお伝えしたいことはありますか？',
+ alertTitle:'お話しの症状は、早めの対応が必要な可能性があります',alertGo:'問診が終わるのを待たず、すぐに救急外来を受診するか、119番に電話してください。',crisis:'自分を傷つけたい気持ちがある場合は、1925（台湾の自殺防止ホットライン）または119番に連絡し、近くの人にそばにいてもらってください。',
+ sumHead:'【診察前サマリー】',sumExtra:'補足',sumFlags:'早めの対応が必要な兆候',sumFoot:'※ 学習用プロジェクトの試作品が整理したもので、診断ではありません。',
+ photoN:n=>'写真'+n+'枚を添付（医師が確認できます）',photoAi:(n,x)=>'写真'+n+'枚を添付。AIによる説明（診断ではありません）：'+x,photoGot:n=>'写真'+n+'枚を受け取りました。サマリーに添付して医師にお見せします。',photoBad:'読み込めない写真が1枚ありました。別の写真をお試しください。',photoRm:i=>'写真'+i+'を削除',photoAlt:i=>'患部の写真'+i,
+ aiDown:'AI追加質問は現在ご利用いただけないため、定型質問に切り替えました。',micDeny:'ブラウザでマイクの使用が許可されていません。文字入力で回答するか、サイトの設定でマイクを許可してください。',langSwitched:'言語を切り替えました。',
+ settings:'設定',sLang:'言語',sSize:'文字サイズ',sColor:'色',sDone:'完了',fs:['小','標準','大','特大']},
+ko:{app:'스마트 문진',tag:'진료 전에 증상을 알려 주세요. 말하거나, 입력하거나, 환부 사진을 첨부할 수 있습니다.',ai:'AI 추가 질문',tts:'답변 읽어 주기',modeAi:'AI 추가 질문',modeRule:'정해진 질문',
+ ph:'어디가 불편한지 말씀해 주세요 (Enter로 전송, Shift+Enter로 줄바꿈)',send:'전송',mic:'음성 입력',photoBtn:'환부 사진 올리기 또는 촬영',hint:'마이크를 눌러 말하고, 다시 누르면 멈춥니다. 글자를 확인한 뒤 전송하세요.',
+ rec:'진료 전 요약',copy:'요약 복사',copied:'복사됨',demo:'예시 증례 불러오기',reset:'처음부터 다시',bring:'진료 시 건강보험증, 복용 중인 약(또는 약봉투), 이전 검사 결과를 가져와 주세요.',
+ summaryAria:'요약 텍스트',logAria:'문진 대화',recAria:'병력 요약',
+ foot:'이 시스템은 학습 프로젝트 시제품입니다. 병력을 정리하는 것만 도우며, 진단을 하지 않고 의사를 대신할 수 없습니다. 신분증 번호, 전화번호 등 개인정보는 입력하지 마세요.',footAi:' AI 추가 질문을 켜면 대화 텍스트가 AI 백엔드로 전송됩니다. 사진은 AI에 전송되지 않으며 텍스트 요약에도 포함되지 않습니다.',footWeb:' 음성 인식은 브라우저가 제공하며, Chrome은 음성을 클라우드로 보낼 수 있습니다.',
+ notAsked:'아직 묻지 않음',noPhoto:'사진 없음',
+ labels:{chief:'주 증상',onset:'시작 시점',location:'부위',quality:'느낌',severity:'심한 정도',aggravating:'악화·완화 요인',associated:'동반 증상',history:'과거 병력',meds:'복용 중인 약',allergy:'알레르기',photo:'환부 사진'},
+ greet:'안녕하세요. 진료 전 문진을 도와드리는 도우미입니다. 몇 가지 질문을 드리고, 증상을 의사 선생님께 드릴 병력으로 정리하겠습니다. 저는 진단을 할 수 없고 의사를 대신할 수도 없습니다.',
+ closing:'문진이 끝났습니다. 감사합니다.',closing2:'핵심 내용은 오른쪽에 정리되어 있습니다. 진료 때 의사 선생님께 보여 주세요.',flagRemind:'알림: 말씀하신 증상 중 빨리 조치가 필요한 것이 있을 수 있습니다. 진료를 미루지 마세요.',extraAck:'추가 내용을 기록했습니다. 더 하고 싶은 말씀이 있으신가요?',
+ alertTitle:'말씀하신 증상은 빠른 조치가 필요할 수 있습니다',alertGo:'문진이 끝나기를 기다리지 말고 지금 바로 응급실로 가거나 119에 전화하세요.',crisis:'스스로를 해치고 싶은 생각이 든다면 1925(대만 자살예방 상담전화) 또는 119에 연락하고, 가까이 있는 사람에게 곁에 있어 달라고 부탁하세요.',
+ sumHead:'[진료 전 요약] ',sumExtra:'추가 사항',sumFlags:'빠른 조치가 필요한 징후',sumFoot:'* 학습 프로젝트 시제품이 정리한 내용이며 진단이 아닙니다.',
+ photoN:n=>'사진 '+n+'장 첨부 (의사 확인용)',photoAi:(n,x)=>'사진 '+n+'장 첨부. AI 설명(진단 아님): '+x,photoGot:n=>'사진 '+n+'장을 받았습니다. 요약에 첨부되어 의사 선생님이 볼 수 있습니다.',photoBad:'읽을 수 없는 사진이 한 장 있습니다. 다른 사진을 사용해 주세요.',photoRm:i=>'사진 '+i+' 삭제',photoAlt:i=>'환부 사진 '+i,
+ aiDown:'AI 추가 질문을 지금은 사용할 수 없어 정해진 질문으로 전환했습니다.',micDeny:'브라우저에서 마이크 사용이 허용되지 않았습니다. 글자로 입력하거나 사이트 설정에서 마이크를 허용해 주세요.',langSwitched:'언어가 변경되었습니다.',
+ settings:'설정',sLang:'언어',sSize:'글자 크기',sColor:'색상',sDone:'완료',fs:['작게','보통','크게','매우 크게']},
+th:{app:'ระบบซักประวัติอัจฉริยะ',tag:'บอกอาการของคุณก่อนพบแพทย์ จะพูด พิมพ์ หรือแนบรูปบริเวณที่เป็นก็ได้',ai:'AI ถามต่อ',tts:'อ่านคำตอบออกเสียง',modeAi:'AI ถามต่อ',modeRule:'คำถามที่กำหนดไว้',
+ ph:'บอกว่าไม่สบายตรงไหน (กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)',send:'ส่ง',mic:'พิมพ์ด้วยเสียง',photoBtn:'อัปโหลดหรือถ่ายรูปบริเวณที่เป็น',hint:'แตะไมโครโฟนเพื่อพูด แตะอีกครั้งเพื่อหยุด จากนั้นตรวจสอบข้อความแล้วกดส่ง',
+ rec:'สรุปก่อนพบแพทย์',copy:'คัดลอกสรุป',copied:'คัดลอกแล้ว',demo:'โหลดกรณีตัวอย่าง',reset:'เริ่มใหม่',bring:'เมื่อไปพบแพทย์ กรุณานำบัตรประกันสุขภาพ ยาที่กินอยู่ (หรือซองยา) และผลตรวจครั้งก่อนไปด้วย',
+ summaryAria:'ข้อความสรุป',logAria:'บทสนทนาซักประวัติ',recAria:'สรุปประวัติสุขภาพ',
+ foot:'ระบบนี้เป็นต้นแบบของโปรเจกต์เพื่อการเรียนรู้ ช่วยเรียบเรียงประวัติอาการเท่านั้น ไม่ได้วินิจฉัยโรค และไม่สามารถแทนแพทย์ได้ กรุณาอย่ากรอกเลขบัตรประชาชน เบอร์โทรศัพท์ หรือข้อมูลส่วนตัวอื่น ๆ',footAi:' เมื่อเปิด AI ถามต่อ ข้อความสนทนาจะถูกส่งไปยังเซิร์ฟเวอร์ AI ส่วนรูปถ่ายจะไม่ถูกส่งให้ AI และไม่รวมอยู่ในสรุปที่เป็นข้อความ',footWeb:' การรู้จำเสียงพูดให้บริการโดยเบราว์เซอร์ Chrome อาจส่งเสียงไปประมวลผลบนคลาวด์',
+ notAsked:'ยังไม่ได้ถาม',noPhoto:'ไม่มีรูป',
+ labels:{chief:'อาการสำคัญ',onset:'เริ่มเมื่อ',location:'ตำแหน่ง',quality:'ลักษณะอาการ',severity:'ความรุนแรง',aggravating:'ทำให้แย่ลง / ดีขึ้น',associated:'อาการร่วม',history:'โรคประจำตัว / ประวัติ',meds:'ยาที่ใช้อยู่',allergy:'ประวัติการแพ้',photo:'รูปบริเวณที่เป็น'},
+ greet:'สวัสดีค่ะ ฉันเป็นผู้ช่วยซักประวัติก่อนพบแพทย์ ฉันจะถามสองสามข้อ แล้วเรียบเรียงอาการเป็นประวัติให้แพทย์ดู ฉันวินิจฉัยโรคไม่ได้ และไม่สามารถแทนแพทย์ได้',
+ closing:'ซักประวัติเสร็จแล้ว ขอบคุณค่ะ',closing2:'ประเด็นสำคัญสรุปไว้ทางขวาแล้ว สามารถแสดงให้แพทย์ดูได้ตอนพบแพทย์',flagRemind:'โปรดทราบ: อาการบางอย่างที่คุณพูดถึงอาจต้องได้รับการดูแลโดยเร็ว กรุณาอย่าเลื่อนการไปพบแพทย์',extraAck:'บันทึกข้อมูลเพิ่มเติมแล้ว มีอะไรอยากบอกเพิ่มอีกไหมคะ',
+ alertTitle:'อาการบางอย่างที่คุณพูดถึงอาจต้องได้รับการดูแลโดยเร็ว',alertGo:'กรุณาไปห้องฉุกเฉินหรือโทร 119 ทันที ไม่ต้องรอให้ซักประวัติเสร็จ',crisis:'หากตอนนี้คุณมีความคิดอยากทำร้ายตัวเอง กรุณาโทร 1925 (สายด่วนป้องกันการฆ่าตัวตายของไต้หวัน) หรือ 119 และขอให้คนใกล้ตัวอยู่เป็นเพื่อน',
+ sumHead:'[สรุปก่อนพบแพทย์] ',sumExtra:'ข้อมูลเพิ่มเติม',sumFlags:'สัญญาณอันตรายที่ต้องรีบดูแล',sumFoot:'* เรียบเรียงโดยต้นแบบโปรเจกต์เพื่อการเรียนรู้ ไม่ใช่การวินิจฉัย',
+ photoN:n=>'แนบรูป '+n+' รูป (ให้แพทย์ดู)',photoAi:(n,x)=>'แนบรูป '+n+' รูป คำอธิบายจาก AI (ไม่ใช่การวินิจฉัย): '+x,photoGot:n=>'ได้รับรูป '+n+' รูป จะแนบไว้ในสรุปให้แพทย์ดู',photoBad:'มีรูปหนึ่งรูปที่อ่านไม่ได้ กรุณาลองรูปอื่น',photoRm:i=>'ลบรูปที่ '+i,photoAlt:i=>'รูปบริเวณที่เป็น '+i,
+ aiDown:'AI ถามต่อใช้งานไม่ได้ชั่วคราว จึงเปลี่ยนไปใช้คำถามที่กำหนดไว้',micDeny:'เบราว์เซอร์ไม่อนุญาตให้ใช้ไมโครโฟน กรุณาพิมพ์แทน หรือเปิดสิทธิ์ไมโครโฟนในการตั้งค่าเว็บไซต์',langSwitched:'เปลี่ยนภาษาแล้ว',
+ settings:'ตั้งค่า',sLang:'ภาษา',sSize:'ขนาดตัวอักษร',sColor:'สี',sDone:'เสร็จสิ้น',fs:['เล็ก','มาตรฐาน','ใหญ่','ใหญ่พิเศษ']}
+};
+const LANGS=[['zh','繁體中文'],['en','English'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['ja','日本語'],['ko','한국어'],['th','ภาษาไทย']];
+const HTML_LANG={zh:'zh-Hant',en:'en',vi:'vi',id:'id',ja:'ja',ko:'ko',th:'th'};
+const SPEECH={zh:'zh-TW',en:'en-US',vi:'vi-VN',id:'id-ID',ja:'ja-JP',ko:'ko-KR',th:'th-TH'};
+const LANGN={zh:'繁體中文（台灣用語）',en:'English',vi:'Tiếng Việt',id:'Bahasa Indonesia',ja:'日本語',ko:'한국어',th:'ภาษาไทย'};
+const FS_VALUES=[0.9,1,1.15,1.3];
+
+const KEYS=['chief','onset','location','quality','severity','aggravating','associated','history','meds','allergy'];
+const ROWKEYS=KEYS.concat(['photo']);
+const STEPS=[
+ {key:'chief',q:{zh:'請問今天哪裡不舒服？',en:'What is bothering you today?',vi:'Hôm nay bạn thấy không khỏe ở đâu?',id:'Hari ini bagian mana yang terasa tidak enak?',ja:'今日はどこの具合が悪いですか？',ko:'오늘 어디가 불편하세요?',th:'วันนี้ไม่สบายตรงไหนคะ'},
+  chips:{zh:['喉嚨痛','頭痛','肚子痛','咳嗽','腰痠背痛'],en:['Sore throat','Headache','Stomach ache','Cough','Back pain'],vi:['Đau họng','Đau đầu','Đau bụng','Ho','Đau lưng'],id:['Sakit tenggorokan','Sakit kepala','Sakit perut','Batuk','Sakit punggung'],ja:['喉の痛み','頭痛','腹痛','咳','腰・背中の痛み'],ko:['목이 아파요','두통','복통','기침','허리·등 통증'],th:['เจ็บคอ','ปวดหัว','ปวดท้อง','ไอ','ปวดหลัง']}},
+ {key:'onset',q:{zh:'這個狀況是什麼時候開始的？',en:'When did this start?',vi:'Tình trạng này bắt đầu từ khi nào?',id:'Sejak kapan keluhan ini mulai?',ja:'この症状はいつから始まりましたか？',ko:'이 증상은 언제부터 시작됐나요?',th:'อาการนี้เริ่มเมื่อไรคะ'},
+  chips:{zh:['今天','昨天','2–3 天前','超過一週'],en:['Today','Yesterday','2–3 days ago','Over a week'],vi:['Hôm nay','Hôm qua','2–3 ngày trước','Hơn một tuần'],id:['Hari ini','Kemarin','2–3 hari lalu','Lebih dari seminggu'],ja:['今日','昨日','2〜3日前','1週間以上前'],ko:['오늘','어제','2~3일 전','일주일 이상'],th:['วันนี้','เมื่อวาน','2–3 วันก่อน','เกินหนึ่งสัปดาห์']}},
+ {key:'quality',q:{zh:'可以形容一下是什麼感覺嗎？例如刺痛、悶痛、灼熱、癢、緊繃。',en:'How would you describe the feeling? For example stabbing, dull, burning, itchy, or tight.',vi:'Bạn cảm thấy thế nào? Ví dụ: đau nhói, đau âm ỉ, nóng rát, ngứa, căng tức.',id:'Bisa dijelaskan rasanya seperti apa? Misalnya nyeri menusuk, nyeri tumpul, panas terbakar, gatal, atau tegang.',ja:'どんな感じか教えてください。例：刺すような痛み、鈍い痛み、焼けるような感じ、かゆみ、つっぱる感じ。',ko:'어떤 느낌인지 설명해 주실 수 있나요? 예: 찌르는 듯한 통증, 묵직한 통증, 화끈거림, 가려움, 당기는 느낌.',th:'ช่วยบอกลักษณะอาการได้ไหมคะ เช่น เจ็บแปลบ ปวดตื้อ ๆ แสบร้อน คัน หรือตึง'},
+  chips:{zh:['刺痛','悶痛','灼熱感','癢','痠'],en:['Stabbing','Dull ache','Burning','Itchy','Sore'],vi:['Đau nhói','Đau âm ỉ','Nóng rát','Ngứa','Nhức mỏi'],id:['Menusuk','Nyeri tumpul','Panas terbakar','Gatal','Pegal'],ja:['刺すような痛み','鈍い痛み','焼けるような感じ','かゆみ','重だるい'],ko:['찌르는 듯함','묵직한 통증','화끈거림','가려움','뻐근함'],th:['เจ็บแปลบ','ปวดตื้อ ๆ','แสบร้อน','คัน','เมื่อยล้า']}},
+ {key:'severity',q:{zh:'如果 0 分是完全不痛，10 分是最痛，你會給幾分？',en:'On a scale of 0 (no pain) to 10 (worst pain), how bad is it?',vi:'Từ 0 (không đau) đến 10 (đau nhất), bạn cho mấy điểm?',id:'Jika 0 berarti tidak sakit sama sekali dan 10 sakit yang paling parah, Anda beri nilai berapa?',ja:'0が「まったく痛くない」、10が「いちばん痛い」だとすると、何点ですか？',ko:'0점이 전혀 아프지 않은 것이고 10점이 가장 심한 통증이라면 몇 점인가요?',th:'ถ้า 0 คือไม่เจ็บเลย และ 10 คือเจ็บที่สุด คุณให้กี่คะแนนคะ'},
+  chips:{zh:['輕微 2/10','中等 5/10','劇烈 8/10'],en:['Mild 2/10','Moderate 5/10','Severe 8/10'],vi:['Nhẹ 2/10','Vừa 5/10','Nặng 8/10'],id:['Ringan 2/10','Sedang 5/10','Berat 8/10'],ja:['軽い 2/10','中くらい 5/10','強い 8/10'],ko:['약함 2/10','보통 5/10','심함 8/10'],th:['เล็กน้อย 2/10','ปานกลาง 5/10','รุนแรง 8/10']}},
+ {key:'aggravating',q:{zh:'做什麼動作或情況會更嚴重？做什麼會比較舒服？',en:'What makes it worse? What makes it feel better?',vi:'Điều gì làm nặng hơn? Điều gì làm bạn dễ chịu hơn?',id:'Apa yang membuatnya lebih parah? Apa yang membuat lebih nyaman?',ja:'どんな動作や状況で悪化しますか？ どうすると楽になりますか？',ko:'어떤 동작이나 상황에서 더 심해지나요? 어떻게 하면 편해지나요?',th:'ทำอะไรหรืออยู่ในสถานการณ์แบบไหนแล้วอาการแย่ลง และทำอะไรแล้วรู้สึกดีขึ้นคะ'},
+  chips:{zh:['吃東西更痛','活動時更嚴重','休息比較好','沒有明顯差別'],en:['Worse when eating','Worse with activity','Better with rest','No clear difference'],vi:['Ăn thì đau hơn','Vận động thì nặng hơn','Nghỉ ngơi thì đỡ','Không khác biệt rõ'],id:['Lebih sakit saat makan','Lebih parah saat beraktivitas','Membaik saat istirahat','Tidak ada bedanya'],ja:['食べると痛む','動くと悪化','安静にすると楽','はっきりした違いはない'],ko:['먹을 때 더 아파요','움직이면 더 심해요','쉬면 나아져요','뚜렷한 차이 없음'],th:['กินอาหารแล้วเจ็บมากขึ้น','ขยับตัวแล้วแย่ลง','พักแล้วดีขึ้น','ไม่ต่างกันชัดเจน']}},
+ {key:'associated',q:{zh:'有沒有伴隨其他症狀？例如發燒、噁心嘔吐、頭暈、呼吸困難。',en:'Any other symptoms, such as fever, nausea or vomiting, dizziness, or trouble breathing?',vi:'Bạn có triệu chứng nào kèm theo không? Ví dụ: sốt, buồn nôn hoặc nôn, chóng mặt, khó thở.',id:'Apakah ada gejala lain, seperti demam, mual atau muntah, pusing, atau sesak napas?',ja:'ほかに症状はありますか？ 例：発熱、吐き気・嘔吐、めまい、息苦しさ。',ko:'함께 나타나는 증상이 있나요? 예: 열, 메스꺼움·구토, 어지러움, 호흡곤란.',th:'มีอาการอื่นร่วมด้วยไหมคะ เช่น ไข้ คลื่นไส้อาเจียน เวียนหัว หายใจลำบาก'},
+  chips:{zh:['發燒','噁心嘔吐','頭暈','呼吸困難','都沒有'],en:['Fever','Nausea or vomiting','Dizziness','Trouble breathing','None'],vi:['Sốt','Buồn nôn hoặc nôn','Chóng mặt','Khó thở','Không có'],id:['Demam','Mual atau muntah','Pusing','Sesak napas','Tidak ada'],ja:['発熱','吐き気・嘔吐','めまい','息苦しい','なし'],ko:['열','메스꺼움·구토','어지러움','숨쉬기 힘들어요','없음'],th:['มีไข้','คลื่นไส้อาเจียน','เวียนหัว','หายใจลำบาก','ไม่มี']}},
+ {key:'history',q:{zh:'有慢性病或動過手術嗎？沒有的話回答「無」就可以。',en:'Do you have any long-term conditions or past surgeries? Answer "None" if not.',vi:'Bạn có bệnh mạn tính hoặc từng phẫu thuật không? Nếu không, hãy trả lời "Không".',id:'Apakah Anda punya penyakit kronis atau pernah menjalani operasi? Jawab "Tidak ada" jika tidak.',ja:'持病や手術を受けたことはありますか？ なければ「なし」とお答えください。',ko:'만성 질환이 있거나 수술을 받은 적이 있나요? 없으면 "없음"이라고 답해 주세요.',th:'มีโรคประจำตัวหรือเคยผ่าตัดไหมคะ ถ้าไม่มีให้ตอบว่า "ไม่มี"'},
+  chips:{zh:['高血壓','糖尿病','無'],en:['High blood pressure','Diabetes','None'],vi:['Cao huyết áp','Tiểu đường','Không'],id:['Darah tinggi','Diabetes','Tidak ada'],ja:['高血圧','糖尿病','なし'],ko:['고혈압','당뇨병','없음'],th:['ความดันสูง','เบาหวาน','ไม่มี']}},
+ {key:'meds',q:{zh:'目前有在吃什麼藥或保健品嗎？',en:'Are you taking any medicines or supplements?',vi:'Hiện bạn có đang dùng thuốc hoặc thực phẩm chức năng nào không?',id:'Apakah Anda sedang minum obat atau suplemen?',ja:'現在、服用している薬やサプリメントはありますか？',ko:'지금 복용 중인 약이나 건강보조식품이 있나요?',th:'ตอนนี้กินยาหรืออาหารเสริมอะไรอยู่ไหมคะ'},
+  chips:{zh:['無','降血壓藥','降血糖藥','止痛藥'],en:['None','Blood pressure pills','Diabetes pills','Painkillers'],vi:['Không','Thuốc huyết áp','Thuốc tiểu đường','Thuốc giảm đau'],id:['Tidak ada','Obat darah tinggi','Obat diabetes','Obat pereda nyeri'],ja:['なし','血圧の薬','糖尿病の薬','痛み止め'],ko:['없음','혈압약','당뇨약','진통제'],th:['ไม่มี','ยาลดความดัน','ยาเบาหวาน','ยาแก้ปวด']}},
+ {key:'allergy',q:{zh:'有藥物或食物過敏嗎？',en:'Do you have any drug or food allergies?',vi:'Bạn có dị ứng thuốc hoặc thức ăn không?',id:'Apakah Anda punya alergi obat atau makanan?',ja:'薬や食べ物のアレルギーはありますか？',ko:'약이나 음식 알레르기가 있나요?',th:'แพ้ยาหรืออาหารไหมคะ'},
+  chips:{zh:['無','藥物過敏','食物過敏'],en:['None','Drug allergy','Food allergy'],vi:['Không','Dị ứng thuốc','Dị ứng thức ăn'],id:['Tidak ada','Alergi obat','Alergi makanan'],ja:['なし','薬のアレルギー','食べ物のアレルギー'],ko:['없음','약물 알레르기','음식 알레르기'],th:['ไม่มี','แพ้ยา','แพ้อาหาร']}}
+];
+const PARTS={
+ zh:['頭','喉嚨','胸','肚子','腹','背','腰','膝','肩','手','腳','眼','耳','鼻','皮膚','牙'],
+ en:['head','throat','chest','stomach','belly','back','knee','shoulder','hand','foot','eye','ear','nose','skin','tooth'],
+ vi:['đầu','họng','ngực','bụng','lưng','đầu gối','vai','tay','chân','mắt','tai','mũi','da','răng'],
+ id:['kepala','tenggorokan','dada','perut','punggung','pinggang','lutut','bahu','tangan','kaki','mata','telinga','hidung','kulit','gigi'],
+ ja:['頭','喉','のど','胸','腹','おなか','背中','腰','膝','肩','手','足','目','耳','鼻','皮膚','歯'],
+ ko:['머리','목','가슴','배','허리','무릎','어깨','손','발','다리','팔','눈','귀','코','피부','치아'],
+ th:['หัว','ศีรษะ','คอ','หน้าอก','ท้อง','ปวดหลัง','เอว','เข่า','ไหล่','มือ','เท้า','ขา','แขน','ปวดตา','หู','จมูก','ผิว','ฟัน']
+};
+const FLAGS=[
+ {re:"胸痛|胸悶|胸口痛|壓迫感|chest pain|chest tightness|chest pressure|đau ngực|tức ngực|nyeri dada|dada sakit|dada terasa sakit|dada sesak|sesak di dada|dada terasa berat|dada tertekan|dada ditekan|dada saya sakit|dada saya sesak|dada terasa sesak|dada nyeri|sakit di dada|nyeri di dada|胸が痛|胸の痛み|胸痛|胸が苦しい|胸が締め付|胸が締めつ|胸が圧迫|胸を圧迫|가슴이 아프|가슴이 아파|가슴이 너무 아파|가슴 아파|가슴이 쑤|가슴이 찢어|가슴 통증|가슴통증|흉통|가슴이 답답|가슴이 조이|가슴을 짓누|가슴 압박|เจ็บหน้าอก|แน่นหน้าอก|หน้าอกแน่น|ปวดหน้าอก|เจ็บที่หน้าอก",label:{zh:'胸痛或胸悶',en:'Chest pain or tightness',vi:'Đau hoặc tức ngực',id:'Nyeri atau sesak di dada',ja:'胸の痛みや締め付け感',ko:'가슴 통증 또는 답답함',th:'เจ็บหรือแน่นหน้าอก'}},
+ {re:"呼吸困難|喘不過氣|喘不過來|shortness of breath|can'?t breathe|cannot breathe|difficulty breathing|trouble breathing|khó thở|sesak napas|sulit bernapas|susah bernapas|sulit bernafas|susah bernafas|tidak bisa bernapas|tidak bisa bernafas|kesulitan bernapas|息苦しい|息ができない|息が出来ない|息が吸えない|呼吸困難|呼吸が苦しい|呼吸ができない|숨쉬기 힘들|숨쉬기가 힘들|숨쉬기 어렵|숨쉬기가 어렵|숨이 차|숨이 안 쉬|숨을 못 쉬|호흡곤란|호흡 곤란|숨이 막히|หายใจไม่ออก|หายใจลำบาก|หายใจไม่สะดวก|หายใจติดขัด|หายใจไม่ทัน",label:{zh:'呼吸困難',en:'Trouble breathing',vi:'Khó thở',id:'Sesak napas',ja:'息苦しさ・呼吸困難',ko:'호흡 곤란',th:'หายใจลำบาก'}},
+ {re:"昏倒|昏迷|意識不清|抽搐|fainted|passed out|unconscious|seizure|convulsion|ngất|bất tỉnh|co giật|pingsan|tidak sadarkan diri|tak sadarkan diri|tidak sadar|hilang kesadaran|kehilangan kesadaran|kejang|気を失|失神|意識がない|意識を失|意識が遠|意識がもうろう|意識障害|けいれん|痙攣|ひきつけ|기절|실신|의식을 잃|의식이 없|의식이 흐|의식 저하|경련|발작|เป็นลม|หมดสติ|ชัก|ไม่รู้สึกตัว|สลบ|วูบ",label:{zh:'昏倒、意識改變或抽搐',en:'Fainting, confusion, or seizure',vi:'Ngất, thay đổi ý thức hoặc co giật',id:'Pingsan, kesadaran berubah, atau kejang',ja:'失神・意識の変化・けいれん',ko:'실신, 의식 변화 또는 경련',th:'เป็นลม ความรู้สึกตัวเปลี่ยนไป หรือชัก'}},
+ {re:"半邊無力|口齒不清|臉歪|說話不清楚|one side weak|slurred speech|face droop|facial droop|yếu nửa người|liệt nửa người|nói ngọng|méo mặt|lemah satu sisi|separuh badan lemah|separuh badan lumpuh|lumpuh sebelah|bicara cadel|bicara pelo|wajah mencong|wajah miring|mulut mencong|mulut miring|sulit bicara|片側が動かな|片方が動かな|半身が動かな|半身麻痺|片麻痺|片側の麻痺|ろれつが回ら|呂律が回ら|顔が歪|顔がゆがむ|顔が下が|言葉が出な|口が歪|口がゆがむ|한쪽이 마비|한쪽 마비|한쪽에 힘이 없|반신 마비|한쪽 팔다리에 힘|말이 어눌|발음이 어눌|말이 꼬|얼굴이 비뚤|얼굴이 처|입이 돌아|입이 비뚤|ครึ่งซีก|อ่อนแรงข้างเดียว|แขนขาอ่อนแรงข้าง|พูดไม่ชัด|พูดไม่ออก|พูดลิ้นพัน|ปากเบี้ยว|หน้าเบี้ยว|ใบหน้าเบี้ยว|หน้าตก|อัมพาต",label:{zh:'疑似中風徵兆',en:'Possible stroke signs',vi:'Nghi dấu hiệu đột quỵ',id:'Kemungkinan tanda stroke',ja:'脳卒中の疑いのある兆候',ko:'뇌졸중 의심 징후',th:'สัญญาณที่อาจเป็นโรคหลอดเลือดสมอง'}},
+ {re:"嘔血|吐血|黑便|血便|大量出血|vomiting blood|vomit blood|blood in stool|black stool|heavy bleeding|coughing up blood|nôn ra máu|ói ra máu|đi ngoài ra máu|phân đen|chảy máu nhiều|muntah darah|batuk darah|berak darah|buang air besar berdarah|bab berdarah|tinja hitam|bab hitam|feses hitam|tinja berdarah|feses berdarah|pendarahan hebat|perdarahan hebat|pendarahan banyak|perdarahan banyak|吐血|血を吐|喀血|血便|黒い便|黒色便|タール便|下血|大量出血|出血が止まらな|血が止まらな|피를 토|토혈|혈변|검은 변|검은변|흑색변|피가 섞인 변|대량 출혈|출혈이 심|피가 멈추지|피가 안 멈|객혈|อาเจียนเป็นเลือด|อาเจียนเลือด|ไอเป็นเลือด|ไอเลือด|ถ่ายเป็นเลือด|ถ่ายเลือด|อุจจาระเป็นเลือด|อุจจาระดำ|ถ่ายดำ|เลือดออกมาก|เลือดไหลไม่หยุด|เลือดออกไม่หยุด",label:{zh:'出血徵兆',en:'Signs of bleeding',vi:'Dấu hiệu chảy máu',id:'Tanda perdarahan',ja:'出血の兆候',ko:'출혈 징후',th:'สัญญาณเลือดออก'}},
+ {re:"劇烈頭痛|最痛的頭痛|雷擊|worst headache|thunderclap|đau đầu dữ dội|sakit kepala hebat|sakit kepala terparah|sakit kepala paling parah|sakit kepala mendadak|nyeri kepala hebat|激しい頭痛|ひどい頭痛|突然の頭痛|雷が落ちた|ハンマーで殴られ|今までで最悪の頭痛|人生最悪の頭痛|頭が割れそう|頭が割れる|극심한 두통|심한 두통|갑작스러운 두통|벼락 치|망치로 맞|최악의 두통|머리가 깨질|ปวดหัวรุนแรง|ปวดศีรษะรุนแรง|ปวดหัวมากที่สุด|ปวดหัวที่สุดในชีวิต|ปวดหัวกะทันหัน|ปวดหัวฉับพลัน|ปวดหัวแบบฟ้าผ่า",label:{zh:'突發劇烈頭痛',en:'Sudden severe headache',vi:'Đau đầu dữ dội đột ngột',id:'Sakit kepala hebat yang tiba-tiba',ja:'突然の激しい頭痛',ko:'갑작스러운 극심한 두통',th:'ปวดหัวรุนแรงเฉียบพลัน'}},
+ {re:"嘴唇腫|喉嚨緊|喉嚨腫到|swollen lips|throat closing|throat tight|sưng môi|nghẹn họng|họng thít|bibir bengkak|bibir membengkak|tenggorokan menyempit|tenggorokan terasa sempit|tenggorokan tertutup|tenggorokan bengkak|唇が腫れ|唇の腫れ|喉が締め付|喉が締めつ|喉が狭|喉が腫れ|喉がふさが|喉が塞が|喉が詰ま|입술이 붓|입술이 부|목이 조이|목이 막히|목이 부어|목이 좁아|목구멍이 막|목구멍이 붓|ปากบวม|ริมฝีปากบวม|คอบวม|คอตีบ|คอตัน|คอแคบ|คอบีบ|ลำคอบวม|ลิ้นบวม",label:{zh:'疑似嚴重過敏反應',en:'Possible severe allergic reaction',vi:'Nghi phản ứng dị ứng nặng',id:'Kemungkinan reaksi alergi berat',ja:'重いアレルギー反応の疑い',ko:'심한 알레르기 반응 의심',th:'สัญญาณที่อาจเป็นอาการแพ้รุนแรง'}},
+ {re:"自殺|想死|不想活|傷害自己|suicide|kill myself|want to die|hurt myself|tự tử|muốn chết|tự làm đau mình|bunuh diri|ingin mati|pengen mati|mau mati|tidak ingin hidup|tidak mau hidup|ingin mengakhiri hidup|menyakiti diri|melukai diri|自殺|死にたい|消えたい|生きていたくない|生きたくない|自分を傷つ|自傷|死んでしまいたい|자살|죽고 싶|죽고싶|살고 싶지 않|살고싶지 않|자해|스스로를 해치|내 몸을 해치|목숨을 끊|ฆ่าตัวตาย|อยากตาย|ไม่อยากมีชีวิต|ไม่อยากอยู่|ทำร้ายตัวเอง|จบชีวิต|อยากหายไป",label:{zh:'有傷害自己的想法',en:'Thoughts of self-harm',vi:'Có ý nghĩ làm hại bản thân',id:'Ada pikiran untuk menyakiti diri sendiri',ja:'自分を傷つけたい気持ち',ko:'스스로를 해치고 싶은 생각',th:'มีความคิดอยากทำร้ายตัวเอง'},crisis:true}
+];
+const DEMO={
+ zh:['喉嚨痛兩天，還有點發燒','前天晚上開始','吞口水的時候像針刺','中等 5/10','喝溫水比較舒服，吞嚥時更痛','有低燒和流鼻水，沒有呼吸困難','無','無','無'],
+ en:['Sore throat for two days, with a slight fever','It started the night before last','It feels like a needle when I swallow','Moderate 5/10','Warm water helps; swallowing makes it worse','Low fever and runny nose, no trouble breathing','None','None','None'],
+ vi:['Đau họng hai ngày, hơi sốt','Bắt đầu từ tối hôm kia','Nuốt nước bọt thấy đau như kim châm','Vừa 5/10','Uống nước ấm đỡ hơn, nuốt thì đau hơn','Sốt nhẹ và sổ mũi, không khó thở','Không','Không','Không'],
+ id:['Sakit tenggorokan sudah dua hari, disertai sedikit demam','Mulai dari malam kemarin lusa','Rasanya seperti ditusuk jarum saat menelan','Sedang 5/10','Membaik dengan minum air hangat; lebih sakit saat menelan','Demam ringan dan pilek, tidak sesak napas','Tidak ada','Tidak ada','Tidak ada'],
+ ja:['喉の痛みが2日前からあり、少し熱もあります','一昨日の夜から始まりました','唾を飲み込むと針で刺されるように痛いです','中くらい 5/10','温かい飲み物で楽になり、飲み込むときにもっと痛みます','微熱と鼻水があり、息苦しさはありません','なし','なし','なし'],
+ ko:['목이 아픈 지 이틀 됐고 열도 조금 있어요','그저께 밤부터 시작됐어요','침을 삼킬 때 바늘로 찌르는 것 같아요','보통 5/10','따뜻한 물을 마시면 편하고 삼킬 때 더 아파요','미열과 콧물이 있고 숨쉬기 힘들지는 않아요','없음','없음','없음'],
+ th:['เจ็บคอมาสองวัน มีไข้ต่ำ ๆ ด้วย','เริ่มตั้งแต่เมื่อคืนก่อน','เวลากลืนน้ำลายรู้สึกเหมือนถูกเข็มแทง','ปานกลาง 5/10','ดื่มน้ำอุ่นแล้วสบายขึ้น แต่เวลากลืนจะเจ็บมากขึ้น','มีไข้ต่ำและน้ำมูกไหล ไม่มีอาการหายใจลำบาก','ไม่มี','ไม่มี','ไม่มี']
+};
+const PAL={
+ teal:{n:{zh:'海霧青',en:'Sea mist',vi:'Xanh sương biển',id:'Kabut laut',ja:'ミストティール',ko:'바다안개 청록',th:'เขียวหมอกทะเล'},
+  l:{a:'#0A7B78',h:'#0E8D89',i:'#FFFFFF',bg:'#E4EEF0',b:['rgba(70,200,190,.55)','rgba(90,160,255,.42)','rgba(160,235,205,.55)']},
+  d:{a:'#3CC2BB',h:'#6BDDD6',i:'#04201F',bg:'#0A1417',b:['rgba(20,140,135,.5)','rgba(40,90,200,.4)','rgba(30,120,100,.4)']}},
+ sky:{n:{zh:'晴空藍',en:'Clear sky',vi:'Xanh bầu trời',id:'Langit cerah',ja:'晴れ空ブルー',ko:'맑은 하늘 파랑',th:'ฟ้าใส'},
+  l:{a:'#1B68B3',h:'#2879C7',i:'#FFFFFF',bg:'#E5EEF8',b:['rgba(110,180,255,.5)','rgba(150,220,255,.45)','rgba(190,200,255,.4)']},
+  d:{a:'#7DBBFF',h:'#A6D2FF',i:'#0A2447',bg:'#0A121C',b:['rgba(40,110,210,.45)','rgba(30,150,200,.35)','rgba(80,80,200,.35)']}},
+ sage:{n:{zh:'鼠尾草綠',en:'Sage green',vi:'Xanh xô thơm',id:'Hijau sage',ja:'セージグリーン',ko:'세이지 그린',th:'เขียวเซจ'},
+  l:{a:'#3B7A50',h:'#478B5E',i:'#FFFFFF',bg:'#E8F0E8',b:['rgba(130,210,150,.5)','rgba(170,220,200,.45)','rgba(230,240,170,.45)']},
+  d:{a:'#8FD6A3',h:'#B2E8C0',i:'#0D2E18',bg:'#0C150F',b:['rgba(50,150,80,.42)','rgba(40,130,110,.35)','rgba(120,140,40,.3)']}},
+ lavender:{n:{zh:'薰衣草霧',en:'Lavender mist',vi:'Tím oải hương',id:'Lavender berkabut',ja:'ラベンダーミスト',ko:'라벤더 안개',th:'ม่วงลาเวนเดอร์'},
+  l:{a:'#5E52B5',h:'#6E62C6',i:'#FFFFFF',bg:'#ECE9F6',b:['rgba(170,150,255,.5)','rgba(130,190,255,.4)','rgba(255,190,230,.4)']},
+  d:{a:'#B3A8FF',h:'#CFC8FF',i:'#1B1650',bg:'#100E1C',b:['rgba(110,90,220,.42)','rgba(60,110,200,.35)','rgba(150,60,140,.3)']}},
+ rose:{n:{zh:'晨曦粉',en:'Soft blush',vi:'Hồng bình minh',id:'Merah muda lembut',ja:'ソフトブラッシュ',ko:'부드러운 핑크',th:'ชมพูอ่อน'},
+  l:{a:'#B04268',h:'#C1527A',i:'#FFFFFF',bg:'#F6E9EE',b:['rgba(255,170,190,.5)','rgba(255,200,160,.45)','rgba(220,170,255,.35)']},
+  d:{a:'#FFA3BE',h:'#FFC0D3',i:'#4A1328',bg:'#1A0F14',b:['rgba(200,70,110,.4)','rgba(200,110,60,.3)','rgba(130,70,180,.3)']}},
+ apricot:{n:{zh:'暖杏',en:'Warm apricot',vi:'Mơ ấm',id:'Aprikot hangat',ja:'ウォームアプリコット',ko:'따뜻한 살구',th:'ส้มแอปริคอตอุ่น'},
+  l:{a:'#B25B18',h:'#C46B27',i:'#FFFFFF',bg:'#F7EEE3',b:['rgba(255,190,130,.5)','rgba(255,220,150,.45)','rgba(255,170,160,.35)']},
+  d:{a:'#FFB877',h:'#FFCFA0',i:'#3F2006',bg:'#181008',b:['rgba(210,120,40,.4)','rgba(200,160,40,.3)','rgba(200,80,70,.3)']}}
+};
+
+const $=id=>document.getElementById(id);
+let S={lang:'zh',fs:1,pal:'teal'};
+try{const raw=localStorage.getItem('triage-settings');if(raw){const o=JSON.parse(raw);
+  if(o&&LANGS.some(l=>l[0]===o.lang))S.lang=o.lang;
+  if(o&&FS_VALUES.includes(o.fs))S.fs=o.fs;
+  if(o&&PAL[o.pal])S.pal=o.pal}}catch(e){}
+function saveS(){try{localStorage.setItem('triage-settings',JSON.stringify(S))}catch(e){}}
+function t(k,...a){const v=I18N[S.lang][k]!==undefined?I18N[S.lang][k]:I18N.zh[k];return typeof v==='function'?v(...a):v}
+const L=o=>o[S.lang]||o.zh;
+
+let record={},msgs=[],flags=[],done=false,busy=false,demo=false,aiNoted=false;
+let dict=null,listening=false,base='',usingWeb=false,photos=[];
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function useAI(){return $('ai').checked&&!demo}
+
+/* ---------- 顏色與字體 ---------- */
+function isDark(){const th=document.documentElement.getAttribute('data-theme');return th==='dark'||(th!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function applyPalette(){
+  const p=PAL[S.pal]||PAL.teal,v=isDark()?p.d:p.l,r=document.documentElement.style;
+  r.setProperty('--accent',v.a);r.setProperty('--accent-hi',v.h);r.setProperty('--accent-ink',v.i);r.setProperty('--bg',v.bg);
+  r.setProperty('--b1',v.b[0]);r.setProperty('--b2',v.b[1]);r.setProperty('--b3',v.b[2]);
+  r.setProperty('--accent-soft',hexA(v.a,.15));r.setProperty('--glow',hexA(v.a,.3));
+}
+function applyFs(){document.documentElement.style.setProperty('--fs',String(S.fs))}
+try{
+  new MutationObserver(applyPalette).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  const mq=matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener)mq.addEventListener('change',()=>{applyPalette();renderSettings()});
+}catch(e){}
+
+/* ---------- 紅旗徵兆 ---------- */
+const POST_NEG=/^\s*(?:(?:は|も|が)?\s*(?:ない|なかった|ありません|ありませんでした|無い|なし|ません)|く(?:ない|ありません|なかった)|(?:し?っ?て)い?(?:ない|ません)|(?:은|는|이|가|도)?\s*(?:없|아니)|(?:지|진)(?:는|도|가)?\s*(?:않|못))/;
+function negated(txt,idx,len){
+  const pre=txt.slice(Math.max(0,idx-14),idx).toLowerCase();
+  const post=txt.slice(idx+len,idx+len+12);
+  if(/[沒無不未]/.test(pre.slice(-2)))return true;
+  // 前置否定：English / Tiếng Việt / Bahasa Indonesia（必須是完整單字，避免 now、takut 之類誤判）
+  if(/(?:^|[^a-zà-ỹ])(?:no|not|without|never|don'?t|doesn'?t|didn'?t|không|chưa|tidak|tak|tanpa|belum|bukan|nggak|ngga|gak|enggak)(?![a-zà-ỹ])(?:[^.!?;,，。、]{0,10})$/.test(pre))return true;
+  // 前置否定：泰文（否定詞必須緊貼關鍵字，避免「ไม่สบาย」誤把後面的紅旗徵兆當成否定）
+  if(/(?:ไม่มี|ไม่ได้|ไม่เคย|ไม่รู้สึก|ไม่|ปราศจาก)(?:อาการ)?$/.test(pre))return true;
+  // 後置否定：日文、韓文（否定接在關鍵字後面）
+  if(POST_NEG.test(post))return true;
+  return false;
+}
+function scan(txt){
+  for(const f of FLAGS){
+    const re=new RegExp(f.re,'gi');let m;
+    while((m=re.exec(txt))){
+      if(negated(txt,m.index,m[0].length))continue;
+      if(!flags.includes(f))flags.push(f);
+      break;
+    }
+  }
+  renderAlert();
+}
+function renderAlert(){
+  const box=$('alert');box.replaceChildren();
+  if(!flags.length){box.hidden=true;return}
+  box.hidden=false;
+  const s=document.createElement('strong');s.textContent=t('alertTitle');
+  const ul=document.createElement('ul');
+  flags.forEach(f=>{const li=document.createElement('li');li.textContent=L(f.label);ul.appendChild(li)});
+  const p=document.createElement('p');p.textContent=t('alertGo');
+  box.append(s,ul,p);
+  if(flags.some(f=>f.crisis)){const c=document.createElement('p');c.textContent=t('crisis');box.appendChild(c)}
+}
+
+/* ---------- 畫面 ---------- */
+function renderLog(){
+  const log=$('log');log.replaceChildren();
+  msgs.forEach(m=>{const d=document.createElement('div');d.className='msg '+m.role;d.textContent=m.text;log.appendChild(d)});
+  if(busy){const d=document.createElement('div');d.className='msg bot typing';d.innerHTML='<i></i><i></i><i></i>';log.appendChild(d)}
+  log.scrollTop=log.scrollHeight;
+}
+function renderChips(list){
+  const c=$('chips');c.replaceChildren();
+  (list||[]).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;b.onclick=()=>submit(x);c.appendChild(b)});
+}
+function renderRecord(){
+  const rows=$('rows');rows.replaceChildren();
+  const lab=I18N[S.lang].labels;
+  ROWKEYS.forEach(k=>{
+    const r=document.createElement('div');r.className='row';
+    const dt=document.createElement('dt');dt.textContent=lab[k];
+    const dd=document.createElement('dd');
+    const v=record[k];
+    if(v){
+      dd.textContent=v;
+      if(k==='severity'){
+        const m=String(v).match(/(\d{1,2})/);
+        if(m&&+m[1]<=10){const s=document.createElement('div');s.className='sev';
+          for(let i=1;i<=10;i++){const b=document.createElement('b');if(i<=+m[1])b.className='on';s.appendChild(b)}
+          dd.appendChild(s)}
+      }
+    }else{dd.className='empty';dd.textContent=k==='photo'?t('noPhoto'):t('notAsked')}
+    r.append(dt,dd);rows.appendChild(r);
+  });
+  const core=STEPS.filter(s=>record[s.key]).length;
+  $('prog').textContent=core+' / '+STEPS.length;
+  $('progBar').style.width=(core/STEPS.length*100)+'%';
+}
+function renderAll(){renderLog();renderRecord()}
+function botSay(text,chips){msgs.push({role:'bot',text});busy=false;renderAll();renderChips(chips);speak(text)}
+function speak(x){
+  if(!$('tts').checked||!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=SPEECH[S.lang];speechSynthesis.speak(u)}catch(e){}
+}
+
+/* ---------- 問診流程 ---------- */
+function nextStep(){return STEPS.find(s=>!record[s.key])}
+function finish(prefix){
+  done=true;
+  let x=(prefix||t('closing'))+'\n'+t('closing2');
+  if(flags.length)x+='\n'+t('flagRemind');
+  botSay(x,[]);
+}
+function localTurn(text){
+  if(done){record.extra=((record.extra?record.extra+'; ':'')+text).slice(0,300);botSay(t('extraAck'),[]);return}
+  const cur=nextStep();
+  if(cur){
+    record[cur.key]=text.slice(0,200);
+    if(cur.key==='chief'){
+      const low=text.toLowerCase();
+      const p=PARTS[S.lang].filter(x=>low.includes(x));
+      if(p.length)record.location=p.slice(0,3).join(S.lang==='zh'||S.lang==='ja'?'、':', ');
+    }
+  }
+  const nx=nextStep();
+  if(!nx)finish();else botSay(L(nx.q),L(nx.chips));
+}
+function aiPrompt(){
+  const hist=msgs.filter(m=>m.role!=='note').map(m=>(m.role==='user'?'病人：':'系統：')+m.text).join('\n');
+  return '你是門診的預先問診助理，不是醫師，不做診斷、不建議用藥。語氣親切、簡短。請用「'+LANGN[S.lang]+'」回覆病人，fields 的內容也用同一種語言填寫。\n'+
+  '目標：蒐集這些欄位：chief 主訴、onset 開始時間、location 部位、quality 性質、severity 嚴重度（0到10）、aggravating 加重或緩解因素、associated 伴隨症狀、history 過去病史、meds 目前用藥、allergy 過敏史。\n'+
+  '規則：每次只問一個問題；依主訴挑最相關的追問；已經有的欄位不要重問；約 8 輪內結束；病人若出現緊急徵兆，提醒立刻前往急診或撥 119。\n'+
+  '目前已蒐集：'+JSON.stringify(record)+'\n對話：\n'+hist+'\n'+
+  '只輸出 JSON：{"fields":{"欄位名":"字串"},"reply":"給病人的下一句話（問題或結語）","chips":["最多5個短選項，可為空陣列"],"done":false}。fields 只放本輪新得到或需更新的欄位（欄位名用英文 key）；欄位大致齊全時 done 設為 true。';
+}
+const API_URL='https://medical-ai-backend.henry1000301.workers.dev';
+async function aiTurn(){
+  const history=msgs
+    .filter(m=>m.role==='user'||m.role==='bot')
+    .slice(-12)
+    .map(m=>({
+      role:m.role==='user'?'user':'assistant',
+      content:String(m.text).slice(0,1500)
+    }));
+  const response=await fetch(API_URL+'/api/chat',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({language:S.lang,history})
+  });
+  let data;
+  try{data=await response.json()}catch(e){throw new Error('INVALID_JSON')}
+  if(!response.ok||!data||data.success!==true){
+    const err=new Error(data&&data.error?data.error:'AI_API_ERROR');
+    err.status=response.status;
+    throw err;
+  }
+  if(typeof data.question!=='string'||!data.question.trim())throw new Error('INVALID_RESPONSE');
+  if(data.done===true)finish(data.question.slice(0,500));
+  else botSay(data.question.slice(0,500),[]);
+}
+async function submit(text){
+  text=(text||'').trim();
+  if(!text||busy)return;
+  msgs.push({role:'user',text});
+  scan(text);
+  $('input').value='';base='';autosize();renderChips([]);
+
+  // 緊急警訊一旦觸發，就停止問診，不呼叫 AI。
+  if(flags.length){
+    busy=false;
+    renderAll();
+    botSay(t('alertGo'),[]);
+    return;
+  }
+
+  if(done){busy=false;localTurn(text);return}
+
+  // AI 模式下，先把這一輪回答記入目前欄位，避免只存在對話紀錄。
+  let savedField=false;
+  if(useAI()){
+    const current=nextStep();
+    if(current){record[current.key]=text.slice(0,200);savedField=true;}
+  }
+
+  busy=true;renderAll();
+  if(useAI()){
+    try{await aiTurn()}
+    catch(e){
+      if(!aiNoted){aiNoted=true;msgs.push({role:'note',text:t('aiDown')})}
+      busy=false;
+      // 目前回答已存入欄位，不可再用 localTurn 重複寫入下一欄。
+      if(savedField){
+        const nx=nextStep();
+        if(nx)botSay(L(nx.q),L(nx.chips));
+        else finish();
+      }else{
+        localTurn(text);
+      }
+    }
+  }else{
+    await sleep(350);
+    busy=false;
+    localTurn(text);
+  }
+}
+
+/* ---------- 摘要輸出 ---------- */
+function summaryText(){
+  const lab=I18N[S.lang].labels;
+  const L2=[t('sumHead')+new Date().toLocaleString(S.lang==='th'?'th-TH-u-ca-gregory':SPEECH[S.lang])];
+  ROWKEYS.forEach(k=>{if(record[k])L2.push(lab[k]+': '+record[k])});
+  if(record.extra)L2.push(t('sumExtra')+': '+record.extra);
+  if(flags.length)L2.push(t('sumFlags')+': '+flags.map(f=>L(f.label)).join(', '));
+  L2.push(t('sumFoot'));
+  return L2.join('\n');
+}
+async function copySummary(){
+  const x=summaryText(),box=$('copybox');
+  try{await navigator.clipboard.writeText(x);$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1600);box.hidden=true}
+  catch(e){box.hidden=false;box.value=x;box.focus();box.select()}
+}
+
+/* ---------- 照片 ---------- */
+function shrink(file,max){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const sc=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',0.82);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};
+    img.src=u;
+  });
+}
+function renderPhotos(){
+  const box=$('photos');box.replaceChildren();
+  photos.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='thumb';
+    const im=document.createElement('img');im.src=p.url;im.alt=t('photoAlt',i+1);
+    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label',t('photoRm',i+1));
+    x.onclick=()=>{URL.revokeObjectURL(p.url);photos.splice(i,1);renderPhotos();
+      if(photos.length)record.photo=t('photoN',photos.length);else delete record.photo;renderRecord()};
+    d.append(im,x);box.appendChild(d);
+  });
+  $('photoBtn').disabled=photos.length>=3;
+}
+function msgNote(x){msgs.push({role:'note',text:x});renderLog()}
+async function describePhotos(){
+  const n=photos.length;
+  record.photo=t('photoN',n);
+  renderRecord();
+  msgNote(t('photoGot',n));
+  // 目前 Worker 僅處理文字；照片保留在此頁供使用者展示給醫療人員，不上傳 AI。
+}
+$('photoBtn').onclick=()=>{if(photos.length<3)$('photoIn').click()};
+$('photoIn').addEventListener('change',async e=>{
+  const files=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,3-photos.length);
+  e.target.value='';let added=false;
+  for(const f of files){try{const b=await shrink(f,1024);photos.push({url:URL.createObjectURL(b),blob:b});added=true}catch(err){msgNote(t('photoBad'))}}
+  renderPhotos();if(added)describePhotos();
+});
+
+/* ---------- 瀏覽器語音辨識（沒有 dictation 時使用） ---------- */
+function makeWebSpeech(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return null;
+  let rec=null,pF=()=>{},fF=()=>{},sF=()=>{};
+  return{
+    onPartial(f){pF=f},onFinal(f){fF=f},onState(f){sF=f},
+    start(){return new Promise((res,rej)=>{
+      try{
+        rec=new SR();rec.lang=SPEECH[S.lang];rec.interimResults=true;rec.continuous=true;
+        rec.onresult=ev=>{let it='';for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i][0].transcript;if(ev.results[i].isFinal)fF({text:x});else it+=x}pF({text:it})};
+        rec.onstart=()=>sF({state:'listening'});
+        rec.onend=()=>sF({state:'idle',reason:'stopped'});
+        rec.onerror=ev=>{sF({state:'idle',reason:ev.error});if(ev.error==='not-allowed'||ev.error==='service-not-allowed')msgNote(t('micDeny'))};
+        rec.start();res();
+      }catch(e){rej(e)}
+    })},
+    async stop(){try{rec&&rec.stop()}catch(e){}}
+  };
+}
+
+/* ---------- 重新開始與示範 ---------- */
+function reset(){
+  try{speechSynthesis.cancel()}catch(e){}
+  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;
+  photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];renderPhotos();
+  $('copybox').hidden=true;renderAlert();
+  msgs.push({role:'bot',text:t('greet')});
+  botSay(L(STEPS[0].q),L(STEPS[0].chips));
+}
+async function runDemo(){
+  if(busy||demo)return;
+  reset();demo=true;$('demo').disabled=true;
+  await sleep(500);
+  for(const a of DEMO[S.lang]){await submit(a);await sleep(450)}
+  demo=false;$('demo').disabled=false;
+}
+
+/* ---------- 設定面板 ---------- */
+function mkSeg(box,items,isOn,onPick){
+  box.replaceChildren();
+  items.forEach(([val,label])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;
+    b.setAttribute('aria-pressed',String(isOn(val)));b.onclick=()=>onPick(val);box.appendChild(b);
+  });
+}
+function renderSettings(){
+  mkSeg($('langSeg'),LANGS,v=>v===S.lang,setLang);
+  mkSeg($('fsSeg'),FS_VALUES.map((v,i)=>[v,I18N[S.lang].fs[i]]),v=>v===S.fs,v=>{S.fs=v;saveS();applyFs();renderSettings()});
+  const box=$('palBox');box.replaceChildren();
+  const dark=isDark();
+  Object.keys(PAL).forEach(k=>{
+    const p=PAL[k],v=dark?p.d:p.l;
+    const b=document.createElement('button');b.type='button';b.className='pal';b.setAttribute('aria-pressed',String(k===S.pal));
+    const sw=document.createElement('i');sw.style.background='linear-gradient(135deg,'+v.a+',' +v.h+' 55%,'+v.b[0]+')';
+    const cap=document.createElement('span');cap.textContent=L(p.n);
+    b.append(sw,cap);
+    b.onclick=()=>{S.pal=k;saveS();applyPalette();renderSettings()};
+    box.appendChild(b);
+  });
+}
+function setLang(l){
+  if(l===S.lang)return;
+  S.lang=l;saveS();
+  if(listening&&dict){try{dict.stop()}catch(e){}}
+  try{speechSynthesis.cancel()}catch(e){}
+  const started=msgs.some(m=>m.role==='user');
+  applyStatic();
+  if(!started){reset();return}
+  if(!done){const nx=nextStep();botSay(t('langSwitched')+(nx?'\n'+L(nx.q):''),nx?L(nx.chips):[])}
+  else botSay(t('langSwitched'),[]);
+  renderAlert();
+}
+
+/* ---------- 靜態文字 ---------- */
+function updateMode(){
+  const ai=$('ai').checked;
+  $('mode').textContent=ai?t('modeAi'):t('modeRule');
+  let x=t('foot');
+  if(ai)x+=t('footAi');
+  if(usingWeb)x+=t('footWeb');
+  $('foot').textContent=x;
+}
+function applyStatic(){
+  document.documentElement.lang=HTML_LANG[S.lang];
+  $('h1').textContent=t('app');$('tag').textContent=t('tag');
+  $('aiTxt').textContent=t('ai');$('ttsTxt').textContent=t('tts');
+  $('input').placeholder=t('ph');$('send').textContent=t('send');
+  $('mic').setAttribute('aria-label',t('mic'));$('photoBtn').setAttribute('aria-label',t('photoBtn'));
+  $('gear').setAttribute('aria-label',t('settings'));$('sheet').setAttribute('aria-label',t('settings'));
+  $('micHint').textContent=t('hint');$('recTitle').textContent=t('rec');
+  $('copy').textContent=t('copy');$('demo').textContent=t('demo');$('reset').textContent=t('reset');
+  $('bring').textContent=t('bring');$('copybox').setAttribute('aria-label',t('summaryAria'));
+  $('chatSec').setAttribute('aria-label',t('logAria'));$('recSec').setAttribute('aria-label',t('recAria'));
+  $('sLang').textContent=t('sLang');$('sSize').textContent=t('sSize');$('sColor').textContent=t('sColor');$('sDone').textContent=t('sDone');
+  updateMode();renderSettings();renderAll();renderPhotos();renderAlert();
+}
+
+/* ---------- 輸入控制 ---------- */
+function autosize(){const x=$('input');x.style.height='auto';x.style.height=Math.min(x.scrollHeight,120)+'px'}
+$('form').addEventListener('submit',e=>{e.preventDefault();submit($('input').value)});
+$('input').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit($('input').value)}
+});
+$('input').addEventListener('input',autosize);
+$('ai').addEventListener('change',updateMode);
+$('copy').onclick=copySummary;$('reset').onclick=()=>{if(!demo)reset()};$('demo').onclick=runDemo;
+$('gear').onclick=()=>{const s=$('sheet');s.hidden=!s.hidden;$('gear').setAttribute('aria-expanded',String(!s.hidden))};
+$('sDone').onclick=()=>{$('sheet').hidden=true;$('gear').setAttribute('aria-expanded','false')};
+$('mic').onclick=async()=>{
+  if(!dict)return;
+  if(listening){try{await dict.stop()}catch(e){}return}
+  base=$('input').value?$('input').value+' ':'';
+  try{dict.start().catch(()=>{})}catch(e){}
+};
+
+applyFs();applyPalette();applyStatic();reset();
+$('aiWrap').hidden=false;
+updateMode();
+dict=makeWebSpeech();
+if(dict){
+  usingWeb=true;
+  $('mic').hidden=false;
+  $('micHint').hidden=false;
+  updateMode();
+  dict.onPartial(({text})=>{$('input').value=base+text;autosize()});
+  dict.onFinal(({text})=>{base=base+text;$('input').value=base;autosize()});
+  dict.onState(({state})=>{
+    listening=state==='listening';
+    $('mic').classList.toggle('on',listening);
+    $('mic').setAttribute('aria-pressed',String(listening));
+  });
+}
+</script>
+
+</body>
+</html>
