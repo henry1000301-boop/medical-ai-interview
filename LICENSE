@@ -58,11 +58,11 @@ Users and organizations are responsible for ensuring that their use of the softw
 
 使用、修改或散布本軟體時，必須遵守以下規定：
 
-1. **保留原作者資訊：** 必須保留原始作者名稱及著作權聲明。
-2. **保留授權條款：** 散布本軟體或其衍生版本時，必須附上本授權文件。
-3. **標示修改內容：** 修改程式碼或檔案時，必須清楚標示修改過的檔案或版本。
-4. **標註原作者：** 必須以合理且清楚的方式標註原始專案作者。
-5. **標註修改者：** 散布修改後的版本時，必須標明負責修改的個人或組織。
+1. 保留原作者資訊：必須保留原始作者名稱及著作權聲明。
+2. 保留授權條款：散布本軟體或其衍生版本時，必須附上本授權文件。
+3. 標示修改內容：修改程式碼或檔案時，必須清楚標示修改過的檔案或版本。
+4. 標註原作者：必須以合理且清楚的方式標註原始專案作者。
+5. 標註修改者：散布修改後的版本時，必須標明負責修改的個人或組織。
 
 ## 第三條：禁止事項
 
@@ -88,7 +88,7 @@ Users and organizations are responsible for ensuring that their use of the softw
 
 # Original Project Information
 
-Project: medical-ai-interview
+Project: Medical-AI-Interview
 
 Original Author: henry1000301-boop
 
