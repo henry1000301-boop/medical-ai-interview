@@ -11,19 +11,23 @@
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the **Medical-AI-Interview Attribution License**.
 
-Copyright © 2026
+Copyright © 2026 [henry1000301-boop]
 
-The MIT License permits anyone obtaining a copy of this software and associated documentation files to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the Software, subject to the conditions of the license.
+This license permits personal, educational, research, institutional, and commercial use, including free use by clinics and other commercial organizations.
 
-The original copyright notice and permission notice must be included in all copies or substantial portions of the Software.
+Users may copy, modify, and distribute this software, provided that they:
 
-The Software is provided "AS IS", without warranty of any kind, express or implied.
+- Retain the original author's name and copyright notice.
+- Include a copy of the original license.
+- Clearly identify modified files or versions.
+- Give appropriate credit to the original author.
+- Identify the person or organization responsible for modifications when distributing modified versions.
 
-For the complete license terms, please refer to the [LICENSE](LICENSE) file.
+The software is provided "AS IS", without warranty of any kind, express or implied.
 
-Official license: https://opensource.org/license/mit
+Please refer to the [LICENSE](LICENSE) file for the complete terms and conditions.
 
 ---
 
@@ -137,19 +141,23 @@ Users experiencing a medical emergency should contact local emergency services o
 
 ## 授權聲明（License）
 
-本專案採用 **MIT License（MIT 授權條款）**。
+本專案採用 **Medical-AI-Interview Attribution License（醫療 AI 預問診平台署名授權條款）**。
 
-Copyright © 2026
+著作權所有 © 2026 [henry1000301-boop]
 
-MIT 授權條款允許任何取得本軟體及相關文件副本的人，免費使用、複製、修改、合併、出版、散布、再授權及銷售本軟體的副本，並允許將本軟體提供給其他人使用，但須遵守以下條件：
+本授權允許個人、學校、研究機構、診所及其他組織免費使用本軟體，包含商業用途。
 
-1. 所有本軟體副本或其重要部分，均須保留原始著作權聲明及本授權聲明。
-2. 本軟體以「現狀」（AS IS）提供，不附帶任何明示或默示的保證，包括但不限於適售性、特定用途適用性及不侵權之保證。
-3. 作者或著作權持有人不對因使用本軟體或其他相關行為所產生的任何索賠、損害或其他責任負責。
+使用者可以複製、修改及散布本軟體，但必須遵守以下條件：
+
+1. **保留原作者資訊：** 必須保留原始作者名稱及著作權聲明。
+2. **保留授權條款：** 散布本軟體或其衍生版本時，必須附上完整授權文件。
+3. **標示修改內容：** 修改程式碼或檔案時，必須清楚標示修改過的檔案或版本。
+4. **標註原作者：** 使用、修改或散布本專案時，必須以合理且清楚的方式標註原始專案作者。
+5. **標註修改者：** 散布修改後的版本時，必須標明負責修改的個人或組織。
+
+本軟體以「現狀」（AS IS）提供，不附帶任何明示或默示的保證。
 
 完整授權條款請參閱專案根目錄中的 [LICENSE](LICENSE) 檔案。
-
-MIT License 官方全文：https://opensource.org/license/mit
 
 ---
 
@@ -266,7 +274,7 @@ v2.3 版本支援以下七種語言：
 - **Technology:** HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare Workers AI
 - **AI Model:** GLM-4.7-Flash
 - **Supported Languages:** 7
-- **License:** MIT License
-- **Copyright:** © 2026
+- **License:** Medical-AI-Interview Attribution License
+- **Copyright:** © 2026 [Original Author Name]
 
 For licensing details, please refer to the [LICENSE](LICENSE) file.
