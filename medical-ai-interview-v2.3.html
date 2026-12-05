@@ -8,110 +8,7 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
 <style>
-@media (min-width:821px){
-  body{
-    padding-top:8px;
-    padding-bottom:6px;
-  }
 
-  .wrap{
-    gap:8px;
-  }
-
-  .top{
-    padding:6px 14px;
-  }
-
-  .mark{
-    width:34px;
-    height:34px;
-  }
-
-  .grid{
-    height:calc(100svh - 112px);
-    min-height:460px;
-    gap:10px;
-    align-items:stretch;
-  }
-
-  .chat,.record{
-    height:100%;
-    min-height:0;
-    overflow:hidden;
-  }
-
-  .chat{
-    display:flex;
-    flex-direction:column;
-  }
-
-  .log{
-    flex:1;
-    min-height:0;
-    height:auto;
-    padding:12px;
-    gap:7px;
-  }
-
-  .chips{
-    padding:0 12px;
-    gap:5px;
-  }
-
-  .chip{
-    padding:4px 10px;
-  }
-
-  .photos{
-    padding:0 12px 5px;
-  }
-
-  .composer{
-    padding:8px 12px 10px;
-  }
-
-  .hint{
-    padding-bottom:8px;
-  }
-
-  .record{
-    padding:12px;
-    gap:7px;
-    overflow-y:auto;
-  }
-
-  .row{
-    padding:4px 0;
-  }
-
-  .actions{
-    gap:5px;
-  }
-
-  .actions .btn{
-    padding:6px 12px;
-    min-height:36px;
-  }
-
-  .bring{
-    padding-top:6px;
-  }
-
-  .foot{
-    font-size:11px;
-  }
-}
-
-@media (max-width:820px){
-  .grid{
-    height:auto;
-  }
-
-  .log{
-    height:42vh;
-    min-height:260px;
-  }
-}
 :root{
   --bg:#E4EEF0; --fg:#0F2227; --muted:#49616A;
   --accent:#0A7B78; --accent-hi:#16A19B; --accent-ink:#FFFFFF; --accent-soft:rgba(10,123,120,.14);
@@ -511,7 +408,7 @@ function saveS(){try{localStorage.setItem('triage-settings',JSON.stringify(S))}c
 function t(k,...a){const v=I18N[S.lang][k]!==undefined?I18N[S.lang][k]:I18N.zh[k];return typeof v==='function'?v(...a):v}
 const L=o=>o[S.lang]||o.zh;
 
-let record={},msgs=[],flags=[],done=false,busy=false,demo=false,aiNoted=false,ruleFallback=false;
+let record={},msgs=[],flags=[],done=false,busy=false,demo=false,aiNoted=false,ruleFallback=false,pendingQa=null;
 let dict=null,listening=false,base='',usingWeb=false,photos=[];
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -655,8 +552,10 @@ function guessLocation(text){
 // AI 模式：AI 問的順序不固定，所以不能依固定欄位順序存答案。
 // 第一句當主訴；其餘存成「問答紀錄」（AI 後端若回傳 fields，會另外填入對應欄位）。
 function recordAiAnswer(text,q){
-  if(!record.chief){record.chief=text.slice(0,200);guessLocation(text);return}
-  (record.qa=record.qa||[]).push({q:String(q||'').slice(0,200),a:text.slice(0,200)});
+  if(!record.chief){record.chief=text.slice(0,200);guessLocation(text);return null}
+  const e={q:String(q||'').slice(0,200),a:text.slice(0,200)};
+  (record.qa=record.qa||[]).push(e);
+  return e;
 }
 function aiPrompt(){
   const hist=msgs.filter(m=>m.role!=='note').map(m=>(m.role==='user'?'病人：':'系統：')+m.text).join('\n');
@@ -689,8 +588,15 @@ async function aiTurn(){
   }
   if(typeof data.question!=='string'||!data.question.trim())throw new Error('INVALID_RESPONSE');
   if(data.fields&&typeof data.fields==='object'){
-    KEYS.forEach(k=>{const v=data.fields[k];if(typeof v==='string'&&v.trim())record[k]=v.trim().slice(0,200)});
+    let got=0;
+    KEYS.forEach(k=>{const v=data.fields[k];if(typeof v==='string'&&v.trim()){record[k]=v.trim().slice(0,200);got++}});
+    // 這一輪的答案已經被後端歸進欄位，就不用再留在問答紀錄裡
+    if(got&&pendingQa&&record.qa){
+      record.qa=record.qa.filter(x=>x!==pendingQa);
+      if(!record.qa.length)delete record.qa;
+    }
   }
+  pendingQa=null;
   if(data.done===true)finish(data.question.slice(0,500));
   else botSay(data.question.slice(0,500),[]);
 }
@@ -712,7 +618,7 @@ async function submit(text){
 
   if(done){busy=false;localTurn(text);return}
 
-  if(useAI())recordAiAnswer(text,lastBot?lastBot.text:'');
+  pendingQa=useAI()?recordAiAnswer(text,lastBot?lastBot.text:''):null;
 
   busy=true;renderAll();
   if(useAI()){
@@ -815,7 +721,7 @@ function makeWebSpeech(){
 /* ---------- 重新開始與示範 ---------- */
 function reset(){
   try{speechSynthesis.cancel()}catch(e){}
-  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;ruleFallback=false;updateMode();
+  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;ruleFallback=false;pendingQa=null;updateMode();
   photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];renderPhotos();
   $('copybox').hidden=true;renderAlert();
   msgs.push({role:'bot',text:t('greet')});
