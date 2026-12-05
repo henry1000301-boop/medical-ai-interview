@@ -1,4 +1,4 @@
-# medical-ai-interview
+# Medical-AI-Interview
 
 **An AI-Assisted Medical Pre-Consultation Platform**  
 **AI 輔助醫療預問診平台**
@@ -33,7 +33,7 @@ Please refer to the [LICENSE](LICENSE) file for the complete terms and condition
 
 ## Project Overview
 
-**medical-ai-interview** is an AI-assisted medical pre-consultation platform designed to help patients organize and communicate their symptoms before meeting healthcare professionals.
+**Medical-AI-Interview** is an AI-assisted medical pre-consultation platform designed to help patients organize and communicate their symptoms before meeting healthcare professionals.
 
 The platform aims to reduce communication barriers between patients and healthcare providers, particularly for foreign workers, international visitors, and people from different linguistic backgrounds.
 
@@ -163,7 +163,7 @@ Users experiencing a medical emergency should contact local emergency services o
 
 ## 專案介紹
 
-**medical-ai-interview** 是一套 AI 輔助醫療預問診平台，旨在協助患者在正式就醫前整理並表達自身症狀及相關健康資訊。
+**Medical-AI-Interview** 是一套 AI 輔助醫療預問診平台，旨在協助患者在正式就醫前整理並表達自身症狀及相關健康資訊。
 
 本平台致力於降低患者與醫療人員之間的溝通障礙，特別是針對外籍移工、外國旅客及不同語言背景的使用者。
 
@@ -269,7 +269,7 @@ v2.3 版本支援以下七種語言：
 
 # Project Information
 
-- **Project:** medical-ai-interview
+- **Project:** Medical-AI-Interview
 - **Current Version:** v2.3
 - **Technology:** HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare Workers AI
 - **AI Model:** GLM-4.7-Flash
