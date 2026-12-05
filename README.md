@@ -11,13 +11,21 @@
 
 ## License
 
-This work is licensed under the Creative Commons Attribution-NoDerivatives 4.0 International License (CC BY-ND 4.0).
+This project is licensed under the MIT License.
 
 Copyright © 2026
 
-License: https://creativecommons.org/licenses/by-nd/4.0/
+The MIT License permits anyone obtaining a copy of this software and associated documentation files to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the Software, subject to the conditions of the license.
 
-You are free to share and redistribute this work, provided that appropriate credit is given to the original author and a link to the license is included. Modified versions may not be distributed under this license.
+The original copyright notice and permission notice must be included in all copies or substantial portions of the Software.
+
+The Software is provided "AS IS", without warranty of any kind, express or implied.
+
+For the complete license terms, please refer to the [LICENSE](LICENSE) file.
+
+Official license: https://opensource.org/license/mit
+
+---
 
 ## Project Overview
 
@@ -127,15 +135,23 @@ Users experiencing a medical emergency should contact local emergency services o
 
 # 中文版
 
-## 授權聲明
+## 授權聲明（License）
 
-本作品採用 Creative Commons 姓名標示－禁止改作 4.0 國際授權條款（CC BY-ND 4.0）。
+本專案採用 **MIT License（MIT 授權條款）**。
 
 Copyright © 2026
 
-授權條款：https://creativecommons.org/licenses/by-nd/4.0/
+MIT 授權條款允許任何取得本軟體及相關文件副本的人，免費使用、複製、修改、合併、出版、散布、再授權及銷售本軟體的副本，並允許將本軟體提供給其他人使用，但須遵守以下條件：
 
-您可以分享及散布本作品，但必須適當標示原作者及來源，並附上授權條款連結。不得依本授權條款散布修改後的版本。
+1. 所有本軟體副本或其重要部分，均須保留原始著作權聲明及本授權聲明。
+2. 本軟體以「現狀」（AS IS）提供，不附帶任何明示或默示的保證，包括但不限於適售性、特定用途適用性及不侵權之保證。
+3. 作者或著作權持有人不對因使用本軟體或其他相關行為所產生的任何索賠、損害或其他責任負責。
+
+完整授權條款請參閱專案根目錄中的 [LICENSE](LICENSE) 檔案。
+
+MIT License 官方全文：https://opensource.org/license/mit
+
+---
 
 ## 專案介紹
 
@@ -145,7 +161,7 @@ Copyright © 2026
 
 使用者可透過 AI 對話介面提供自身症狀及健康資訊，由 AI 引導完成結構化問診流程，並協助整理回答，使醫療人員能更清楚地了解患者的主訴。
 
-本專案著重於提升就醫前資訊蒐集的完整性與溝通效率，定位為醫療溝通輔助工具，而非取代醫療專業人員的診斷與判斷。
+本專案著重於提升就醫前資訊蒐集的完整性與溝通效率，定位為醫療溝通輔助工具，而非取代醫療專業人員的專業評估與臨床判斷。
 
 ## 功能特色
 
@@ -156,7 +172,7 @@ Copyright © 2026
 - **網頁式平台：** 可透過電腦及手機瀏覽器使用。
 - **語音互動：** 在瀏覽器支援的情況下，提供語音輸入及文字轉語音功能。
 - **輸出顯示改善：** v2.3 修正 AI 問診結果的輸出錯位問題，改善資訊排列與閱讀體驗。
-- **醫療安全定位：** 作為醫療溝通輔助工具，不取代醫療專業人員的診斷與臨床判斷。
+- **醫療安全定位：** 作為醫療溝通輔助工具，不取代醫療專業人員的專業評估與臨床判斷。
 
 ## 技術架構
 
@@ -250,4 +266,7 @@ v2.3 版本支援以下七種語言：
 - **Technology:** HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare Workers AI
 - **AI Model:** GLM-4.7-Flash
 - **Supported Languages:** 7
-- **Latest Update:** Fixed output alignment issues
+- **License:** MIT License
+- **Copyright:** © 2026
+
+For licensing details, please refer to the [LICENSE](LICENSE) file.
