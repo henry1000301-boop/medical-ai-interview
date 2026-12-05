@@ -1,21 +1,97 @@
-MIT License
+MEDICAL-AI-INTERVIEW ATTRIBUTION LICENSE
+醫療 AI 預問診平台－署名授權條款
 
-Copyright (c) 2026
+Copyright (c) 2026 [henry1000301-boop]
+著作權所有 © 2026 [henry1000301-boop]
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+---
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+# English Version
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## 1. Permission
+
+Permission is hereby granted to any person or organization to use, copy, modify, and distribute this software, including for personal, educational, research, institutional, and commercial purposes.
+
+Clinics and other commercial organizations may use this software free of charge under the conditions of this license.
+
+## 2. Attribution Requirements
+
+When using, modifying, or distributing this software, you must:
+
+- Retain the original author's name and copyright notice.
+- Include a copy of this license.
+- Clearly identify modified files or versions.
+- Give reasonable credit to the original author.
+- Identify the person or organization responsible for modifications when distributing modified versions.
+
+## 3. Restrictions
+
+You may not:
+
+- Claim that modified versions are the original, unmodified work.
+- Remove or alter the original copyright and attribution notices.
+- Misrepresent the original author's involvement or endorsement.
+
+## 4. Disclaimer
+
+This software is provided "AS IS", without warranty of any kind, express or implied.
+
+The original author shall not be held liable for any claims, damages, or other liabilities arising from the use of this software.
+
+## 5. Medical Disclaimer
+
+This software is an AI-assisted medical pre-consultation communication tool. It is not a medical device or a substitute for professional medical diagnosis, treatment, or clinical judgment.
+
+Users and organizations are responsible for ensuring that their use of the software complies with applicable laws and regulations.
+
+---
+
+# 中文版
+
+## 第一條：使用授權
+
+任何個人或組織均可免費使用、複製、修改及散布本軟體，包括個人、教育、研究、機構及商業用途。
+
+診所、醫院及其他營利組織可以免費使用本軟體，但必須遵守本授權條款。
+
+## 第二條：原作者署名及修改標註
+
+使用、修改或散布本軟體時，必須遵守以下規定：
+
+1. **保留原作者資訊：** 必須保留原始作者名稱及著作權聲明。
+2. **保留授權條款：** 散布本軟體或其衍生版本時，必須附上本授權文件。
+3. **標示修改內容：** 修改程式碼或檔案時，必須清楚標示修改過的檔案或版本。
+4. **標註原作者：** 必須以合理且清楚的方式標註原始專案作者。
+5. **標註修改者：** 散布修改後的版本時，必須標明負責修改的個人或組織。
+
+## 第三條：禁止事項
+
+使用者不得：
+
+1. 將修改後的版本宣稱為原作者未經修改的原始作品。
+2. 移除或竄改原始著作權聲明及作者署名資訊。
+3. 虛構原作者參與、認可或支持修改後的版本。
+
+## 第四條：免責聲明
+
+本軟體以「現狀」（AS IS）提供，不附帶任何明示或默示的保證。
+
+原作者不對因使用本軟體而產生的任何索賠、損害或其他責任負責。
+
+## 第五條：醫療免責聲明
+
+本軟體為 AI 輔助醫療預問診及醫療溝通工具，不屬於醫療診斷服務，也不能取代醫療專業人員的診斷、治療或臨床判斷。
+
+使用本軟體的個人及組織，應自行確認其使用方式符合所在地適用的法律及相關規範。
+
+---
+
+# Original Project Information
+
+Project: medical-ai-interview
+
+Original Author: [Original Author Name]
+
+Copyright: © 2026
+
+License: Medical-AI-Interview Attribution License
