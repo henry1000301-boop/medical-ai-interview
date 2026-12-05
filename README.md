@@ -275,6 +275,6 @@ v2.3 版本支援以下七種語言：
 - **AI Model:** GLM-4.7-Flash
 - **Supported Languages:** 7
 - **License:** Medical-AI-Interview Attribution License
-- **Copyright:** © 2026 [Original Author Name]
+- **Copyright:** © 2026 [henry1000301-boop]
 
 For licensing details, please refer to the [LICENSE](LICENSE) file.
