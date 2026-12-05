@@ -13,7 +13,7 @@
 
 This project is licensed under the **Medical-AI-Interview Attribution License**.
 
-Copyright © 2026 [henry1000301-boop]
+Copyright © 2026 henry1000301-boop
 
 This license permits personal, educational, research, institutional, and commercial use, including free use by clinics and other commercial organizations.
 
@@ -143,7 +143,7 @@ Users experiencing a medical emergency should contact local emergency services o
 
 本專案採用 **Medical-AI-Interview Attribution License（醫療 AI 預問診平台署名授權條款）**。
 
-著作權所有 © 2026 [henry1000301-boop]
+著作權所有 © 2026 henry1000301-boop
 
 本授權允許個人、學校、研究機構、診所及其他組織免費使用本軟體，包含商業用途。
 
@@ -275,6 +275,6 @@ v2.3 版本支援以下七種語言：
 - **AI Model:** GLM-4.7-Flash
 - **Supported Languages:** 7
 - **License:** Medical-AI-Interview Attribution License
-- **Copyright:** © 2026 [henry1000301-boop]
+- **Copyright:** © 2026 henry1000301-boop
 
 For licensing details, please refer to the [LICENSE](LICENSE) file.
