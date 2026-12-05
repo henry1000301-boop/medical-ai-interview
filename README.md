@@ -3,6 +3,8 @@
 **An AI-Assisted Medical Pre-Consultation Platform**  
 **AI 輔助醫療預問診平台**
 
+**Current Version: v2.3**
+
 ---
 
 # English Version
@@ -16,8 +18,6 @@ Copyright © 2026
 License: https://creativecommons.org/licenses/by-nd/4.0/
 
 You are free to share and redistribute this work, provided that appropriate credit is given to the original author and a link to the license is included. Modified versions may not be distributed under this license.
-
----
 
 ## Project Overview
 
@@ -37,6 +37,7 @@ The platform focuses on improving the completeness and clarity of information co
 - **Improved Patient-Doctor Communication:** Helps patients communicate their conditions more clearly to healthcare professionals.
 - **Web-Based Accessibility:** Accessible through web browsers on computers and mobile devices.
 - **Speech Interaction:** Supports browser-based speech input and text-to-speech features where available.
+- **Output Display Improvements:** Improved the presentation and alignment of AI-generated interview results in v2.3.
 - **Medical Safety Positioning:** Designed as a communication assistance tool, not a medical diagnostic system.
 
 ## Technical Architecture
@@ -64,7 +65,7 @@ The frontend communicates with the backend through an API to generate AI-assiste
 
 ## Supported Languages
 
-The platform supports seven languages in version 2.2:
+The platform supports seven languages in version 2.3:
 
 1. Traditional Chinese
 2. English
@@ -106,6 +107,14 @@ Language availability is subject to the deployed frontend and backend implementa
 - Maintained AI-assisted pre-consultation functionality.
 - Improved accessibility for users from different linguistic backgrounds.
 
+### v2.3 — Output Display Improvements
+
+- Fixed output alignment issues in AI-generated interview results.
+- Improved the presentation and readability of interview outputs.
+- Refined the display of organized medical information.
+- Maintained AI-assisted pre-consultation functionality.
+- Preserved support for all seven languages.
+
 ## Medical Disclaimer
 
 This platform is intended solely for medical communication assistance and pre-consultation information organization.
@@ -128,8 +137,6 @@ Copyright © 2026
 
 您可以分享及散布本作品，但必須適當標示原作者及來源，並附上授權條款連結。不得依本授權條款散布修改後的版本。
 
----
-
 ## 專案介紹
 
 **medical-ai-interview** 是一套 AI 輔助醫療預問診平台，旨在協助患者在正式就醫前整理並表達自身症狀及相關健康資訊。
@@ -148,6 +155,7 @@ Copyright © 2026
 - **改善醫病溝通：** 協助患者更完整、清楚地向醫療人員描述自身狀況。
 - **網頁式平台：** 可透過電腦及手機瀏覽器使用。
 - **語音互動：** 在瀏覽器支援的情況下，提供語音輸入及文字轉語音功能。
+- **輸出顯示改善：** v2.3 修正 AI 問診結果的輸出錯位問題，改善資訊排列與閱讀體驗。
 - **醫療安全定位：** 作為醫療溝通輔助工具，不取代醫療專業人員的診斷與臨床判斷。
 
 ## 技術架構
@@ -175,7 +183,7 @@ Copyright © 2026
 
 ## 支援語言
 
-v2.2 版本支援以下七種語言：
+v2.3 版本支援以下七種語言：
 
 1. 繁體中文（Traditional Chinese）
 2. 英文（English）
@@ -189,20 +197,20 @@ v2.2 版本支援以下七種語言：
 
 ## 版本資訊
 
-### v1.0 — 初始原型
+### v1.0 — 初始原型（Initial Prototype）
 
 - 建立醫療預問診平台的初始原型。
 - 實作基本症狀及健康資訊蒐集。
 - 建立初始使用者介面與問診流程。
 - 支援繁體中文、英文及越南文。
 
-### v1.1 — 小幅改版
+### v1.1 — 小幅改版（Minor Improvements）
 
 - 改善既有使用者介面與操作體驗。
 - 微調預問診流程及原有功能。
 - 維持繁體中文、英文及越南文三種語言。
 
-### v2.1 — AI 功能整合
+### v2.1 — AI 功能整合（AI Integration）
 
 - 整合 Cloudflare Workers AI。
 - 導入 AI 自動生成追問問題的功能。
@@ -210,12 +218,20 @@ v2.2 版本支援以下七種語言：
 - 新增後端健康檢查功能。
 - 支援繁體中文、英文及越南文三種語言的 AI 問診。
 
-### v2.2 — 多國語言擴充
+### v2.2 — 多國語言擴充（Multilingual Expansion）
 
 - 將語言支援從三種擴充至七種。
 - 新增印尼文、日文、韓文及泰文。
 - 保留 AI 輔助預問診功能。
 - 提升不同語言背景使用者的使用便利性。
+
+### v2.3 — 輸出顯示修正（Output Display Improvements）
+
+- 修正 AI 問診完成後的輸出錯位問題。
+- 改善問診結果的文字排列與顯示格式。
+- 提升整理後醫療資訊的可讀性。
+- 維持既有 AI 輔助預問診功能。
+- 保留七種語言支援。
 
 ## 醫療免責聲明
 
@@ -227,7 +243,11 @@ v2.2 版本支援以下七種語言：
 
 ---
 
-**Project:** medical-ai-interview  
-**Current Version:** v2.2  
-**Technology:** HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare Workers AI  
-**AI Model:** GLM-4.7-Flash
+# Project Information
+
+- **Project:** medical-ai-interview
+- **Current Version:** v2.3
+- **Technology:** HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare Workers AI
+- **AI Model:** GLM-4.7-Flash
+- **Supported Languages:** 7
+- **Latest Update:** Fixed output alignment issues
