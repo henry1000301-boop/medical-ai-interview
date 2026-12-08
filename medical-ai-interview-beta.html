@@ -341,8 +341,8 @@ h1{
   display:flex;
   flex-direction:column;
   gap:12px;
-  height:min(56vh,540px);
-  min-height:320px;
+  height:min(52vh,480px);
+  min-height:280px;
   overflow-y:auto;
 }
 
@@ -402,6 +402,147 @@ h1{
 }
 .typing i:nth-child(2){opacity:.78}
 .typing i:nth-child(3){opacity:1}
+
+/* 局部放大 2D 點選圖面板 */
+.zoom-map{
+  margin:4px 18px 12px;
+  padding:16px;
+  border:1.5px solid var(--accent);
+  border-radius:12px;
+  background:var(--surface);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.zoom-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.zoom-title{
+  font-size:calc(17px*var(--fs));
+  font-weight:700;
+  color:var(--fg);
+}
+.zoom-sub{
+  font-size:calc(14.5px*var(--fs));
+  color:var(--muted);
+}
+.zoom-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.zoom-tab{
+  font:inherit;
+  font-size:calc(14.5px*var(--fs));
+  font-weight:600;
+  min-height:48px;
+  padding:8px 14px;
+  border-radius:10px;
+  border:1.5px solid var(--line-strong);
+  background:var(--surface-alt);
+  color:var(--fg);
+  cursor:pointer;
+}
+.zoom-tab:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.zoom-tab[aria-pressed="true"]{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border-color:var(--accent);
+  font-weight:700;
+}
+.zoom-body{
+  display:grid;
+  grid-template-columns:minmax(0,260px) minmax(0,1fr);
+  gap:14px;
+  align-items:center;
+}
+.zoom-svg-box{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  display:flex;
+  justify-content:center;
+}
+.zoom-svg-box svg{
+  width:100%;
+  max-width:240px;
+  height:auto;
+  display:block;
+}
+.zone-hit{
+  fill:var(--surface);
+  stroke:var(--accent);
+  stroke-width:2;
+  cursor:pointer;
+}
+.zone-hit:hover{
+  fill:var(--accent-soft);
+}
+.zone-hit[aria-pressed="true"]{
+  fill:var(--accent);
+  stroke:var(--accent-hi);
+}
+.zone-txt{
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:700;
+  fill:var(--fg);
+  pointer-events:none;
+}
+.zone-hit[aria-pressed="true"] + .zone-txt{
+  fill:var(--accent-ink);
+}
+.zone-btns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.zone-btn{
+  font:inherit;
+  font-size:calc(15px*var(--fs));
+  font-weight:600;
+  min-height:48px;
+  padding:8px 14px;
+  border-radius:10px;
+  border:1.5px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--fg);
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.zone-btn:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.zone-btn[aria-pressed="true"]{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border-color:var(--accent);
+  font-weight:700;
+}
+.zoom-picked{
+  font-size:calc(15px*var(--fs));
+  line-height:1.55;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.zoom-picked strong{color:var(--accent)}
+.zoom-foot{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
 
 .chips{
   display:flex;
@@ -569,7 +710,8 @@ textarea{
 textarea:focus-visible,
 button:focus-visible,
 input:focus-visible,
-dd.editable:focus-visible{
+dd.editable:focus-visible,
+.zone-hit:focus-visible{
   outline:3px solid var(--accent);
   outline-offset:2px;
 }
@@ -814,10 +956,13 @@ dd.editable:hover{
     grid-template-columns:minmax(0,1fr);
     gap:14px;
   }
+  .zoom-body{
+    grid-template-columns:minmax(0,1fr);
+  }
   .log{
     height:auto;
-    min-height:260px;
-    max-height:55vh;
+    min-height:240px;
+    max-height:48vh;
     padding:14px;
   }
   .msg{
@@ -837,9 +982,13 @@ dd.editable:hover{
 }
 
 @media (max-width:414px){
-  .top,.chat,.record,.sheet,.foot{
+  .top,.chat,.record,.sheet,.foot,.zoom-map{
     padding-left:14px;
     padding-right:14px;
+  }
+  .zoom-map{
+    margin-left:14px;
+    margin-right:14px;
   }
   .pane-bar{
     padding:12px 14px;
@@ -894,6 +1043,25 @@ dd.editable:hover{
         <span class="pane-meta" id="turnMeta">0 turns</span>
       </div>
       <div class="log" id="log" role="log" aria-live="polite"></div>
+      <section class="zoom-map" id="zoomMap" hidden aria-live="polite">
+        <div class="zoom-head">
+          <div>
+            <p class="zoom-title" id="zoomTitle"></p>
+            <p class="zoom-sub" id="zoomSub"></p>
+          </div>
+        </div>
+        <div class="zoom-tabs" id="zoomTabs"></div>
+        <div class="zoom-body">
+          <div class="zoom-svg-box" id="zoomSvgBox"></div>
+          <div class="zone-btns" id="zoneBtns"></div>
+        </div>
+        <p class="zoom-picked" id="zoomPicked"></p>
+        <div class="zoom-foot">
+          <button type="button" class="btn" id="zoomConfirm"></button>
+          <button type="button" class="btn ghost" id="zoomClear"></button>
+          <button type="button" class="btn ghost" id="zoomClose"></button>
+        </div>
+      </section>
       <div class="chips" id="chips"></div>
       <div class="photos" id="photos"></div>
       <form class="composer" id="form">
@@ -945,7 +1113,10 @@ zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可�
  sumHead:'【預先問診摘要】',sumExtra:'補充',sumFlags:'需優先處理的徵兆',sumFoot:'※ 由學習專題原型整理，非診斷。',
  photoN:n=>'已附 '+n+' 張照片（供醫師查看）',photoAi:(n,x)=>'已附 '+n+' 張照片。AI 描述（非診斷）：'+x,photoGot:n=>'已收到 '+n+' 張照片，會附在摘要裡給醫師看。',photoBad:'有一張照片無法讀取，請換一張。',photoRm:i=>'移除照片 '+i,photoAlt:i=>'患部照片 '+i,
  aiDown:'AI 追問暫時無法使用，已改用規則問診。',micDeny:'瀏覽器沒有允許使用麥克風，請改用打字，或到網站設定開啟麥克風。',langSwitched:'已切換語言。',
- settings:'設定',sLang:'語言',sSize:'字體大小',sColor:'顏色',sDone:'完成',fs:['小','標準','大','特大']},
+ settings:'設定',sLang:'語言',sSize:'字體大小',sColor:'顏色',sDone:'完成',fs:['小','標準','大','特大'],
+ zoomTitle:m=>'局部放大點選圖：'+m,zoomSub:'可點選圖塊或下方按鈕（支援複選），會即時更新右側「部位」。',
+ zoomPickedLabel:'目前選取',zoomNone:'尚未點選特定區塊',zoomConfirm:'確認部位',zoomClear:'清除重選',zoomClose:'收合放大圖',
+ zoomSaved:v=>'已記錄不適部位：'+v},
 en:{app:'Smart Intake',tag:'Organize your symptoms before seeing the doctor. Type, speak, or attach photos.',ai:'AI follow-ups',tts:'Read replies aloud',modeAi:'AI follow-ups',modeRule:'Guided questions',
  botName:'Intake Assistant',chatPane:'Intake Chat',recTip:'Click any field below to edit or clear its value directly.',
  ph:'Describe your symptoms (Enter to send, Shift+Enter for a new line)',send:'Send',mic:'Voice input',photoBtn:'Upload or take a photo of the affected area',hint:'Tap the microphone to speak, tap again to stop, then check the text and send.',
@@ -960,7 +1131,10 @@ en:{app:'Smart Intake',tag:'Organize your symptoms before seeing the doctor. Typ
  sumHead:'[Pre-visit summary] ',sumExtra:'Additional',sumFlags:'Urgent warning signs',sumFoot:'* Organized by a student project prototype. Not a diagnosis.',
  photoN:n=>n+' photo(s) attached for the doctor',photoAi:(n,x)=>n+' photo(s) attached. AI description (not a diagnosis): '+x,photoGot:n=>'Received '+n+' photo(s). They will be attached to the summary for the doctor.',photoBad:"One photo couldn't be read. Please try another.",photoRm:i=>'Remove photo '+i,photoAlt:i=>'Photo of area '+i,
  aiDown:'AI follow-ups are unavailable right now, so guided questions are being used.',micDeny:'The browser did not allow the microphone. Please type instead, or enable the microphone in site settings.',langSwitched:'Language changed.',
- settings:'Settings',sLang:'Language',sSize:'Text size',sColor:'Color',sDone:'Done',fs:['Small','Standard','Large','Extra large']},
+ settings:'Settings',sLang:'Language',sSize:'Text size',sColor:'Color',sDone:'Done',fs:['Small','Standard','Large','Extra large'],
+ zoomTitle:m=>'Zoomed area map: '+m,zoomSub:'Tap a diagram area or button below (multiple allowed) to update Location on the right.',
+ zoomPickedLabel:'Selected',zoomNone:'No specific area selected yet',zoomConfirm:'Confirm location',zoomClear:'Clear selection',zoomClose:'Hide map',
+ zoomSaved:v=>'Recorded location: '+v},
 vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết triệu chứng trước khi gặp bác sĩ. Gõ chữ, nói hoặc đính kèm ảnh.',ai:'AI hỏi tiếp',tts:'Đọc to câu trả lời',modeAi:'AI hỏi tiếp',modeRule:'Câu hỏi có sẵn',
  botName:'Trợ lý hỏi bệnh',chatPane:'Hội thoại hỏi bệnh',recTip:'Nhấn vào mục bất kỳ bên dưới để sửa hoặc xóa trực tiếp.',
  ph:'Bạn thấy không khỏe ở đâu? (Enter để gửi, Shift+Enter xuống dòng)',send:'Gửi',mic:'Nhập bằng giọng nói',photoBtn:'Tải lên hoặc chụp ảnh vùng bị bệnh',hint:'Nhấn micro để nói, nhấn lại để dừng, rồi kiểm tra chữ và gửi.',
@@ -975,8 +1149,11 @@ vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết tri�
  sumHead:'【Tóm tắt trước khi khám】',sumExtra:'Bổ sung',sumFlags:'Dấu hiệu cần xử lý khẩn cấp',sumFoot:'* Do sản phẩm mẫu dự án học tập sắp xếp, không phải chẩn đoán.',
  photoN:n=>'Đã đính kèm '+n+' ảnh để bác sĩ xem',photoAi:(n,x)=>'Đã đính kèm '+n+' ảnh. Mô tả của AI (không phải chẩn đoán): '+x,photoGot:n=>'Đã nhận '+n+' ảnh, sẽ được đính kèm vào bản tóm tắt cho bác sĩ.',photoBad:'Không đọc được một ảnh, vui lòng thử ảnh khác.',photoRm:i=>'Xóa ảnh '+i,photoAlt:i=>'Ảnh vùng bị bệnh '+i,
  aiDown:'AI hỏi tiếp tạm thời không dùng được, đã chuyển sang câu hỏi có sẵn.',micDeny:'Trình duyệt chưa cho phép dùng micro. Vui lòng gõ chữ hoặc bật micro trong cài đặt trang.',langSwitched:'Đã đổi ngôn ngữ.',
- settings:'Cài đặt',sLang:'Ngôn ngữ',sSize:'Cỡ chữ',sColor:'Màu sắc',sDone:'Xong',fs:['Nhỏ','Chuẩn','Lớn','Rất lớn']},
- id:{app:'Formulir Keluhan Pintar',tag:'Ceritakan keluhan sebelum bertemu dokter. Ketik, ucapkan, atau lampirkan foto.',ai:'Pertanyaan lanjutan AI',tts:'Bacakan balasan',modeAi:'Pertanyaan lanjutan AI',modeRule:'Pertanyaan terpandu',
+ settings:'Cài đặt',sLang:'Ngôn ngữ',sSize:'Cỡ chữ',sColor:'Màu sắc',sDone:'Xong',fs:['Nhỏ','Chuẩn','Lớn','Rất lớn'],
+ zoomTitle:m=>'Sơ đồ phóng to vùng: '+m,zoomSub:'Nhấn vào vùng trên hình hoặc nút bên dưới (chọn nhiều được) để cập nhật Vị trí bên phải.',
+ zoomPickedLabel:'Đang chọn',zoomNone:'Chưa chọn vùng cụ thể',zoomConfirm:'Xác nhận vị trí',zoomClear:'Xóa chọn',zoomClose:'Ẩn sơ đồ',
+ zoomSaved:v=>'Đã ghi nhận vị trí: '+v},
+id:{app:'Formulir Keluhan Pintar',tag:'Ceritakan keluhan sebelum bertemu dokter. Ketik, ucapkan, atau lampirkan foto.',ai:'Pertanyaan lanjutan AI',tts:'Bacakan balasan',modeAi:'Pertanyaan lanjutan AI',modeRule:'Pertanyaan terpandu',
  botName:'Asisten Tanya Jawab',chatPane:'Percakapan Keluhan',recTip:'Klik kolom mana pun di bawah untuk mengedit atau menghapus langsung.',
  ph:'Ceritakan bagian mana yang tidak enak (Enter untuk kirim, Shift+Enter untuk baris baru)',send:'Kirim',mic:'Input suara',photoBtn:'Unggah atau ambil foto bagian yang sakit',hint:'Ketuk mikrofon untuk berbicara, ketuk lagi untuk berhenti, lalu periksa teks dan kirim.',
  rec:'Ringkasan sebelum berobat',copy:'Salin ringkasan',copied:'Tersalin',demo:'Muat contoh kasus',reset:'Mulai ulang',bring:'Saat berobat, mohon bawa kartu asuransi kesehatan, obat yang sedang diminum (atau kantong obatnya), dan hasil pemeriksaan sebelumnya.',
@@ -990,7 +1167,10 @@ vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết tri�
  sumHead:'[Ringkasan sebelum berobat] ',sumExtra:'Tambahan',sumFlags:'Tanda bahaya yang perlu penanganan segera',sumFoot:'* Dirangkum oleh prototipe proyek pembelajaran. Bukan diagnosis.',
  photoN:n=>n+' foto dilampirkan untuk dokter',photoAi:(n,x)=>n+' foto dilampirkan. Deskripsi AI (bukan diagnosis): '+x,photoGot:n=>'Menerima '+n+' foto. Foto akan dilampirkan pada ringkasan untuk dokter.',photoBad:'Satu foto tidak dapat dibaca. Mohon coba foto lain.',photoRm:i=>'Hapus foto '+i,photoAlt:i=>'Foto bagian yang sakit '+i,
  aiDown:'Pertanyaan lanjutan AI sedang tidak tersedia, jadi pertanyaan terpandu digunakan.',micDeny:'Browser tidak mengizinkan penggunaan mikrofon. Mohon ketik saja, atau aktifkan mikrofon di pengaturan situs.',langSwitched:'Bahasa telah diubah.',
- settings:'Pengaturan',sLang:'Bahasa',sSize:'Ukuran teks',sColor:'Warna',sDone:'Selesai',fs:['Kecil','Standar','Besar','Sangat besar']},
+ settings:'Pengaturan',sLang:'Bahasa',sSize:'Ukuran teks',sColor:'Warna',sDone:'Selesai',fs:['Kecil','Standar','Besar','Sangat besar'],
+ zoomTitle:m=>'Peta bagian diperbesar: '+m,zoomSub:'Ketuk area gambar atau tombol di bawah (bisa lebih dari satu) untuk memperbarui Lokasi di kanan.',
+ zoomPickedLabel:'Terpilih',zoomNone:'Belum ada bagian yang dipilih',zoomConfirm:'Konfirmasi lokasi',zoomClear:'Hapus pilihan',zoomClose:'Tutup peta',
+ zoomSaved:v=>'Lokasi tercatat: '+v},
 ja:{app:'スマート問診',tag:'診察の前に症状を整理します。入力・音声・患部の写真添付に対応しています。',ai:'AIによる追加質問',tts:'返信を読み上げる',modeAi:'AI追加質問',modeRule:'定型質問',
  botName:'問診アシスタント',chatPane:'問診チャット',recTip:'各項目をクリックすると直接編集や消去ができます。',
  ph:'どこの具合が悪いか教えてください（Enterで送信、Shift+Enterで改行）',send:'送信',mic:'音声入力',photoBtn:'患部の写真をアップロードまたは撮影',hint:'マイクを押して話し、もう一度押すと停止します。文字を確認してから送信してください。',
@@ -1005,14 +1185,17 @@ ja:{app:'スマート問診',tag:'診察の前に症状を整理します。入�
  sumHead:'【診察前サマリー】',sumExtra:'補足',sumFlags:'早めの対応が必要な兆候',sumFoot:'※ 学習用プロジェクトの試作品が整理したもので、診断ではありません。',
  photoN:n=>'写真'+n+'枚を添付（医師が確認できます）',photoAi:(n,x)=>'写真'+n+'枚を添付。AIによる説明（診断ではありません）：'+x,photoGot:n=>'写真'+n+'枚を受け取りました。サマリーに添付して医師にお見せします。',photoBad:'読み込めない写真が1枚ありました。別の写真をお試しください。',photoRm:i=>'写真'+i+'を削除',photoAlt:i=>'患部の写真'+i,
  aiDown:'AI追加質問は現在ご利用いただけないため、定型質問に切り替えました。',micDeny:'ブラウザでマイクの使用が許可されていません。文字入力で回答するか、サイトの設定でマイクを許可してください。',langSwitched:'言語を切り替えました。',
- settings:'設定',sLang:'言語',sSize:'文字サイズ',sColor:'色',sDone:'完了',fs:['小','標準','大','特大']},
+ settings:'設定',sLang:'言語',sSize:'文字サイズ',sColor:'色',sDone:'完了',fs:['小','標準','大','特大'],
+ zoomTitle:m=>'拡大部位マップ：'+m,zoomSub:'図または下のボタンを押して選択すると（複数可）、右側の「部位」に反映されます。',
+ zoomPickedLabel:'選択中',zoomNone:'まだ部位が選ばれていません',zoomConfirm:'部位を確定',zoomClear:'選択をクリア',zoomClose:'閉じる',
+ zoomSaved:v=>'部位を記録しました：'+v},
 ko:{app:'스마트 문진',tag:'진료 전에 증상을 정리해 보세요. 입력, 음성, 환부 사진 첨부를 지원합니다.',ai:'AI 추가 질문',tts:'답변 읽어 주기',modeAi:'AI 추가 질문',modeRule:'정해진 질문',
  botName:'문진 도우미',chatPane:'문진 대화',recTip:'항목을 클릭하면 직접 수정하거나 지울 수 있습니다.',
  ph:'어디가 불편한지 말씀해 주세요 (Enter로 전송, Shift+Enter로 줄바꿈)',send:'전송',mic:'음성 입력',photoBtn:'환부 사진 올리기 또는 촬영',hint:'마이크를 눌러 말하고, 다시 누르면 멈춥니다. 글자를 확인한 뒤 전송하세요.',
  rec:'진료 전 요약',copy:'요약 복사',copied:'복사됨',demo:'예시 증례 불러오기',reset:'처음부터 다시',bring:'진료 시 건강보험증, 복용 중인 약(또는 약봉투), 이전 검사 결과를 가져와 주세요.',
  summaryAria:'요약 텍스트',logAria:'문진 대화',recAria:'병력 요약',
  foot:'이 시스템은 학습 프로젝트 시제품입니다. 병력을 정리하는 것만 도우며, 진단을 하지 않고 의사를 대신할 수 없습니다. 신분증 번호, 전화번호 등 개인정보는 입력하지 마세요.',footAi:' AI 추가 질문을 켜면 대화 텍스트가 AI 백엔드로 전송됩니다. 사진은 AI에 전송되지 않으며 텍스트 요약에도 포함되지 않습니다.',footWeb:' 음성 인식은 브라우저가 제공하며, Chrome은 음성을 클라우드로 보낼 수 있습니다.',
- notAsked:'미기록',noPhoto:'사진 없음',editField:l=>l+' 수정',editAction:'수정',saveEdit:'저장',cancelEdit:'취소',fieldUpdated:l+' 항목이 업데이트되었습니다.',
+ notAsked:'미기록',noPhoto:'사진 없음',editField:l=>l+' 수정',editAction:'수정',saveEdit:'저장',cancelEdit:'취소',fieldUpdated:l=>l+' 항목이 업데이트되었습니다.',
  qaLabel:'문답 기록',labels:{chief:'주 증상',onset:'시작 시점',location:'부위',quality:'느낌',severity:'심한 정도',aggravating:'악화·완화 요인',associated:'동반 증상',history:'과거 병력',meds:'복용 중인 약',allergy:'알레르기',photo:'환부 사진'},
  greet:'안녕하세요. 진료 전 문진을 도와드리는 도우미입니다. 몇 가지 질문을 드리고, 증상을 의사 선생님께 드릴 병력으로 정리하겠습니다. 저는 진단을 할 수 없고 의사를 대신할 수도 없습니다.',
  closing:'문진이 끝났습니다. 감사합니다.',closing2:'핵심 내용은 오른쪽에 정리되어 있습니다. 진료 때 의사 선생님께 보여 주세요.',flagRemind:'알림: 말씀하신 증상 중 빨리 조치가 필요한 것이 있을 수 있습니다. 진료를 미루지 마세요.',extraAck:'추가 내용을 기록했습니다. 더 하고 싶은 말씀이 있으신가요?',
@@ -1020,7 +1203,10 @@ ko:{app:'스마트 문진',tag:'진료 전에 증상을 정리해 보세요. 입
  sumHead:'[진료 전 요약] ',sumExtra:'추가 사항',sumFlags:'빠른 조치가 필요한 징후',sumFoot:'* 학습 프로젝트 시제품이 정리한 내용이며 진단이 아닙니다.',
  photoN:n=>'사진 '+n+'장 첨부 (의사 확인용)',photoAi:(n,x)=>'사진 '+n+'장 첨부. AI 설명(진단 아님): '+x,photoGot:n=>'사진 '+n+'장을 받았습니다. 요약에 첨부되어 의사 선생님이 볼 수 있습니다.',photoBad:'읽을 수 없는 사진이 한 장 있습니다. 다른 사진을 사용해 주세요.',photoRm:i=>'사진 '+i+' 삭제',photoAlt:i=>'환부 사진 '+i,
  aiDown:'AI 추가 질문을 지금은 사용할 수 없어 정해진 질문으로 전환했습니다.',micDeny:'브라우저에서 마이크 사용이 허용되지 않았습니다. 글자로 입력하거나 사이트 설정에서 마이크를 허용해 주세요.',langSwitched:'언어가 변경되었습니다.',
- settings:'설정',sLang:'언어',sSize:'글자 크기',sColor:'색상',sDone:'완료',fs:['작게','보통','크게','매우 크게']},
+ settings:'설정',sLang:'언어',sSize:'글자 크기',sColor:'색상',sDone:'완료',fs:['작게','보통','크게','매우 크게'],
+ zoomTitle:m=>'확대 부위 지도: '+m,zoomSub:'그림이나 아래 버튼을 누르면(복수 선택 가능) 오른쪽 부위에 바로 반영됩니다.',
+ zoomPickedLabel:'선택됨',zoomNone:'선택된 부위가 없습니다',zoomConfirm:'부위 확정',zoomClear:'선택 지우기',zoomClose:'지도 닫기',
+ zoomSaved:v=>'부위가 기록되었습니다: '+v},
 th:{app:'ระบบซักประวัติอัจฉริยะ',tag:'เรียบเรียงอาการก่อนพบแพทย์ พิมพ์ พูด หรือแนบรูปบริเวณที่เป็นได้',ai:'AI ถามต่อ',tts:'อ่านคำตอบออกเสียง',modeAi:'AI ถามต่อ',modeRule:'คำถามที่กำหนดไว้',
  botName:'ผู้ช่วยซักประวัติ',chatPane:'บทสนทนาซักประวัติ',recTip:'คลิกที่รายการด้านล่างเพื่อแก้ไขหรือลบข้อมูลได้โดยตรง',
  ph:'บอกว่าไม่สบายตรงไหน (กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)',send:'ส่ง',mic:'พิมพ์ด้วยเสียง',photoBtn:'อัปโหลดหรือถ่ายรูปบริเวณที่เป็น',hint:'แตะไมโครโฟนเพื่อพูด แตะอีกครั้งเพื่อหยุด จากนั้นตรวจสอบข้อความแล้วกดส่ง',
@@ -1035,7 +1221,10 @@ th:{app:'ระบบซักประวัติอัจฉริยะ',tag
  sumHead:'[สรุปก่อนพบแพทย์] ',sumExtra:'ข้อมูลเพิ่มเติม',sumFlags:'สัญญาณอันตรายที่ต้องรีบดูแล',sumFoot:'* เรียบเรียงโดยต้นแบบโปรเจกต์เพื่อการเรียนรู้ ไม่ใช่การวินิจฉัย',
  photoN:n=>'แนบรูป '+n+' รูป (ให้แพทย์ดู)',photoAi:(n,x)=>'แนบรูป '+n+' รูป คำอธิบายจาก AI (ไม่ใช่การวินิจฉัย): '+x,photoGot:n=>'ได้รับรูป '+n+' รูป จะแนบไว้ในสรุปให้แพทย์ดู',photoBad:'มีรูปหนึ่งรูปที่อ่านไม่ได้ กรุณาลองรูปอื่น',photoRm:i=>'ลบรูปที่ '+i,photoAlt:i=>'รูปบริเวณที่เป็น '+i,
  aiDown:'AI ถามต่อใช้งานไม่ได้ชั่วคราว จึงเปลี่ยนไปใช้คำถามที่กำหนดไว้',micDeny:'เบราว์เซอร์ไม่อนุญาตให้ใช้ไมโครโฟน กรุณาพิมพ์แทน หรือเปิดสิทธิ์ไมโครโฟนในการตั้งค่าเว็บไซต์',langSwitched:'เปลี่ยนภาษาแล้ว',
- settings:'ตั้งค่า',sLang:'ภาษา',sSize:'ขนาดตัวอักษร',sColor:'สี',sDone:'เสร็จสิ้น',fs:['เล็ก','มาตรฐาน','ใหญ่','ใหญ่พิเศษ']}
+ settings:'ตั้งค่า',sLang:'ภาษา',sSize:'ขนาดตัวอักษร',sColor:'สี',sDone:'เสร็จสิ้น',fs:['เล็ก','มาตรฐาน','ใหญ่','ใหญ่พิเศษ'],
+ zoomTitle:m=>'แผนภาพขยายบริเวณ: '+m,zoomSub:'แตะส่วนบนรูปหรือปุ่มด้านล่าง (เลือกได้หลายจุด) เพื่ออัปเดตตำแหน่งทางขวา',
+ zoomPickedLabel:'ที่เลือก',zoomNone:'ยังไม่ได้เลือกจุดเฉพาะ',zoomConfirm:'ยืนยันตำแหน่ง',zoomClear:'ล้างที่เลือก',zoomClose:'ซ่อนแผนภาพ',
+ zoomSaved:v=>'บันทึกตำแหน่งแล้ว: '+v}
 };
 const LANGS=[['zh','繁體中文'],['en','English'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['ja','日本語'],['ko','한국어'],['th','ภาษาไทย']];
 const HTML_LANG={zh:'zh-Hant',en:'en',vi:'vi',id:'id',ja:'ja',ko:'ko',th:'th'};
@@ -1109,6 +1298,174 @@ const PAL={
   l:{a:'#334155',h:'#1E293B',i:'#FFFFFF',bg:'#F8FAFC',s:'#FFFFFF',sa:'#F1F5F9',fg:'#0F172A',m:'#475569',ln:'#E2E8F0',ls:'#CBD5E1'}}
 };
 
+/* ---------- 局部放大 2D 點選圖資料 ---------- */
+const ZOOM_MAPS={
+ head:{
+  name:{zh:'頭部放大圖',en:'Head view',vi:'Vùng đầu',id:'Area kepala',ja:'頭部拡大',ko:'머리 확대',th:'บริเวณศีรษะ'},
+  re:/頭|頭痛|偏頭痛|太陽穴|額頭|後腦|眉心|眼眶|head|headache|migraine|temple|forehead|đầu|đau đầu|thái dương|trán|kepala|sakit kepala|pelipis|dahi|頭|頭痛|こめかみ|おでこ|後頭部|머리|두통|관자놀이|이마|뒷머리|หัว|ปวดหัว|ปวดศีรษะ|ขมับ|หน้าผาก/,
+  zones:[
+   {id:'forehead',x:60,y:20,w:120,h:34,rx:12,label:{zh:'前額',en:'Forehead',vi:'Trán',id:'Dahi',ja:'前額',ko:'이마',th:'หน้าผาก'}},
+   {id:'left-temple',x:20,y:58,w:68,h:42,rx:10,label:{zh:'左側太陽穴',en:'Left temple',vi:'Thái dương trái',id:'Pelipis kiri',ja:'左こめかみ',ko:'왼쪽 관자놀이',th:'ขมับซ้าย'}},
+   {id:'brow-eye',x:92,y:58,w:56,h:42,rx:10,label:{zh:'眼眶／眉心',en:'Eyes / brow',vi:'Hốc mắt / giữa mày',id:'Mata / alis',ja:'目元・眉間',ko:'눈 주위·미간',th:'รอบดวงตา / หัวคิ้ว'}},
+   {id:'right-temple',x:152,y:58,w:68,h:42,rx:10,label:{zh:'右側太陽穴',en:'Right temple',vi:'Thái dương phải',id:'Pelipis kanan',ja:'右こめかみ',ko:'오른쪽 관자놀이',th:'ขมับขวา'}},
+   {id:'crown',x:60,y:104,w:120,h:32,rx:10,label:{zh:'頭頂',en:'Crown',vi:'Đỉnh đầu',id:'Ubun-ubun',ja:'頭頂',ko:'정수리',th:'กลางศีรษะ'}},
+   {id:'occiput',x:60,y:140,w:120,h:34,rx:12,label:{zh:'後腦勺',en:'Back of head',vi:'Sau gáy / sau đầu',id:'Kepala belakang',ja:'後頭部',ko:'뒷머리',th:'ท้ายทอย'}}
+  ]
+ },
+ abdomen:{
+  name:{zh:'腹部放大圖',en:'Abdomen view',vi:'Vùng bụng',id:'Area perut',ja:'腹部拡大',ko:'복부 확대',th:'บริเวณช่องท้อง'},
+  re:/肚子|腹痛|胃痛|胃悶|肚臍|腹部|stomach|belly|abdomen|abdominal|đau bụng|đau dạ dày|bụng|perut|sakit perut|lambung|腹|おなか|お腹|胃痛|みぞおち|배|복통|위통|명치|ท้อง|ปวดท้อง|ปวดกระเพาะ|ลิ้นปี่/,
+  zones:[
+   {id:'ruq',x:18,y:22,w:64,h:48,rx:10,label:{zh:'右上腹',en:'Upper right abdomen',vi:'Bụng trên phải',id:'Perut kanan atas',ja:'右上腹部',ko:'우상복부',th:'ท้องส่วนบนขวา'}},
+   {id:'epigastric',x:88,y:22,w:64,h:48,rx:10,label:{zh:'上腹／胃部',en:'Upper abdomen / stomach',vi:'Thượng vị / dạ dày',id:'Ulu hati / lambung',ja:'上腹部・胃部',ko:'상복부·위장',th:'ลิ้นปี่ / กระเพาะ'}},
+   {id:'luq',x:158,y:22,w:64,h:48,rx:10,label:{zh:'左上腹',en:'Upper left abdomen',vi:'Bụng trên trái',id:'Perut kiri atas',ja:'左上腹部',ko:'좌상복부',th:'ท้องส่วนบนซ้าย'}},
+   {id:'rlq',x:18,y:76,w:64,h:48,rx:10,label:{zh:'右下腹',en:'Lower right abdomen',vi:'Bụng dưới phải',id:'Perut kanan bawah',ja:'右下腹部',ko:'우하복부',th:'ท้องส่วนล่างขวา'}},
+   {id:'periumbilical',x:88,y:76,w:64,h:48,rx:10,label:{zh:'肚臍周圍',en:'Around navel',vi:'Quanh rốn',id:'Sekitar pusar',ja:'へそ周り',ko:'배꼽 주변',th:'รอบสะดือ'}},
+   {id:'llq',x:158,y:76,w:64,h:48,rx:10,label:{zh:'左下腹',en:'Lower left abdomen',vi:'Bụng dưới trái',id:'Perut kiri bawah',id:'Perut kiri bawah',ja:'左下腹部',ko:'좌하복부',th:'ท้องส่วนล่างซ้าย'}},
+   {id:'suprapubic',x:68,y:130,w:104,h:42,rx:12,label:{zh:'下腹',en:'Lower abdomen',vi:'Hạ vị / bụng dưới',id:'Perut bawah tengah',ja:'下腹部',ko:'하복부',th:'ท้องน้อย'}}
+  ]
+ },
+ chest:{
+  name:{zh:'胸部放大圖',en:'Chest view',vi:'Vùng ngực',id:'Area dada',ja:'胸部拡大',ko:'가슴 확대',th:'บริเวณหน้าอก'},
+  re:/胸|胸悶|胸口|肋骨|chest|ngực|dada|胸|肋骨|가슴|갈비뼈|หน้าอก|ซี่โครง/,
+  zones:[
+   {id:'upper-chest',x:52,y:22,w:136,h:38,rx:12,label:{zh:'上胸',en:'Upper chest',vi:'Ngực trên',id:'Dada atas',ja:'胸部上部',ko:'가슴 윗부분',th:'หน้าอกส่วนบน'}},
+   {id:'left-chest',x:22,y:66,w:64,h:64,rx:12,label:{zh:'左側胸口',en:'Left chest',vi:'Ngực trái',id:'Dada kiri',ja:'左胸',ko:'왼쪽 가슴',th:'หน้าอกซ้าย'}},
+   {id:'mid-chest',x:92,y:66,w:56,h:64,rx:12,label:{zh:'胸口正中',en:'Center chest',vi:'Giữa ngực',id:'Dada tengah',ja:'胸中央',ko:'가슴 중앙',th:'กลางหน้าอก'}},
+   {id:'right-chest',x:154,y:66,w:64,h:64,rx:12,label:{zh:'右側胸口',en:'Right chest',vi:'Ngực phải',id:'Dada kanan',ja:'右胸',ko:'오른쪽 가슴',th:'หน้าอกขวา'}},
+   {id:'lower-chest',x:52,y:136,w:136,h:38,rx:12,label:{zh:'下胸／肋緣',en:'Lower chest / ribs',vi:'Ngực dưới / hạ sườn',id:'Dada bawah / iga',ja:'胸部下部・肋骨際',ko:'가슴 아랫부분·갈비뼈',th:'ชายโครง / หน้าอกส่วนล่าง'}}
+  ]
+ },
+ back:{
+  name:{zh:'腰背放大圖',en:'Back & lower back view',vi:'Vùng lưng & thắt lưng',id:'Area punggung & pinggang',ja:'背中・腰拡大',ko:'등·허리 확대',th:'บริเวณแผ่นหลังและเอว'},
+  re:/腰|背|肩胛|脊椎|back|lower back|waist|lưng|thắt lưng|punggung|pinggang|背中|腰|肩甲骨|허리|등|견갑골|หลัง|เอว|สะบัก/,
+  zones:[
+   {id:'upper-back',x:42,y:22,w:156,h:46,rx:12,label:{zh:'上背／肩胛',en:'Upper back / shoulder blades',vi:'Lưng trên / bả vai',id:'Punggung atas / belikat',ja:'上背部・肩甲骨',ko:'등 윗부분·날개뼈',th:'หลังส่วนบน / สะบัก'}},
+   {id:'left-flank',x:24,y:74,w:56,h:52,rx:10,label:{zh:'左側腰部',en:'Left lower back',vi:'Thắt lưng trái',id:'Pinggang kiri',ja:'左腰',ko:'왼쪽 허리',th:'เอวซ้าย'}},
+   {id:'mid-lumbar',x:86,y:74,w:68,h:52,rx:10,label:{zh:'正中下背',en:'Mid lower back',vi:'Giữa thắt lưng',id:'Pinggang tengah',ja:'腰中央',ko:'허리 중앙',th:'กลางเอว / หลังส่วนล่าง'}},
+   {id:'right-flank',x:160,y:74,w:56,h:52,rx:10,label:{zh:'右側腰部',en:'Right lower back',vi:'Thắt lưng phải',id:'Pinggang kanan',ja:'右腰',ko:'오른쪽 허리',th:'เอวขวา'}},
+   {id:'sacral',x:54,y:132,w:132,h:42,rx:12,label:{zh:'尾椎／薦骨區',en:'Tailbone / lower pelvis',vi:'Vùng xương cụt',id:'Tulang ekor',ja:'仙骨・尾てい骨周辺',ko:'엉치뼈·꼬리뼈',th:'ก้นกบ / หลังล่างสุด'}}
+  ]
+ },
+ throat:{
+  name:{zh:'頭頸放大圖',en:'Neck & throat view',vi:'Vùng cổ & họng',id:'Area leher & tenggorokan',ja:'首・喉拡大',ko:'목·인후 확대',th:'บริเวณลำคอและลำคอส่วนบน'},
+  re:/喉嚨|脖子|頸|扁桃|吞嚥|throat|neck|swallow|họng|cổ|nuốt|tenggorokan|leher|menelan|喉|のど|首|飲み込|목|목구멍|편도|삼킬|เจ็บคอ|คอ|กลืน/,
+  zones:[
+   {id:'left-neck',x:24,y:34,w:64,h:56,rx:12,label:{zh:'左側頸部',en:'Left neck',vi:'Cổ trái',id:'Leher kiri',ja:'左首',ko:'왼쪽 목',th:'ลำคอด้านซ้าย'}},
+   {id:'throat-mid',x:94,y:34,w:52,h:56,rx:12,label:{zh:'喉嚨正中',en:'Center throat',vi:'Giữa họng',id:'Tenggorokan tengah',ja:'喉中央',ko:'목 중앙',th:'ลำคอตรงกลาง'}},
+   {id:'right-neck',x:152,y:34,w:64,h:56,rx:12,label:{zh:'右側頸部',en:'Right neck',vi:'Cổ phải',id:'Leher kanan',ja:'右首',ko:'오른쪽 목',th:'ลำคอด้านขวา'}},
+   {id:'nape',x:54,y:102,w:132,h:56,rx:12,label:{zh:'後頸',en:'Back of neck',vi:'Sau gáy',id:'Leher belakang',ja:'うなじ・後頸部',ko:'목덜미',th:'ต้นคอ'}}
+  ]
+ }
+};
+const ZOOM_ORDER=['head','abdomen','chest','back','throat'];
+let zoomKey='head',zoomPicked=[],zoomOpen=false;
+
+function detectZoomKey(txt){
+  const s=String(txt||'');
+  for(const k of ZOOM_ORDER){
+    if(ZOOM_MAPS[k].re.test(s))return k;
+  }
+  return null;
+}
+function shouldAutoShowZoom(){
+  const nx=nextStep();
+  return !done&&nx&&nx.key==='location'&&Boolean(detectZoomKey(record.chief||''));
+}
+function syncZoomVisibility(){
+  if(shouldAutoShowZoom()){
+    const dk=detectZoomKey(record.chief||'');
+    if(dk&&!zoomOpen){zoomKey=dk;zoomOpen=true}
+  }
+  $('zoomMap').hidden=!zoomOpen;
+  if(zoomOpen)renderZoomMap();
+}
+function toggleZoomZone(id){
+  const idx=zoomPicked.indexOf(id);
+  if(idx>=0)zoomPicked.splice(idx,1);
+  else zoomPicked.push(id);
+  renderZoomMap();
+}
+function getZoomSelectedLabels(){
+  const map=ZOOM_MAPS[zoomKey]||ZOOM_MAPS.head;
+  const sep=S.lang==='zh'||S.lang==='ja'?'、':', ';
+  return zoomPicked
+    .map(id=>map.zones.find(z=>z.id===id))
+    .filter(Boolean)
+    .map(z=>L(z.label))
+    .join(sep);
+}
+function renderZoomMap(){
+  const map=ZOOM_MAPS[zoomKey]||ZOOM_MAPS.head;
+  $('zoomTitle').textContent=t('zoomTitle',L(map.name));
+  $('zoomSub').textContent=t('zoomSub');
+  $('zoomConfirm').textContent=t('zoomConfirm');
+  $('zoomClear').textContent=t('zoomClear');
+  $('zoomClose').textContent=t('zoomClose');
+
+  const tabs=$('zoomTabs');tabs.replaceChildren();
+  ZOOM_ORDER.forEach(k=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='zoom-tab';
+    b.textContent=L(ZOOM_MAPS[k].name);
+    b.setAttribute('aria-pressed',String(k===zoomKey));
+    b.onclick=()=>{zoomKey=k;zoomPicked=[];renderZoomMap()};
+    tabs.appendChild(b);
+  });
+
+  const svgBox=$('zoomSvgBox');svgBox.replaceChildren();
+  const svgNS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('viewBox','0 0 240 192');
+  svg.setAttribute('role','group');
+  svg.setAttribute('aria-label',L(map.name));
+
+  const btns=$('zoneBtns');btns.replaceChildren();
+  map.zones.forEach(z=>{
+    const pressed=zoomPicked.includes(z.id);
+    const lbl=L(z.label);
+
+    const rect=document.createElementNS(svgNS,'rect');
+    rect.setAttribute('x',String(z.x));
+    rect.setAttribute('y',String(z.y));
+    rect.setAttribute('width',String(z.w));
+    rect.setAttribute('height',String(z.h));
+    rect.setAttribute('rx',String(z.rx||10));
+    rect.setAttribute('class','zone-hit');
+    rect.setAttribute('role','button');
+    rect.setAttribute('tabindex','0');
+    rect.setAttribute('aria-pressed',String(pressed));
+    rect.setAttribute('aria-label',lbl);
+    rect.onclick=()=>toggleZoomZone(z.id);
+    rect.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleZoomZone(z.id)}};
+
+    const txt=document.createElementNS(svgNS,'text');
+    txt.setAttribute('x',String(z.x+z.w/2));
+    txt.setAttribute('y',String(z.y+z.h/2+4));
+    txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('class','zone-txt');
+    txt.textContent=lbl.length>7?lbl.slice(0,7):lbl;
+
+    svg.append(rect,txt);
+
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='zone-btn';
+    b.textContent=lbl;
+    b.setAttribute('aria-pressed',String(pressed));
+    b.onclick=()=>toggleZoomZone(z.id);
+    btns.appendChild(b);
+  });
+  svgBox.appendChild(svg);
+
+  const selText=getZoomSelectedLabels();
+  const pickedEl=$('zoomPicked');pickedEl.replaceChildren();
+  const st=document.createElement('strong');st.textContent=t('zoomPickedLabel')+'：';
+  pickedEl.append(st,document.createTextNode(selText||t('zoomNone')));
+  $('zoomConfirm').disabled=!selText;
+}
+
 const $=id=>document.getElementById(id);
 let S={lang:'zh',fs:1,pal:'teal'};
 try{const raw=localStorage.getItem('triage-settings');if(raw){const o=JSON.parse(raw);
@@ -1168,7 +1525,7 @@ function triggerUrgent(prefix){
     flags.push({label:{zh:'需緊急評估的警示症狀',en:'Urgent warning sign',vi:'Dấu hiệu cảnh báo khẩn cấp',id:'Tanda peringatan darurat',ja:'緊急評価が必要な兆候',ko:'응급 평가가 필요한 징후',th:'สัญญาณเตือนที่ต้องประเมินเร่งด่วน'}});
     renderAlert();
   }
-  done=true;
+  done=true;zoomOpen=false;
   botSay((prefix||t('alertGo'))+'\n'+t('alertGo'),[]);
 }
 function renderAlert(){
@@ -1215,6 +1572,7 @@ function commitFieldEdit(key,val){
   }
   editingKey=null;
   renderRecord();
+  syncZoomVisibility();
   msgNote(t('fieldUpdated',I18N[S.lang].labels[key]));
 }
 function renderRecord(){
@@ -1294,7 +1652,7 @@ function renderRecord(){
   $('prog').textContent=core+' / '+KEYS.length;
   $('progBar').style.width=(core/KEYS.length*100)+'%';
 }
-function renderAll(){renderLog();renderRecord()}
+function renderAll(){renderLog();renderRecord();syncZoomVisibility()}
 function botSay(text,chips){msgs.push({role:'bot',text});busy=false;renderAll();renderChips(chips);speak(text)}
 function speak(x){
   if(!$('tts').checked||!('speechSynthesis' in window))return;
@@ -1304,7 +1662,7 @@ function speak(x){
 /* ---------- 問診流程 ---------- */
 function nextStep(){return STEPS.find(s=>!record[s.key])}
 function finish(prefix){
-  done=true;
+  done=true;zoomOpen=false;
   if(!record.location&&record.chief)guessLocation(record.chief);
   let x=(prefix||t('closing'))+'\n'+t('closing2');
   if(flags.length)x+='\n'+t('flagRemind');
@@ -1377,7 +1735,7 @@ async function aiTurn(){
 async function submit(text){
   text=(text||'').trim();
   if(!text||busy)return;
-  editingKey=null;
+  editingKey=null;zoomOpen=false;
   const lastBot=[...msgs].reverse().find(m=>m.role==='bot');
   msgs.push({role:'user',text});
   scan(text);
@@ -1494,7 +1852,7 @@ function makeWebSpeech(){
 /* ---------- 重新開始與示範 ---------- */
 function reset(){
   try{speechSynthesis.cancel()}catch(e){}
-  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;ruleFallback=false;pendingQa=null;editingKey=null;updateMode();
+  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;ruleFallback=false;pendingQa=null;editingKey=null;zoomOpen=false;zoomPicked=[];updateMode();
   photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];renderPhotos();
   $('copybox').hidden=true;renderAlert();
   msgs.push({role:'bot',text:t('greet')});
@@ -1579,6 +1937,22 @@ $('ai').addEventListener('change',updateMode);
 $('copy').onclick=copySummary;$('reset').onclick=()=>{if(!demo)reset()};$('demo').onclick=runDemo;
 $('gear').onclick=()=>{const s=$('sheet');s.hidden=!s.hidden;$('gear').setAttribute('aria-expanded',String(!s.hidden))};
 $('sDone').onclick=()=>{$('sheet').hidden=true;$('gear').setAttribute('aria-expanded','false')};
+$('zoomClear').onclick=()=>{zoomPicked=[];renderZoomMap()};
+$('zoomClose').onclick=()=>{zoomOpen=false;syncZoomVisibility()};
+$('zoomConfirm').onclick=()=>{
+  const v=getZoomSelectedLabels();
+  if(!v)return;
+  record.location=v;
+  scan(v);
+  zoomOpen=false;
+  zoomPicked=[];
+  renderRecord();
+  syncZoomVisibility();
+  msgNote(t('zoomSaved',v));
+  if(!done&&nextStep()?.key==='location'){
+    submit(v);
+  }
+};
 $('mic').onclick=async()=>{
   if(!dict)return;
   if(listening){try{await dict.stop()}catch(e){}return}
