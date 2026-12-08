@@ -50,7 +50,7 @@
     min-height:0;
     height:auto;
     padding:12px;
-    gap:7px;
+    gap:8px;
   }
 
   .chips{
@@ -75,17 +75,17 @@
   }
 
   .record{
-    padding:12px;
+    padding:12px 14px;
     gap:7px;
     overflow-y:auto;
   }
 
   .row{
-    padding:4px 0;
+    padding:4.5px 0;
   }
 
   .actions{
-    gap:5px;
+    gap:6px;
   }
 
   .actions .btn{
@@ -186,6 +186,7 @@ h1{font-size:calc(21px*var(--fs));font-weight:700;letter-spacing:.02em}
 .log{padding:20px 18px 16px;display:flex;flex-direction:column;gap:10px;height:min(56vh,520px);min-height:300px;overflow-y:auto}
 .msg{max-width:86%;padding:9px 15px;border-radius:22px;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.bot{background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--inset),0 2px 10px rgba(20,70,80,.07);align-self:flex-start;border-bottom-left-radius:8px}
+.msg-role{display:block;font-size:calc(11px*var(--fs));font-weight:600;color:var(--accent);margin-bottom:2px;letter-spacing:.02em}
 .msg.user{background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:8px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px var(--glow)}
 .msg.note{align-self:center;font-size:calc(12.5px*var(--fs));color:var(--muted);background:transparent;border:1px dashed var(--line);max-width:100%;box-shadow:none}
@@ -197,8 +198,9 @@ h1{font-size:calc(21px*var(--fs));font-weight:700;letter-spacing:.02em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
 .chips:empty{display:none}
 .chip{font:inherit;font-size:calc(13.5px*var(--fs));padding:6px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-in);color:var(--accent);cursor:pointer;
-  box-shadow:var(--inset);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  box-shadow:var(--inset);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .15s,transform .12s}
 .chip:hover{background:var(--glass-strong)}
+.chip:active{transform:scale(.98)}
 .composer{display:flex;gap:8px;align-items:flex-end;padding:12px 16px 16px}
 textarea{flex:1;min-width:0;font:inherit;resize:none;border:1px solid var(--edge);border-radius:22px;padding:10px 16px;background:var(--glass-in);color:var(--fg);max-height:120px;
   box-shadow:inset 0 1px 4px rgba(20,70,80,.1)}
@@ -213,20 +215,22 @@ textarea:focus-visible,button:focus-visible,input:focus-visible{outline:2px soli
 .mic.on{background:var(--warn);border-color:var(--warn);color:#fff}
 .mic svg{width:20px;height:20px}
 .hint{font-size:calc(12px*var(--fs));color:var(--muted);padding:0 20px 14px;margin-top:-6px}
-.record{padding:20px;display:flex;flex-direction:column;gap:14px}
+.record{padding:20px;display:flex;flex-direction:column;gap:12px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .rhead h2{font-size:calc(16px*var(--fs))}
 .rhead span{font-family:var(--font-mono);font-size:calc(12px*var(--fs));color:var(--muted)}
+.rec-tip{font-size:calc(12px*var(--fs));color:var(--muted)}
 .bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-hi),var(--accent));border-radius:4px;transition:width .3s}
 dl{margin:0;display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.row{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
 .row:first-child{border-top:0}
 dt{color:var(--muted);font-size:calc(13px*var(--fs))}
 dd{margin:0;overflow-wrap:anywhere}
-dd.empty{color:var(--muted);opacity:.65}
-dd.editable{cursor:pointer;border-radius:10px;padding:2px 6px;margin:-2px -6px;transition:background .15s}
-dd.editable:hover{background:var(--accent-soft)}
+dd.empty{color:var(--muted);opacity:.72}
+dd.editable{cursor:pointer;border-radius:12px;padding:3px 8px;margin:-3px -8px;transition:background .15s,box-shadow .15s;display:flex;flex-direction:column;gap:2px}
+dd.editable:hover{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--line)}
+.edit-hint{font-size:calc(11px*var(--fs));color:var(--accent);opacity:.85}
 .edit-box{display:flex;flex-direction:column;gap:6px;width:100%}
 .edit-ta{width:100%;min-height:48px;max-height:110px;font:inherit;font-size:calc(13.5px*var(--fs));line-height:1.45;padding:6px 10px;border-radius:12px;border:1px solid var(--accent);background:var(--glass-strong);color:var(--fg);resize:vertical}
 .edit-bar{display:flex;gap:6px;justify-content:flex-end}
@@ -240,13 +244,13 @@ dd.editable:hover{background:var(--accent-soft)}
 .sev b.on{background:var(--warn)}
 .bring{font-size:calc(13px*var(--fs));color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-.copybox{width:100%;min-height:150px;font-family:var(--font-mono);font-size:calc(12px*var(--fs));border-radius:18px}
+.copybox{width:100%;min-height:150px;font-family:var(--font-mono);font-size:calc(12px*var(--fs));border-radius:18px;padding:10px 12px;border:1px solid var(--edge);background:var(--glass-in);color:var(--fg)}
 .foot{font-size:calc(12px*var(--fs));color:var(--muted);padding:0 8px}
 .photos{display:flex;gap:8px;padding:0 18px 8px;flex-wrap:wrap}
 .photos:empty{display:none}
 .thumb{position:relative;width:64px;height:64px;border-radius:16px;overflow:hidden;border:1px solid var(--edge);box-shadow:var(--shadow)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:calc(12px*var(--fs));line-height:1;cursor:pointer;padding:0}
+.thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:calc(12px*var(--fs));line-height:1;cursor:pointer;padding:0}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .top,.chat,.record,.sheet{background:var(--solid)}
 }
@@ -313,6 +317,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 
     <aside class="record" id="recSec">
       <div class="rhead"><h2 id="recTitle"></h2><span id="prog">0 / 10</span></div>
+      <p class="rec-tip" id="recTip"></p>
       <div class="bar" aria-hidden="true"><i id="progBar"></i></div>
       <dl id="rows"></dl>
       <p class="bring" id="bring"></p>
@@ -332,11 +337,12 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 /* ---------- 多語系 ---------- */
 const I18N={
 zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可以用說的、打字，也能附上患部照片。',ai:'AI 追問',tts:'朗讀回覆',modeAi:'AI 追問',modeRule:'規則問診',
+ botName:'問診助理',recTip:'點選下方任一病史欄位即可直接修改或清除。',
  ph:'說說哪裡不舒服（Enter 送出，Shift+Enter 換行）',send:'送出',mic:'語音輸入',photoBtn:'上傳或拍攝患部照片',hint:'按麥克風開始說話，說完再按一次停止，確認文字後送出。',
  rec:'預先問診摘要',copy:'複製摘要',copied:'已複製',demo:'載入示範病例',reset:'重新開始',bring:'看診請帶：健保卡、正在使用的藥品或藥袋、過去的檢查報告。',
  summaryAria:'摘要文字',logAria:'問診對話',recAria:'病史摘要',
  foot:'本系統為學習專題原型，只協助整理病史，不做診斷，也不能取代醫師。請不要輸入身分證字號、電話等個人資料。',footAi:' 開啟 AI 追問時，對話文字會傳送至 AI 後端；照片不會傳給 AI，也不會包含在文字摘要中。',footWeb:' 語音辨識由瀏覽器提供，Chrome 可能會把語音送到雲端辨識。',
- notAsked:'尚未詢問（可點選修改）',noPhoto:'未附照片',editField:l=>'點選修改「'+l+'」',saveEdit:'儲存',cancelEdit:'取消',fieldUpdated:l=>'已更新「'+l+'」的紀錄。',
+ notAsked:'尚未填寫',noPhoto:'未附照片',editField:l=>'修改「'+l+'」',editAction:'修改',saveEdit:'儲存',cancelEdit:'取消',fieldUpdated:l=>'已更新「'+l+'」的紀錄。',
  qaLabel:'問答紀錄',labels:{chief:'主訴',onset:'開始時間',location:'部位',quality:'性質',severity:'嚴重度',aggravating:'加重／緩解',associated:'伴隨症狀',history:'過去病史',meds:'目前用藥',allergy:'過敏史',photo:'患部照片'},
  greet:'你好，我是看診前的問診助理。我會問幾個問題，把症狀整理成病史給醫師參考。我不能診斷，也不能取代醫師。',
  closing:'問診完成，謝謝你。',closing2:'重點已整理在右側，看診時可以直接給醫師看。',flagRemind:'提醒：你提到的部分症狀可能需要優先處理，請不要拖延就醫。',extraAck:'已記錄你的補充。還有其他想說的嗎？',
@@ -346,11 +352,12 @@ zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可�
  aiDown:'AI 追問暫時無法使用，已改用規則問診。',micDeny:'瀏覽器沒有允許使用麥克風，請改用打字，或到網站設定開啟麥克風。',langSwitched:'已切換語言。',
  settings:'設定',sLang:'語言',sSize:'字體大小',sColor:'顏色',sDone:'完成',fs:['小','標準','大','特大']},
 en:{app:'Smart Intake',tag:'Tell us about your symptoms before you see the doctor. You can speak, type, or attach a photo.',ai:'AI follow-ups',tts:'Read replies aloud',modeAi:'AI follow-ups',modeRule:'Guided questions',
+ botName:'Intake Assistant',recTip:'Click any field below to edit or clear it directly.',
  ph:'Tell us what feels wrong (Enter to send, Shift+Enter for a new line)',send:'Send',mic:'Voice input',photoBtn:'Upload or take a photo of the affected area',hint:'Tap the microphone to speak, tap again to stop, then check the text and send.',
  rec:'Pre-visit summary',copy:'Copy summary',copied:'Copied',demo:'Load sample case',reset:'Start over',bring:'Please bring your health insurance card, any medicines you take (or their bags), and past test reports.',
  summaryAria:'Summary text',logAria:'Intake conversation',recAria:'Medical history summary',
  foot:'This is a student project prototype. It only helps organize your history. It does not diagnose and cannot replace a doctor. Please do not enter ID numbers, phone numbers, or other personal details.',footAi:' When AI follow-ups are on, conversation text is sent to the AI backend. Photos are not sent to the AI or included in the text summary.',footWeb:' Speech recognition is provided by your browser; Chrome may send audio to the cloud.',
- notAsked:'Not asked yet (click to edit)',noPhoto:'No photo',editField:l=>'Click to edit '+l,saveEdit:'Save',cancelEdit:'Cancel',fieldUpdated:l=>'Updated '+l+'.',
+ notAsked:'Not recorded yet',noPhoto:'No photo',editField:l=>'Edit '+l,editAction:'Edit',saveEdit:'Save',cancelEdit:'Cancel',fieldUpdated:l=>'Updated '+l+'.',
  qaLabel:'Q&A log',labels:{chief:'Main complaint',onset:'Started',location:'Location',quality:'Feels like',severity:'Severity',aggravating:'Worse / better with',associated:'Other symptoms',history:'Medical history',meds:'Current medicines',allergy:'Allergies',photo:'Photo of area'},
  greet:"Hello, I'm the pre-visit intake assistant. I'll ask a few questions and organize your symptoms into a history for the doctor. I can't diagnose, and I don't replace a doctor.",
  closing:'All done, thank you.',closing2:'The key points are summarized on the right. You can show them to the doctor.',flagRemind:'Reminder: some symptoms you mentioned may need urgent attention. Please do not delay getting care.',extraAck:'Added. Is there anything else you would like to say?',
@@ -360,11 +367,12 @@ en:{app:'Smart Intake',tag:'Tell us about your symptoms before you see the docto
  aiDown:'AI follow-ups are unavailable right now, so guided questions are being used.',micDeny:'The browser did not allow the microphone. Please type instead, or enable the microphone in site settings.',langSwitched:'Language changed.',
  settings:'Settings',sLang:'Language',sSize:'Text size',sColor:'Color',sDone:'Done',fs:['Small','Standard','Large','Extra large']},
 vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết triệu chứng trước khi gặp bác sĩ. Bạn có thể nói, gõ chữ hoặc đính kèm ảnh.',ai:'AI hỏi tiếp',tts:'Đọc to câu trả lời',modeAi:'AI hỏi tiếp',modeRule:'Câu hỏi có sẵn',
+ botName:'Trợ lý hỏi bệnh',recTip:'Nhấn vào mục bất kỳ bên dưới để sửa hoặc xóa trực tiếp.',
  ph:'Bạn thấy không khỏe ở đâu? (Enter để gửi, Shift+Enter xuống dòng)',send:'Gửi',mic:'Nhập bằng giọng nói',photoBtn:'Tải lên hoặc chụp ảnh vùng bị bệnh',hint:'Nhấn micro để nói, nhấn lại để dừng, rồi kiểm tra chữ và gửi.',
  rec:'Tóm tắt trước khi khám',copy:'Sao chép tóm tắt',copied:'Đã sao chép',demo:'Tải ca bệnh mẫu',reset:'Làm lại',bring:'Khi đi khám, vui lòng mang theo thẻ bảo hiểm y tế, thuốc đang dùng (hoặc túi thuốc) và các kết quả xét nghiệm trước đây.',
  summaryAria:'Nội dung tóm tắt',logAria:'Cuộc trò chuyện hỏi bệnh',recAria:'Tóm tắt bệnh sử',
  foot:'Đây là sản phẩm mẫu của một dự án học tập. Hệ thống chỉ giúp sắp xếp bệnh sử, không chẩn đoán và không thay thế bác sĩ. Vui lòng không nhập số căn cước, số điện thoại hay thông tin cá nhân khác.',footAi:' Khi bật AI hỏi tiếp, nội dung trò chuyện dạng văn bản sẽ được gửi đến máy chủ AI. Ảnh không được gửi cho AI và không nằm trong bản tóm tắt văn bản.',footWeb:' Nhận dạng giọng nói do trình duyệt cung cấp; Chrome có thể gửi âm thanh lên đám mây.',
- notAsked:'Chưa hỏi (nhấn để sửa)',noPhoto:'Chưa có ảnh',editField:l=>'Nhấn để sửa '+l,saveEdit:'Lưu',cancelEdit:'Hủy',fieldUpdated:l=>'Đã cập nhật '+l+'.',
+ notAsked:'Chưa ghi nhận',noPhoto:'Chưa có ảnh',editField:l=>'Sửa '+l,editAction:'Sửa',saveEdit:'Lưu',cancelEdit:'Hủy',fieldUpdated:l=>'Đã cập nhật '+l+'.',
  qaLabel:'Hỏi đáp',labels:{chief:'Lý do khám',onset:'Bắt đầu từ',location:'Vị trí',quality:'Cảm giác',severity:'Mức độ',aggravating:'Nặng hơn / đỡ hơn khi',associated:'Triệu chứng kèm theo',history:'Bệnh sử',meds:'Thuốc đang dùng',allergy:'Dị ứng',photo:'Ảnh vùng bị bệnh'},
  greet:'Xin chào, tôi là trợ lý hỏi bệnh trước khi khám. Tôi sẽ hỏi vài câu rồi sắp xếp triệu chứng thành bệnh sử để bác sĩ tham khảo. Tôi không thể chẩn đoán và không thay thế bác sĩ.',
  closing:'Đã xong, cảm ơn bạn.',closing2:'Các điểm chính đã được tóm tắt ở bên phải. Bạn có thể đưa cho bác sĩ xem khi khám.',flagRemind:'Lưu ý: một số triệu chứng bạn nêu có thể cần xử lý khẩn cấp. Xin đừng trì hoãn việc đi khám.',extraAck:'Đã ghi lại phần bổ sung. Bạn còn muốn nói thêm gì không?',
@@ -374,11 +382,12 @@ vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết tri�
  aiDown:'AI hỏi tiếp tạm thời không dùng được, đã chuyển sang câu hỏi có sẵn.',micDeny:'Trình duyệt chưa cho phép dùng micro. Vui lòng gõ chữ hoặc bật micro trong cài đặt trang.',langSwitched:'Đã đổi ngôn ngữ.',
  settings:'Cài đặt',sLang:'Ngôn ngữ',sSize:'Cỡ chữ',sColor:'Màu sắc',sDone:'Xong',fs:['Nhỏ','Chuẩn','Lớn','Rất lớn']},
  id:{app:'Formulir Keluhan Pintar',tag:'Ceritakan keluhan Anda sebelum bertemu dokter. Anda bisa berbicara, mengetik, atau melampirkan foto.',ai:'Pertanyaan lanjutan AI',tts:'Bacakan balasan',modeAi:'Pertanyaan lanjutan AI',modeRule:'Pertanyaan terpandu',
+ botName:'Asisten Tanya Jawab',recTip:'Klik bidang mana pun di bawah untuk mengedit atau menghapus langsung.',
  ph:'Ceritakan bagian mana yang tidak enak (Enter untuk kirim, Shift+Enter untuk baris baru)',send:'Kirim',mic:'Input suara',photoBtn:'Unggah atau ambil foto bagian yang sakit',hint:'Ketuk mikrofon untuk berbicara, ketuk lagi untuk berhenti, lalu periksa teks dan kirim.',
  rec:'Ringkasan sebelum berobat',copy:'Salin ringkasan',copied:'Tersalin',demo:'Muat contoh kasus',reset:'Mulai ulang',bring:'Saat berobat, mohon bawa kartu asuransi kesehatan, obat yang sedang diminum (atau kantong obatnya), dan hasil pemeriksaan sebelumnya.',
  summaryAria:'Teks ringkasan',logAria:'Percakapan keluhan',recAria:'Ringkasan riwayat kesehatan',
  foot:'Ini adalah prototipe proyek pembelajaran. Sistem hanya membantu merapikan riwayat keluhan, tidak mendiagnosis, dan tidak menggantikan dokter. Mohon jangan memasukkan nomor identitas, nomor telepon, atau data pribadi lainnya.',footAi:' Saat pertanyaan lanjutan AI aktif, teks percakapan dikirim ke server AI. Foto tidak dikirim ke AI dan tidak disertakan dalam ringkasan teks.',footWeb:' Pengenalan suara disediakan oleh browser; Chrome dapat mengirim audio ke cloud.',
- notAsked:'Belum ditanyakan (klik untuk edit)',noPhoto:'Belum ada foto',editField:l=>'Klik untuk mengedit '+l,saveEdit:'Simpan',cancelEdit:'Batal',fieldUpdated:l=>'Memperbarui '+l+'.',
+ notAsked:'Belum tercatat',noPhoto:'Belum ada foto',editField:l=>'Edit '+l,editAction:'Edit',saveEdit:'Simpan',cancelEdit:'Batal',fieldUpdated:l=>'Memperbarui '+l+'.',
  qaLabel:'Catatan tanya jawab',labels:{chief:'Keluhan utama',onset:'Mulai sejak',location:'Lokasi',quality:'Rasanya',severity:'Tingkat keparahan',aggravating:'Memburuk / membaik saat',associated:'Gejala lain',history:'Riwayat penyakit',meds:'Obat yang sedang diminum',allergy:'Alergi',photo:'Foto bagian yang sakit'},
  greet:'Halo, saya asisten tanya jawab sebelum berobat. Saya akan mengajukan beberapa pertanyaan lalu merangkum keluhan Anda menjadi riwayat untuk dokter. Saya tidak bisa mendiagnosis dan tidak menggantikan dokter.',
  closing:'Selesai, terima kasih.',closing2:'Poin-poin penting sudah dirangkum di sebelah kanan. Anda bisa menunjukkannya kepada dokter.',flagRemind:'Pengingat: beberapa gejala yang Anda sebutkan mungkin perlu penanganan segera. Mohon jangan menunda untuk berobat.',extraAck:'Tambahan sudah dicatat. Apakah ada hal lain yang ingin Anda sampaikan?',
@@ -388,11 +397,12 @@ vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết tri�
  aiDown:'Pertanyaan lanjutan AI sedang tidak tersedia, jadi pertanyaan terpandu digunakan.',micDeny:'Browser tidak mengizinkan penggunaan mikrofon. Mohon ketik saja, atau aktifkan mikrofon di pengaturan situs.',langSwitched:'Bahasa telah diubah.',
  settings:'Pengaturan',sLang:'Bahasa',sSize:'Ukuran teks',sColor:'Warna',sDone:'Selesai',fs:['Kecil','Standar','Besar','Sangat besar']},
 ja:{app:'スマート問診',tag:'診察の前に、症状をお聞かせください。話す・入力する・患部の写真を添付する、のどれでもできます。',ai:'AIによる追加質問',tts:'返信を読み上げる',modeAi:'AI追加質問',modeRule:'定型質問',
+ botName:'問診アシスタント',recTip:'各項目をクリックすると直接編集や消去ができます。',
  ph:'どこの具合が悪いか教えてください（Enterで送信、Shift+Enterで改行）',send:'送信',mic:'音声入力',photoBtn:'患部の写真をアップロードまたは撮影',hint:'マイクを押して話し、もう一度押すと停止します。文字を確認してから送信してください。',
  rec:'診察前サマリー',copy:'サマリーをコピー',copied:'コピーしました',demo:'サンプル症例を読み込む',reset:'最初からやり直す',bring:'受診の際は、健康保険証、服用中の薬（またはお薬の袋）、過去の検査結果をお持ちください。',
  summaryAria:'サマリーのテキスト',logAria:'問診の会話',recAria:'病歴サマリー',
  foot:'本システムは学習用プロジェクトの試作品です。病歴の整理のみを行い、診断はせず、医師の代わりにもなりません。身分証番号や電話番号などの個人情報は入力しないでください。',footAi:' AI追加質問をオンにすると、会話のテキストがAIのバックエンドに送信されます。写真はAIに送信されず、テキストのサマリーにも含まれません。',footWeb:' 音声認識はブラウザが提供しており、Chromeは音声をクラウドに送信する場合があります。',
- notAsked:'未確認（クリックで編集）',noPhoto:'写真なし',editField:l=>l+'をクリックして編集',saveEdit:'保存',cancelEdit:'キャンセル',fieldUpdated:l=>l+'を更新しました。',
+ notAsked:'未記録',noPhoto:'写真なし',editField:l=>l+'を編集',editAction:'編集',saveEdit:'保存',cancelEdit:'キャンセル',fieldUpdated:l=>l+'を更新しました。',
  qaLabel:'問答の記録',labels:{chief:'主訴',onset:'いつから',location:'部位',quality:'症状の感じ',severity:'つらさの程度',aggravating:'悪化・軽減する要因',associated:'随伴症状',history:'既往歴',meds:'服用中の薬',allergy:'アレルギー',photo:'患部の写真'},
  greet:'こんにちは。診察前の問診アシスタントです。いくつか質問をして、症状を医師向けの病歴にまとめます。診断はできず、医師の代わりにもなりません。',
  closing:'問診は以上です。ありがとうございました。',closing2:'要点は右側にまとめました。診察の際に医師にお見せください。',flagRemind:'ご注意：お話しの症状の中に、早めの対応が必要なものがあるかもしれません。受診を先延ばしにしないでください。',extraAck:'追加の内容を記録しました。ほかにお伝えしたいことはありますか？',
@@ -402,11 +412,12 @@ ja:{app:'スマート問診',tag:'診察の前に、症状をお聞かせくだ�
  aiDown:'AI追加質問は現在ご利用いただけないため、定型質問に切り替えました。',micDeny:'ブラウザでマイクの使用が許可されていません。文字入力で回答するか、サイトの設定でマイクを許可してください。',langSwitched:'言語を切り替えました。',
  settings:'設定',sLang:'言語',sSize:'文字サイズ',sColor:'色',sDone:'完了',fs:['小','標準','大','特大']},
 ko:{app:'스마트 문진',tag:'진료 전에 증상을 알려 주세요. 말하거나, 입력하거나, 환부 사진을 첨부할 수 있습니다.',ai:'AI 추가 질문',tts:'답변 읽어 주기',modeAi:'AI 추가 질문',modeRule:'정해진 질문',
+ botName:'문진 도우미',recTip:'항목을 클릭하면 직접 수정하거나 지울 수 있습니다.',
  ph:'어디가 불편한지 말씀해 주세요 (Enter로 전송, Shift+Enter로 줄바꿈)',send:'전송',mic:'음성 입력',photoBtn:'환부 사진 올리기 또는 촬영',hint:'마이크를 눌러 말하고, 다시 누르면 멈춥니다. 글자를 확인한 뒤 전송하세요.',
  rec:'진료 전 요약',copy:'요약 복사',copied:'복사됨',demo:'예시 증례 불러오기',reset:'처음부터 다시',bring:'진료 시 건강보험증, 복용 중인 약(또는 약봉투), 이전 검사 결과를 가져와 주세요.',
  summaryAria:'요약 텍스트',logAria:'문진 대화',recAria:'병력 요약',
  foot:'이 시스템은 학습 프로젝트 시제품입니다. 병력을 정리하는 것만 도우며, 진단을 하지 않고 의사를 대신할 수 없습니다. 신분증 번호, 전화번호 등 개인정보는 입력하지 마세요.',footAi:' AI 추가 질문을 켜면 대화 텍스트가 AI 백엔드로 전송됩니다. 사진은 AI에 전송되지 않으며 텍스트 요약에도 포함되지 않습니다.',footWeb:' 음성 인식은 브라우저가 제공하며, Chrome은 음성을 클라우드로 보낼 수 있습니다.',
- notAsked:'아직 묻지 않음 (클릭하여 수정)',noPhoto:'사진 없음',editField:l=>l+' 클릭하여 수정',saveEdit:'저장',cancelEdit:'취소',fieldUpdated:l=>l+' 항목이 업데이트되었습니다.',
+ notAsked:'미기록',noPhoto:'사진 없음',editField:l=>l+' 수정',editAction:'수정',saveEdit:'저장',cancelEdit:'취소',fieldUpdated:l=>l+' 항목이 업데이트되었습니다.',
  qaLabel:'문답 기록',labels:{chief:'주 증상',onset:'시작 시점',location:'부위',quality:'느낌',severity:'심한 정도',aggravating:'악화·완화 요인',associated:'동반 증상',history:'과거 병력',meds:'복용 중인 약',allergy:'알레르기',photo:'환부 사진'},
  greet:'안녕하세요. 진료 전 문진을 도와드리는 도우미입니다. 몇 가지 질문을 드리고, 증상을 의사 선생님께 드릴 병력으로 정리하겠습니다. 저는 진단을 할 수 없고 의사를 대신할 수도 없습니다.',
  closing:'문진이 끝났습니다. 감사합니다.',closing2:'핵심 내용은 오른쪽에 정리되어 있습니다. 진료 때 의사 선생님께 보여 주세요.',flagRemind:'알림: 말씀하신 증상 중 빨리 조치가 필요한 것이 있을 수 있습니다. 진료를 미루지 마세요.',extraAck:'추가 내용을 기록했습니다. 더 하고 싶은 말씀이 있으신가요?',
@@ -416,11 +427,12 @@ ko:{app:'스마트 문진',tag:'진료 전에 증상을 알려 주세요. 말하
  aiDown:'AI 추가 질문을 지금은 사용할 수 없어 정해진 질문으로 전환했습니다.',micDeny:'브라우저에서 마이크 사용이 허용되지 않았습니다. 글자로 입력하거나 사이트 설정에서 마이크를 허용해 주세요.',langSwitched:'언어가 변경되었습니다.',
  settings:'설정',sLang:'언어',sSize:'글자 크기',sColor:'색상',sDone:'완료',fs:['작게','보통','크게','매우 크게']},
 th:{app:'ระบบซักประวัติอัจฉริยะ',tag:'บอกอาการของคุณก่อนพบแพทย์ จะพูด พิมพ์ หรือแนบรูปบริเวณที่เป็นก็ได้',ai:'AI ถามต่อ',tts:'อ่านคำตอบออกเสียง',modeAi:'AI ถามต่อ',modeRule:'คำถามที่กำหนดไว้',
+ botName:'ผู้ช่วยซักประวัติ',recTip:'คลิกที่รายการด้านล่างเพื่อแก้ไขหรือลบข้อมูลได้โดยตรง',
  ph:'บอกว่าไม่สบายตรงไหน (กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)',send:'ส่ง',mic:'พิมพ์ด้วยเสียง',photoBtn:'อัปโหลดหรือถ่ายรูปบริเวณที่เป็น',hint:'แตะไมโครโฟนเพื่อพูด แตะอีกครั้งเพื่อหยุด จากนั้นตรวจสอบข้อความแล้วกดส่ง',
  rec:'สรุปก่อนพบแพทย์',copy:'คัดลอกสรุป',copied:'คัดลอกแล้ว',demo:'โหลดกรณีตัวอย่าง',reset:'เริ่มใหม่',bring:'เมื่อไปพบแพทย์ กรุณานำบัตรประกันสุขภาพ ยาที่กินอยู่ (หรือซองยา) และผลตรวจครั้งก่อนไปด้วย',
  summaryAria:'ข้อความสรุป',logAria:'บทสนทนาซักประวัติ',recAria:'สรุปประวัติสุขภาพ',
  foot:'ระบบนี้เป็นต้นแบบของโปรเจกต์เพื่อการเรียนรู้ ช่วยเรียบเรียงประวัติอาการเท่านั้น ไม่ได้วินิจฉัยโรค และไม่สามารถแทนแพทย์ได้ กรุณาอย่ากรอกเลขบัตรประชาชน เบอร์โทรศัพท์ หรือข้อมูลส่วนตัวอื่น ๆ',footAi:' เมื่อเปิด AI ถามต่อ ข้อความสนทนาจะถูกส่งไปยังเซิร์ฟเวอร์ AI ส่วนรูปถ่ายจะไม่ถูกส่งให้ AI และไม่รวมอยู่ในสรุปที่เป็นข้อความ',footWeb:' การรู้จำเสียงพูดให้บริการโดยเบราว์เซอร์ Chrome อาจส่งเสียงไปประมวลผลบนคลาวด์',
- notAsked:'ยังไม่ได้ถาม (คลิกเพื่อแก้ไข)',noPhoto:'ไม่มีรูป',editField:l=>'คลิกเพื่อแก้ไข '+l,saveEdit:'บันทึก',cancelEdit:'ยกเลิก',fieldUpdated:l=>'อัปเดตข้อมูล '+l+' แล้ว',
+ notAsked:'ยังไม่ได้บันทึก',noPhoto:'ไม่มีรูป',editField:l=>'แก้ไข '+l,editAction:'แก้ไข',saveEdit:'บันทึก',cancelEdit:'ยกเลิก',fieldUpdated:l=>'อัปเดตข้อมูล '+l+' แล้ว',
  qaLabel:'บันทึกถาม-ตอบ',labels:{chief:'อาการสำคัญ',onset:'เริ่มเมื่อ',location:'ตำแหน่ง',quality:'ลักษณะอาการ',severity:'ความรุนแรง',aggravating:'ทำให้แย่ลง / ดีขึ้น',associated:'อาการร่วม',history:'โรคประจำตัว / ประวัติ',meds:'ยาที่ใช้อยู่',allergy:'ประวัติการแพ้',photo:'รูปบริเวณที่เป็น'},
  greet:'สวัสดีค่ะ ฉันเป็นผู้ช่วยซักประวัติก่อนพบแพทย์ ฉันจะถามสองสามข้อ แล้วเรียบเรียงอาการเป็นประวัติให้แพทย์ดู ฉันวินิจฉัยโรคไม่ได้ และไม่สามารถแทนแพทย์ได้',
  closing:'ซักประวัติเสร็จแล้ว ขอบคุณค่ะ',closing2:'ประเด็นสำคัญสรุปไว้ทางขวาแล้ว สามารถแสดงให้แพทย์ดูได้ตอนพบแพทย์',flagRemind:'โปรดทราบ: อาการบางอย่างที่คุณพูดถึงอาจต้องได้รับการดูแลโดยเร็ว กรุณาอย่าเลื่อนการไปพบแพทย์',extraAck:'บันทึกข้อมูลเพิ่มเติมแล้ว มีอะไรอยากบอกเพิ่มอีกไหมคะ',
@@ -585,7 +597,16 @@ function renderAlert(){
 /* ---------- 畫面 ---------- */
 function renderLog(){
   const log=$('log');log.replaceChildren();
-  msgs.forEach(m=>{const d=document.createElement('div');d.className='msg '+m.role;d.textContent=m.text;log.appendChild(d)});
+  msgs.forEach(m=>{
+    const d=document.createElement('div');d.className='msg '+m.role;
+    if(m.role==='bot'){
+      const cap=document.createElement('span');cap.className='msg-role';cap.textContent=t('botName');
+      d.append(cap,document.createTextNode(m.text));
+    }else{
+      d.textContent=m.text;
+    }
+    log.appendChild(d);
+  });
   if(busy){const d=document.createElement('div');d.className='msg bot typing';d.innerHTML='<i></i><i></i><i></i>';log.appendChild(d)}
   log.scrollTop=log.scrollHeight;
 }
@@ -641,7 +662,8 @@ function renderRecord(){
 
     const v=record[k];
     if(v){
-      dd.textContent=v;
+      const txt=document.createElement('span');txt.textContent=v;
+      dd.appendChild(txt);
       if(k==='severity'){
         const m=String(v).match(/(\d{1,2})/);
         if(m&&+m[1]<=10){const s=document.createElement('div');s.className='sev';
@@ -652,6 +674,8 @@ function renderRecord(){
 
     if(isEditableField&&!demo){
       dd.classList.add('editable');
+      const hint=document.createElement('span');hint.className='edit-hint';hint.textContent=t('editAction');
+      dd.appendChild(hint);
       dd.title=t('editField',lab[k]);
       dd.tabIndex=0;
       dd.setAttribute('role','button');
@@ -945,7 +969,7 @@ function applyStatic(){
   $('input').placeholder=t('ph');$('send').textContent=t('send');
   $('mic').setAttribute('aria-label',t('mic'));$('photoBtn').setAttribute('aria-label',t('photoBtn'));
   $('gear').setAttribute('aria-label',t('settings'));$('sheet').setAttribute('aria-label',t('settings'));
-  $('micHint').textContent=t('hint');$('recTitle').textContent=t('rec');
+  $('micHint').textContent=t('hint');$('recTitle').textContent=t('rec');$('recTip').textContent=t('recTip');
   $('copy').textContent=t('copy');$('demo').textContent=t('demo');$('reset').textContent=t('reset');
   $('bring').textContent=t('bring');$('copybox').setAttribute('aria-label',t('summaryAria'));
   $('chatSec').setAttribute('aria-label',t('logAria'));$('recSec').setAttribute('aria-label',t('recAria'));
@@ -991,3 +1015,4 @@ if(dict){
 </script>
 </body>
 </html>
+```[cite: 1]
