@@ -1321,7 +1321,7 @@ const ZOOM_MAPS={
    {id:'luq',x:158,y:22,w:64,h:48,rx:10,label:{zh:'左上腹',en:'Upper left abdomen',vi:'Bụng trên trái',id:'Perut kiri atas',ja:'左上腹部',ko:'좌상복부',th:'ท้องส่วนบนซ้าย'}},
    {id:'rlq',x:18,y:76,w:64,h:48,rx:10,label:{zh:'右下腹',en:'Lower right abdomen',vi:'Bụng dưới phải',id:'Perut kanan bawah',ja:'右下腹部',ko:'우하복부',th:'ท้องส่วนล่างขวา'}},
    {id:'periumbilical',x:88,y:76,w:64,h:48,rx:10,label:{zh:'肚臍周圍',en:'Around navel',vi:'Quanh rốn',id:'Sekitar pusar',ja:'へそ周り',ko:'배꼽 주변',th:'รอบสะดือ'}},
-   {id:'llq',x:158,y:76,w:64,h:48,rx:10,label:{zh:'左下腹',en:'Lower left abdomen',vi:'Bụng dưới trái',id:'Perut kiri bawah',id:'Perut kiri bawah',ja:'左下腹部',ko:'좌하복부',th:'ท้องส่วนล่างซ้าย'}},
+   {id:'llq',x:158,y:76,w:64,h:48,rx:10,label:{zh:'左下腹',en:'Lower left abdomen',vi:'Bụng dưới trái',id:'Perut kiri bawah',ja:'左下腹部',ko:'좌하복부',th:'ท้องส่วนล่างซ้าย'}},
    {id:'suprapubic',x:68,y:130,w:104,h:42,rx:12,label:{zh:'下腹',en:'Lower abdomen',vi:'Hạ vị / bụng dưới',id:'Perut bawah tengah',ja:'下腹部',ko:'하복부',th:'ท้องน้อย'}}
   ]
  },
@@ -1476,11 +1476,11 @@ function saveS(){try{localStorage.setItem('triage-settings',JSON.stringify(S))}c
 function t(k,...a){const v=I18N[S.lang][k]!==undefined?I18N[S.lang][k]:I18N.zh[k];return typeof v==='function'?v(...a):v}
 const L=o=>o[S.lang]||o.zh;
 
-let record={},msgs=[],flags=[],done=false,busy=false,demo=false,aiNoted=false,ruleFallback=false,pendingQa=null,editingKey=null;
+let record={},msgs=[],flags=[],done=false,busy=false,demo=false,forceRule=false,aiNoted=false,ruleFallback=false,pendingQa=null,editingKey=null;
 let dict=null,listening=false,base='',usingWeb=false,photos=[];
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function useAI(){return $('ai').checked&&!demo&&!ruleFallback}
+function useAI(){return $('ai').checked&&!demo&&!forceRule&&!ruleFallback}
 
 /* ---------- 顏色與字體 ---------- */
 function applyPalette(){
@@ -1663,7 +1663,7 @@ function speak(x){
 function nextStep(){return STEPS.find(s=>!record[s.key])}
 function finish(prefix){
   done=true;zoomOpen=false;
-  if(!record.location&&record.chief)guessLocation(record.chief);
+  if(!record.location&&record.chief&&!demo)guessLocation(record.chief);
   let x=(prefix||t('closing'))+'\n'+t('closing2');
   if(flags.length)x+='\n'+t('flagRemind');
   botSay(x,[]);
@@ -1673,7 +1673,6 @@ function localTurn(text){
   const cur=nextStep();
   if(cur){
     record[cur.key]=text.slice(0,200);
-    if(cur.key==='chief')guessLocation(text);
   }
   const nx=nextStep();
   if(!nx)finish();else botSay(L(nx.q),L(nx.chips));
@@ -1764,7 +1763,7 @@ async function submit(text){
       else finish();
     }
   }else{
-    await sleep(350);
+    await sleep(demo?40:350);
     busy=false;
     localTurn(text);
   }
@@ -1860,10 +1859,13 @@ function reset(){
 }
 async function runDemo(){
   if(busy||demo)return;
-  reset();demo=true;$('demo').disabled=true;
-  await sleep(500);
-  for(const a of DEMO[S.lang]){await submit(a);await sleep(450)}
-  demo=false;$('demo').disabled=false;
+  reset();demo=true;forceRule=true;$('demo').disabled=true;
+  try{
+    await sleep(120);
+    for(const a of DEMO[S.lang]){await submit(a);await sleep(60)}
+  }finally{
+    forceRule=false;demo=false;$('demo').disabled=false;renderRecord();
+  }
 }
 
 /* ---------- 設定面板 ---------- */
