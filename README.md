@@ -3,7 +3,7 @@
 **An AI-Assisted Medical Pre-Consultation Platform**  
 **AI 輔助醫療預問診平台**
 
-**Current Version: v2.4**
+**Current Version: v3.1**
 
 ---
 
@@ -37,7 +37,7 @@ For the complete terms and conditions, please refer to the [LICENSE](LICENSE) fi
 
 The platform aims to reduce communication barriers between patients and healthcare providers, particularly for foreign workers, international visitors, and people from different linguistic backgrounds.
 
-Through an AI-powered conversational interface, users can provide information about their symptoms and health history. The system guides users through a structured interview and organizes their responses into a clearer format for medical communication.
+Through an AI-powered conversational interface and structured input tools, users can provide information about their symptoms and health history. The system guides users through a pre-consultation workflow and organizes their responses into a clearer format for medical communication.
 
 The project focuses on improving the completeness, clarity, and efficiency of information collection before a medical consultation.
 
@@ -47,6 +47,8 @@ It is designed to support communication between patients and healthcare professi
 
 - **AI-Assisted Pre-Consultation:** Uses an AI conversational interface to guide users through a structured pre-consultation interview.
 - **Structured Symptom Collection:** Organizes user-provided symptoms, medical history, and relevant health information.
+- **Interactive Body Diagram:** Allows users to enlarge a body diagram and select the location of their discomfort or pain.
+- **Pain Location Recording:** Records user-selected body locations as part of the pre-consultation information.
 - **Inline History Editing:** Allows users to directly edit or clear individual medical history fields in the frontend summary panel.
 - **10-Field Intake Tracking:** Tracks the completion status of 10 structured intake fields and synchronizes progress between the frontend and backend.
 - **Multilingual Support:** Supports seven languages for users from different linguistic backgrounds.
@@ -67,6 +69,8 @@ The platform consists of two main components.
 - JavaScript
 - Responsive web interface for desktop and mobile devices.
 - Interactive AI conversation interface.
+- Interactive body diagram with image enlargement and location selection.
+- Recording of user-selected body locations.
 - Inline editing for structured medical history fields.
 - 10-field intake progress tracking.
 - Language selection and multilingual interaction.
@@ -86,7 +90,7 @@ The backend handles conversation requests, interview progression, structured int
 
 ## Supported Languages
 
-Version 2.4 supports the following seven languages:
+Version 3.1 supports the following seven languages:
 
 1. Traditional Chinese
 2. English
@@ -148,11 +152,25 @@ Language availability and functionality depend on the deployed frontend and back
 - Improved prompt data boundary isolation in the Cloudflare Worker.
 - Preserved support for all seven languages.
 
+### v3.1 — Interactive Body Diagram & Location Selection
+
+- Added an interactive body diagram for symptom location selection.
+- Added image enlargement functionality to support more precise location selection.
+- Allowed users to select the location of their pain or discomfort directly on the enlarged diagram.
+- Added recording of selected body locations as part of pre-consultation information.
+- Improved the way users communicate the location of their symptoms.
+- Maintained existing AI-assisted pre-consultation functionality.
+- Preserved support for all seven languages.
+
+---
+
 ## Medical Disclaimer
 
 This platform is intended solely for medical communication assistance and pre-consultation information organization.
 
 It does not provide professional medical diagnoses, treatment recommendations, prescriptions, or emergency medical services.
+
+User-selected locations on the body diagram represent information provided by the user and do not constitute an AI-generated medical assessment.
 
 It must not be used as a substitute for professional medical evaluation or clinical judgment.
 
@@ -190,7 +208,7 @@ Users experiencing a medical emergency should contact local emergency services o
 
 本平台致力於降低患者與醫療人員之間的溝通障礙，特別是針對外籍移工、外國旅客及不同語言背景的使用者。
 
-使用者可透過 AI 對話介面提供自身症狀及健康資訊，由 AI 引導完成結構化預問診流程，並協助整理回答，使醫療人員能更清楚地了解患者的主訴。
+使用者可透過 AI 對話介面及結構化輸入工具提供自身症狀及健康資訊，由系統引導完成預問診流程，並協助整理回答，使醫療人員能更清楚地了解患者的主訴。
 
 本專案著重於提升就醫前資訊蒐集的完整性、清晰度及溝通效率。
 
@@ -200,6 +218,8 @@ Users experiencing a medical emergency should contact local emergency services o
 
 - **AI 輔助預問診：** 透過 AI 對話介面，引導使用者逐步完成結構化預問診流程。
 - **結構化症狀蒐集：** 整理使用者提供的症狀、病史及相關健康資訊。
+- **互動式人體示意圖：** 提供人體示意圖放大功能，方便使用者選擇身體不適或疼痛的位置。
+- **疼痛位置記錄：** 將使用者在人體示意圖上選取的位置記錄為預問診資料的一部分。
 - **病史欄位原地編輯：** 支援在前端病史摘要中直接點選欄位，進行修改或清除。
 - **10 項問診欄位追蹤：** 追蹤 10 項結構化問診欄位的完成狀態，並同步前後端進度。
 - **多國語言支援：** 支援七種語言，降低不同語言背景使用者的溝通障礙。
@@ -220,6 +240,8 @@ Users experiencing a medical emergency should contact local emergency services o
 - JavaScript
 - 支援電腦及手機的響應式網頁介面。
 - AI 對話互動介面。
+- 人體示意圖互動功能，包含圖片放大及位置選取。
+- 記錄使用者選取的身體位置。
 - 病史欄位原地編輯功能。
 - 10 項問診欄位進度追蹤。
 - 多國語言選擇與對話互動。
@@ -239,7 +261,7 @@ Users experiencing a medical emergency should contact local emergency services o
 
 ## 支援語言
 
-v2.4 版本支援以下七種語言：
+v3.1 版本支援以下七種語言：
 
 1. 繁體中文（Traditional Chinese）
 2. 英文（English）
@@ -301,11 +323,25 @@ v2.4 版本支援以下七種語言：
 - 強化 Cloudflare Worker 中 Prompt 的資料邊界隔離。
 - 保留七種語言支援。
 
+### v3.1 — 互動式人體示意圖與位置選取（Interactive Body Diagram & Location Selection）
+
+- 新增互動式人體示意圖，協助使用者選擇身體不適的位置。
+- 新增圖片放大功能，提升位置選取的便利性。
+- 使用者可在放大後的人體示意圖上直接點選疼痛或不適部位。
+- 新增使用者選取位置的記錄功能，將其納入預問診資訊。
+- 改善使用者描述症狀位置的方式。
+- 維持既有 AI 輔助預問診功能。
+- 保留七種語言支援。
+
+---
+
 ## 醫療免責聲明（Medical Disclaimer）
 
 本平台僅用於輔助醫療溝通及就醫前資訊整理。
 
 本系統不提供專業醫療診斷、治療建議、處方或緊急醫療服務，亦不能取代醫療專業人員的評估與臨床判斷。
+
+人體示意圖上的位置由使用者自行選取，僅代表使用者提供的資訊，不構成 AI 自動產生的醫療評估。
 
 若使用者遇到緊急醫療狀況，應立即聯絡當地緊急救援服務或尋求醫療協助。
 
@@ -314,7 +350,7 @@ v2.4 版本支援以下七種語言：
 # Project Information
 
 - **Project:** Medical-AI-Interview
-- **Current Version:** v2.4
+- **Current Version:** v3.1
 - **Project Type:** AI-Assisted Medical Pre-Consultation Platform
 - **Technology:** HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare Workers AI
 - **AI Model:** GLM-4.7-Flash
