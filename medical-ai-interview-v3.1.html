@@ -1114,7 +1114,7 @@ zh:{app:'智慧問診台',tag:'看診前三分鐘，先把症狀說清楚。可�
  photoN:n=>'已附 '+n+' 張照片（供醫師查看）',photoAi:(n,x)=>'已附 '+n+' 張照片。AI 描述（非診斷）：'+x,photoGot:n=>'已收到 '+n+' 張照片，會附在摘要裡給醫師看。',photoBad:'有一張照片無法讀取，請換一張。',photoRm:i=>'移除照片 '+i,photoAlt:i=>'患部照片 '+i,
  aiDown:'AI 追問暫時無法使用，已改用規則問診。',micDeny:'瀏覽器沒有允許使用麥克風，請改用打字，或到網站設定開啟麥克風。',langSwitched:'已切換語言。',
  settings:'設定',sLang:'語言',sSize:'字體大小',sColor:'顏色',sDone:'完成',fs:['小','標準','大','特大'],
- zoomTitle:m=>'局部放大點選圖：'+m,zoomSub:'可點選圖塊或下方按鈕（支援複選），會即時更新右側「部位」。',
+ zoomTitle:m=>'局部放大點選圖：'+m,zoomSub:'可點選圖塊或下方按鈕（支援複選），確認後會記錄到右側「部位」並繼續下一題。',
  zoomPickedLabel:'目前選取',zoomNone:'尚未點選特定區塊',zoomConfirm:'確認部位',zoomClear:'清除重選',zoomClose:'收合放大圖',
  zoomSaved:v=>'已記錄不適部位：'+v},
 en:{app:'Smart Intake',tag:'Organize your symptoms before seeing the doctor. Type, speak, or attach photos.',ai:'AI follow-ups',tts:'Read replies aloud',modeAi:'AI follow-ups',modeRule:'Guided questions',
@@ -1132,7 +1132,7 @@ en:{app:'Smart Intake',tag:'Organize your symptoms before seeing the doctor. Typ
  photoN:n=>n+' photo(s) attached for the doctor',photoAi:(n,x)=>n+' photo(s) attached. AI description (not a diagnosis): '+x,photoGot:n=>'Received '+n+' photo(s). They will be attached to the summary for the doctor.',photoBad:"One photo couldn't be read. Please try another.",photoRm:i=>'Remove photo '+i,photoAlt:i=>'Photo of area '+i,
  aiDown:'AI follow-ups are unavailable right now, so guided questions are being used.',micDeny:'The browser did not allow the microphone. Please type instead, or enable the microphone in site settings.',langSwitched:'Language changed.',
  settings:'Settings',sLang:'Language',sSize:'Text size',sColor:'Color',sDone:'Done',fs:['Small','Standard','Large','Extra large'],
- zoomTitle:m=>'Zoomed area map: '+m,zoomSub:'Tap a diagram area or button below (multiple allowed) to update Location on the right.',
+ zoomTitle:m=>'Zoomed area map: '+m,zoomSub:'Tap a diagram area or button below (multiple allowed). Confirming records it under Location on the right and moves on to the next question.',
  zoomPickedLabel:'Selected',zoomNone:'No specific area selected yet',zoomConfirm:'Confirm location',zoomClear:'Clear selection',zoomClose:'Hide map',
  zoomSaved:v=>'Recorded location: '+v},
 vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết triệu chứng trước khi gặp bác sĩ. Gõ chữ, nói hoặc đính kèm ảnh.',ai:'AI hỏi tiếp',tts:'Đọc to câu trả lời',modeAi:'AI hỏi tiếp',modeRule:'Câu hỏi có sẵn',
@@ -1150,7 +1150,7 @@ vi:{app:'Phiếu hỏi bệnh thông minh',tag:'Hãy cho chúng tôi biết tri�
  photoN:n=>'Đã đính kèm '+n+' ảnh để bác sĩ xem',photoAi:(n,x)=>'Đã đính kèm '+n+' ảnh. Mô tả của AI (không phải chẩn đoán): '+x,photoGot:n=>'Đã nhận '+n+' ảnh, sẽ được đính kèm vào bản tóm tắt cho bác sĩ.',photoBad:'Không đọc được một ảnh, vui lòng thử ảnh khác.',photoRm:i=>'Xóa ảnh '+i,photoAlt:i=>'Ảnh vùng bị bệnh '+i,
  aiDown:'AI hỏi tiếp tạm thời không dùng được, đã chuyển sang câu hỏi có sẵn.',micDeny:'Trình duyệt chưa cho phép dùng micro. Vui lòng gõ chữ hoặc bật micro trong cài đặt trang.',langSwitched:'Đã đổi ngôn ngữ.',
  settings:'Cài đặt',sLang:'Ngôn ngữ',sSize:'Cỡ chữ',sColor:'Màu sắc',sDone:'Xong',fs:['Nhỏ','Chuẩn','Lớn','Rất lớn'],
- zoomTitle:m=>'Sơ đồ phóng to vùng: '+m,zoomSub:'Nhấn vào vùng trên hình hoặc nút bên dưới (chọn nhiều được) để cập nhật Vị trí bên phải.',
+ zoomTitle:m=>'Sơ đồ phóng to vùng: '+m,zoomSub:'Nhấn vào vùng trên hình hoặc nút bên dưới (chọn nhiều được). Khi xác nhận, vị trí sẽ được ghi vào mục Vị trí bên phải và chuyển sang câu hỏi tiếp theo.',
  zoomPickedLabel:'Đang chọn',zoomNone:'Chưa chọn vùng cụ thể',zoomConfirm:'Xác nhận vị trí',zoomClear:'Xóa chọn',zoomClose:'Ẩn sơ đồ',
  zoomSaved:v=>'Đã ghi nhận vị trí: '+v},
 id:{app:'Formulir Keluhan Pintar',tag:'Ceritakan keluhan sebelum bertemu dokter. Ketik, ucapkan, atau lampirkan foto.',ai:'Pertanyaan lanjutan AI',tts:'Bacakan balasan',modeAi:'Pertanyaan lanjutan AI',modeRule:'Pertanyaan terpandu',
@@ -1168,7 +1168,7 @@ id:{app:'Formulir Keluhan Pintar',tag:'Ceritakan keluhan sebelum bertemu dokter.
  photoN:n=>n+' foto dilampirkan untuk dokter',photoAi:(n,x)=>n+' foto dilampirkan. Deskripsi AI (bukan diagnosis): '+x,photoGot:n=>'Menerima '+n+' foto. Foto akan dilampirkan pada ringkasan untuk dokter.',photoBad:'Satu foto tidak dapat dibaca. Mohon coba foto lain.',photoRm:i=>'Hapus foto '+i,photoAlt:i=>'Foto bagian yang sakit '+i,
  aiDown:'Pertanyaan lanjutan AI sedang tidak tersedia, jadi pertanyaan terpandu digunakan.',micDeny:'Browser tidak mengizinkan penggunaan mikrofon. Mohon ketik saja, atau aktifkan mikrofon di pengaturan situs.',langSwitched:'Bahasa telah diubah.',
  settings:'Pengaturan',sLang:'Bahasa',sSize:'Ukuran teks',sColor:'Warna',sDone:'Selesai',fs:['Kecil','Standar','Besar','Sangat besar'],
- zoomTitle:m=>'Peta bagian diperbesar: '+m,zoomSub:'Ketuk area gambar atau tombol di bawah (bisa lebih dari satu) untuk memperbarui Lokasi di kanan.',
+ zoomTitle:m=>'Peta bagian diperbesar: '+m,zoomSub:'Ketuk area gambar atau tombol di bawah (bisa lebih dari satu). Setelah dikonfirmasi, lokasi dicatat di kolom Lokasi di kanan dan lanjut ke pertanyaan berikutnya.',
  zoomPickedLabel:'Terpilih',zoomNone:'Belum ada bagian yang dipilih',zoomConfirm:'Konfirmasi lokasi',zoomClear:'Hapus pilihan',zoomClose:'Tutup peta',
  zoomSaved:v=>'Lokasi tercatat: '+v},
 ja:{app:'スマート問診',tag:'診察の前に症状を整理します。入力・音声・患部の写真添付に対応しています。',ai:'AIによる追加質問',tts:'返信を読み上げる',modeAi:'AI追加質問',modeRule:'定型質問',
@@ -1186,7 +1186,7 @@ ja:{app:'スマート問診',tag:'診察の前に症状を整理します。入�
  photoN:n=>'写真'+n+'枚を添付（医師が確認できます）',photoAi:(n,x)=>'写真'+n+'枚を添付。AIによる説明（診断ではありません）：'+x,photoGot:n=>'写真'+n+'枚を受け取りました。サマリーに添付して医師にお見せします。',photoBad:'読み込めない写真が1枚ありました。別の写真をお試しください。',photoRm:i=>'写真'+i+'を削除',photoAlt:i=>'患部の写真'+i,
  aiDown:'AI追加質問は現在ご利用いただけないため、定型質問に切り替えました。',micDeny:'ブラウザでマイクの使用が許可されていません。文字入力で回答するか、サイトの設定でマイクを許可してください。',langSwitched:'言語を切り替えました。',
  settings:'設定',sLang:'言語',sSize:'文字サイズ',sColor:'色',sDone:'完了',fs:['小','標準','大','特大'],
- zoomTitle:m=>'拡大部位マップ：'+m,zoomSub:'図または下のボタンを押して選択すると（複数可）、右側の「部位」に反映されます。',
+ zoomTitle:m=>'拡大部位マップ：'+m,zoomSub:'図または下のボタンを押して選択（複数可）。確定すると右側の「部位」に記録され、次の質問に進みます。',
  zoomPickedLabel:'選択中',zoomNone:'まだ部位が選ばれていません',zoomConfirm:'部位を確定',zoomClear:'選択をクリア',zoomClose:'閉じる',
  zoomSaved:v=>'部位を記録しました：'+v},
 ko:{app:'스마트 문진',tag:'진료 전에 증상을 정리해 보세요. 입력, 음성, 환부 사진 첨부를 지원합니다.',ai:'AI 추가 질문',tts:'답변 읽어 주기',modeAi:'AI 추가 질문',modeRule:'정해진 질문',
@@ -1204,7 +1204,7 @@ ko:{app:'스마트 문진',tag:'진료 전에 증상을 정리해 보세요. 입
  photoN:n=>'사진 '+n+'장 첨부 (의사 확인용)',photoAi:(n,x)=>'사진 '+n+'장 첨부. AI 설명(진단 아님): '+x,photoGot:n=>'사진 '+n+'장을 받았습니다. 요약에 첨부되어 의사 선생님이 볼 수 있습니다.',photoBad:'읽을 수 없는 사진이 한 장 있습니다. 다른 사진을 사용해 주세요.',photoRm:i=>'사진 '+i+' 삭제',photoAlt:i=>'환부 사진 '+i,
  aiDown:'AI 추가 질문을 지금은 사용할 수 없어 정해진 질문으로 전환했습니다.',micDeny:'브라우저에서 마이크 사용이 허용되지 않았습니다. 글자로 입력하거나 사이트 설정에서 마이크를 허용해 주세요.',langSwitched:'언어가 변경되었습니다.',
  settings:'설정',sLang:'언어',sSize:'글자 크기',sColor:'색상',sDone:'완료',fs:['작게','보통','크게','매우 크게'],
- zoomTitle:m=>'확대 부위 지도: '+m,zoomSub:'그림이나 아래 버튼을 누르면(복수 선택 가능) 오른쪽 부위에 바로 반영됩니다.',
+ zoomTitle:m=>'확대 부위 지도: '+m,zoomSub:'그림이나 아래 버튼을 눌러 선택하세요(복수 선택 가능). 확정하면 오른쪽 부위에 기록되고 다음 질문으로 넘어갑니다.',
  zoomPickedLabel:'선택됨',zoomNone:'선택된 부위가 없습니다',zoomConfirm:'부위 확정',zoomClear:'선택 지우기',zoomClose:'지도 닫기',
  zoomSaved:v=>'부위가 기록되었습니다: '+v},
 th:{app:'ระบบซักประวัติอัจฉริยะ',tag:'เรียบเรียงอาการก่อนพบแพทย์ พิมพ์ พูด หรือแนบรูปบริเวณที่เป็นได้',ai:'AI ถามต่อ',tts:'อ่านคำตอบออกเสียง',modeAi:'AI ถามต่อ',modeRule:'คำถามที่กำหนดไว้',
@@ -1222,7 +1222,7 @@ th:{app:'ระบบซักประวัติอัจฉริยะ',tag
  photoN:n=>'แนบรูป '+n+' รูป (ให้แพทย์ดู)',photoAi:(n,x)=>'แนบรูป '+n+' รูป คำอธิบายจาก AI (ไม่ใช่การวินิจฉัย): '+x,photoGot:n=>'ได้รับรูป '+n+' รูป จะแนบไว้ในสรุปให้แพทย์ดู',photoBad:'มีรูปหนึ่งรูปที่อ่านไม่ได้ กรุณาลองรูปอื่น',photoRm:i=>'ลบรูปที่ '+i,photoAlt:i=>'รูปบริเวณที่เป็น '+i,
  aiDown:'AI ถามต่อใช้งานไม่ได้ชั่วคราว จึงเปลี่ยนไปใช้คำถามที่กำหนดไว้',micDeny:'เบราว์เซอร์ไม่อนุญาตให้ใช้ไมโครโฟน กรุณาพิมพ์แทน หรือเปิดสิทธิ์ไมโครโฟนในการตั้งค่าเว็บไซต์',langSwitched:'เปลี่ยนภาษาแล้ว',
  settings:'ตั้งค่า',sLang:'ภาษา',sSize:'ขนาดตัวอักษร',sColor:'สี',sDone:'เสร็จสิ้น',fs:['เล็ก','มาตรฐาน','ใหญ่','ใหญ่พิเศษ'],
- zoomTitle:m=>'แผนภาพขยายบริเวณ: '+m,zoomSub:'แตะส่วนบนรูปหรือปุ่มด้านล่าง (เลือกได้หลายจุด) เพื่ออัปเดตตำแหน่งทางขวา',
+ zoomTitle:m=>'แผนภาพขยายบริเวณ: '+m,zoomSub:'แตะส่วนบนรูปหรือปุ่มด้านล่าง (เลือกได้หลายจุด) เมื่อยืนยันแล้วจะบันทึกลงช่องตำแหน่งทางขวาและไปคำถามถัดไป',
  zoomPickedLabel:'ที่เลือก',zoomNone:'ยังไม่ได้เลือกจุดเฉพาะ',zoomConfirm:'ยืนยันตำแหน่ง',zoomClear:'ล้างที่เลือก',zoomClose:'ซ่อนแผนภาพ',
  zoomSaved:v=>'บันทึกตำแหน่งแล้ว: '+v}
 };
@@ -1359,7 +1359,8 @@ const ZOOM_MAPS={
  }
 };
 const ZOOM_ORDER=['head','abdomen','chest','back','throat'];
-let zoomKey='head',zoomPicked=[],zoomOpen=false;
+/* zoomDismissed：使用者按過「收合放大圖」後，不再自動重新打開 */
+let zoomKey='head',zoomPicked=[],zoomOpen=false,zoomDismissed=false;
 
 function detectZoomKey(txt){
   const s=String(txt||'');
@@ -1370,7 +1371,7 @@ function detectZoomKey(txt){
 }
 function shouldAutoShowZoom(){
   const nx=nextStep();
-  return !done&&nx&&nx.key==='location'&&Boolean(detectZoomKey(record.chief||''));
+  return !done&&!busy&&!zoomDismissed&&nx&&nx.key==='location'&&Boolean(detectZoomKey(record.chief||''));
 }
 function syncZoomVisibility(){
   if(shouldAutoShowZoom()){
@@ -1851,7 +1852,7 @@ function makeWebSpeech(){
 /* ---------- 重新開始與示範 ---------- */
 function reset(){
   try{speechSynthesis.cancel()}catch(e){}
-  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;ruleFallback=false;pendingQa=null;editingKey=null;zoomOpen=false;zoomPicked=[];updateMode();
+  record={};msgs=[];flags=[];done=false;busy=false;aiNoted=false;ruleFallback=false;pendingQa=null;editingKey=null;zoomOpen=false;zoomPicked=[];zoomDismissed=false;updateMode();
   photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];renderPhotos();
   $('copybox').hidden=true;renderAlert();
   msgs.push({role:'bot',text:t('greet')});
@@ -1940,20 +1941,26 @@ $('copy').onclick=copySummary;$('reset').onclick=()=>{if(!demo)reset()};$('demo'
 $('gear').onclick=()=>{const s=$('sheet');s.hidden=!s.hidden;$('gear').setAttribute('aria-expanded',String(!s.hidden))};
 $('sDone').onclick=()=>{$('sheet').hidden=true;$('gear').setAttribute('aria-expanded','false')};
 $('zoomClear').onclick=()=>{zoomPicked=[];renderZoomMap()};
-$('zoomClose').onclick=()=>{zoomOpen=false;syncZoomVisibility()};
+$('zoomClose').onclick=()=>{zoomOpen=false;zoomDismissed=true;syncZoomVisibility()};
 $('zoomConfirm').onclick=()=>{
   const v=getZoomSelectedLabels();
-  if(!v)return;
-  record.location=v;
-  scan(v);
+  if(!v||busy)return;
+  const awaiting=!done&&nextStep()?.key==='location';
   zoomOpen=false;
   zoomPicked=[];
+  if(awaiting){
+    /* 與使用者打字回答完全相同的流程：由 submit 記錄「部位」並問下一題。
+       這裡不能先寫入 record.location，否則 nextStep() 會直接跳到下一步，
+       造成答案沒有被送出、下一題也不會出現。 */
+    submit(v);
+    return;
+  }
+  /* 不是在回答「部位」這題（例如事後補充），只更新紀錄 */
+  record.location=v;
+  scan(v);
   renderRecord();
   syncZoomVisibility();
   msgNote(t('zoomSaved',v));
-  if(!done&&nextStep()?.key==='location'){
-    submit(v);
-  }
 };
 $('mic').onclick=async()=>{
   if(!dict)return;
